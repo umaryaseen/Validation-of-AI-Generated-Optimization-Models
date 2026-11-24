@@ -1,0 +1,15 @@
+# Generated
+dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Paper PDFs: keep locally (Zotero / synced folder); commit only if the repo stays private and you accept the size
+docs/literature/papers/*.pdf
+
+# Solver / experiment artifacts
+*.lp
+*.mps
+*.log
+results/raw/
