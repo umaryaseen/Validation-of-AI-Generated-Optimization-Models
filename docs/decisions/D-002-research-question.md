@@ -3,7 +3,7 @@
 - **Status:** proposed (depends on D-001)
 - **Date:** 2026-11-16
 - **Decided by:** Umar (sign-off pending)
-- **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised the same evening after the K1 check; no experiment had been run) · red-team: not yet · supervisors consulted: not yet
+- **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised the same evening after the K1 check; no experiment had been run) · red-team: Gemini run on 2026-12-06, findings RT-4, RT-6 and RT-7 pending adjudication (GPT red-team not yet run) · supervisors consulted: not yet
 
 The hypotheses are written before any experiment is run. Do not edit them after the first full run; add a dated note instead.
 
@@ -25,7 +25,7 @@ This replaces the working question from the project instructions. The change nar
 ## Prior measurements behind H2a, H2c and SQ4 (added 2026-11-16)
 - **H2a.** Value agreement hides 23.8% of mutants in Li & Hai (§7.2), 43.8% of proved changes in ORSMT (Table 43) and 1.0–31.1% of value-matching natural outputs in OptArgus (Table 4). All three use word problems with one instance. H2a therefore checks whether the effect carries over to structured MILP families; it is not a new finding. The weight of SQ2 lies on H2b and H2c.
 - **H2c.** In ORSMT, sampling four separating points detects 76.0% of changed pairs where value comparison detects 55.7%, and a check of one inclusion direction misses every tightened right-hand side (Tables 42–43).
-- **SQ4.** OptArgus's single-agent auditor reports at least one finding on 51.7% of certified-correct artifacts and its multi-agent system on 14.7% (Table 1). FLARE reports 95–100% accuracy for an LLM that judges a candidate against a reference formulation (assisted read, to verify). Neither uses class-labeled faulty models.
+- **SQ4.** OptArgus's single-agent auditor reports at least one finding on 51.7% of certified-correct artifacts and its multi-agent system on 14.7% (Table 1). FLARE reports 95.1–100% accuracy for an LLM that judges a candidate against a reference formulation (FLARE-NL on 54 pairs, Tables 1 and 3; verified against the PDF on 2026-12-06). When the implicit assumptions are removed from its prompt (`Allow Implicit`), accuracy drops to 75.9–93.2% depending on the backbone (Table 3). Neither uses class-labeled faulty models.
 
 ## Coverage check
 | Brief objective | Where it is answered |
@@ -49,3 +49,12 @@ Correctness levels: syntactic and solver-level are the execution check V0; mathe
 - **CV bullet:** Built a test-driven validation framework for LLM-generated optimization models (Pyomo, HiGHS, pytest, Hypothesis) and benchmarked instance-based, reference-free and LLM-based validators on class-labeled faulty models, measuring detection, false alarms and cost.
 
 Both sentences state what was done. Results go in only after they exist.
+
+## Red-team findings and resolution
+Gemini red-team of 2026-12-06. Status of every point: **pending** adjudication (Fable or Opus); the mitigations are proposals to adjudicate, not decisions.
+
+| Point raised (by) | Accepted / rejected | Reason |
+|---|---|---|
+| **RT-4** (Gemini): low statistical power per error class (about 6–7 mutants per class; sparse natural LLM counts). *Mitigation to adjudicate:* state that the inferential Holm-corrected McNemar tests run on pooled, pre-registered subsets, while per-class cells are exact counts and descriptive rates; pool LLM counts to groups A–E when n < 5 | pending | |
+| **RT-6** (Gemini): refuting SQ4 by "zero false alarms" is sensitive to the critic's prompt wording on N2 and N4. *Mitigation to adjudicate:* pre-register V6's exact system prompt in `protocol-v1`, stating that semantic faithfulness is not formulation strength | pending | |
+| **RT-7** (Gemini): the fixed V0 interface filters out data-binding and variable-shape errors. *Mitigation to adjudicate:* scope SQ1 explicitly to "V0-passing LLM-generated models" and report V0 failures separately | pending | |

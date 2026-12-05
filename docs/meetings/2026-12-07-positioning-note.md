@@ -1,8 +1,8 @@
 # Positioning brief: supervisor meeting, Mon 7 Dec 2026
 
-- **For:** Florian Rösel, Martin Betz (FAU) · **From:** Umar Yaseen · **Prepared:** Sat 5 Dec 2026
+- **For:** Florian Rösel, Martin Betz (FAU) · **From:** Umar Yaseen · **Prepared:** Sat 5 Dec 2026; updated Sun 6 Dec 2026 (PDF verifications, K1 closed)
 - **Purpose:** lock the direction and the scope at gate K4. Only one more scheduled meeting (Mon 11 Jan 2027) comes before the hard submission deadline (Sun 31 Jan 2027).
-- **Use:** source text for the meeting slides; it contains no slide layout. Decision records: `docs/decisions/D-001` to `D-006`, all *proposed*. Paper numbers were checked against the PDF text on 5 Dec unless marked *assisted read*. Claims of the papers and our inferences are kept apart; inferences are labeled.
+- **Use:** source text for the meeting slides; it contains no slide layout. Decision records: `docs/decisions/D-001` to `D-006`, all *proposed*. Paper numbers were checked against the PDF text on 5 Dec, and FLARE, ReLoop (NeurIPS 2026) and SemOPT against their full PDFs on 6 Dec; no number in this brief rests on an assisted read any more. Claims of the papers and our inferences are kept apart; inferences are labeled.
 
 ## 0. Decisions needed on 7 Dec (details in §6)
 
@@ -20,9 +20,11 @@
 An LLM-generated optimization model can run, solve and return a feasible optimum and still encode the wrong decision problem. Three papers from 2025–2026 address this with an LLM auditor (OptArgus), a structural comparison with a reference model (ORGEval) and an exact SMT check per instance (ORSMT). None measures how detection of each error class depends on the number and design of test instances, for parameterized MILP models with binary, linking and big-M structure. ORSMT comes closest, with per-operator miss rates of value comparison on one fixed instance. The thesis measures this dependence, uses correct reformulations as negative controls, and compares solver tests with an LLM critic.
 
 **Progress since the last meeting**
-- *Literature:* competitor papers since May 2026 mapped (33 entries in the literature matrix). Read in full: Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine, OptArgus, ORSMT, ORGEval. FLARE and ReLoop only through an assisted read.
+- *Literature:* competitor papers since May 2026 mapped (33 entries in the literature matrix). Read in full: Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine, OptArgus, ORSMT, ORGEval, and since 6 Dec FLARE, ReLoop (NeurIPS 2026 version) and SemOPT.
 - *Design:* contribution, research question, benchmark, taxonomy, protocol and plan drafted as decision records D-001 to D-006. The 16 error classes are mapped to OptArgus's taxonomy.
-- *Not yet:* implementation, which starts on 8 Dec once this meeting fixes the scope; cross-model red-team of D-001 and D-002 (planned 5–7 Dec); closing kill criterion K1 (by 14 Dec).
+- *Kill criterion K1:* **closed 6 Dec — not fired** across OptArgus, ORSMT, ORGEval, FLARE, ReLoop (NeurIPS 2026) and SemOPT. None reports class-wise detection of instance-based solver tests on MILP models with binary, linking or big-M structure using correct reformulations as negatives.
+- *Red-team:* Gemini red-team of D-001 and D-002 done on 6 Dec (seven points, adjudication pending); GPT red-team still to run.
+- *Not yet:* implementation, which starts on 8 Dec once this meeting fixes the scope.
 
 ## 2. Positioning against the three core papers
 
@@ -30,7 +32,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 
 | | OptArgus | ORGEval | ORSMT | This thesis |
 |---|---|---|---|---|
-| Citation | Li Z. et al., arXiv 2605.11738 v1 (May 2026), preprint | Wang Z. et al., arXiv 2510.27610 v1 (Oct 2025), preprint | Zhang R. et al., arXiv 2610.29145 v1 (Oct 2026), preprint | — |
+| Citation | Li Z. et al., arXiv 2605.11738 v1 (May 2026), preprint | Wang Z. et al., arXiv 2510.27610 v1 (Oct 2025), preprint; ICML 2026 workshop poster | Zhang R. et al., arXiv 2610.29145 v1 (Oct 2026), preprint | — |
 | What decides | LLM auditors read text, model and code | Graph isomorphism with a reference | SMT solver (Z3, cvc5) | MILP solver on generated instances; LLM critic as comparator |
 | Question answered | Is the artifact faithful, and where is the error? | Is the model structurally identical to the reference? | Do the written model and its code agree exactly on this instance? | Which error classes do instance tests detect, on which instances, at what false-alarm rate? |
 | Reference needed | No (used only to build the benchmark) | Yes | No, for model–code agreement | Both cases studied |
@@ -39,7 +41,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 | Binary, linking, big-M errors | Big-M types rare in its benchmark | No error study | No implication, big-M or indexing edits | Central |
 | Correct reformulations as negatives | Certified-correct artifacts, not deliberate reformulations | Counted as different by design | 5 preserving rewrites | 5 control types (N1–N5) |
 | Instances designed per error class | No | No (random, for verdict consistency) | No | Yes (profiles P1–P7) |
-| Code and data | Not released in v1 | Not stated in v1 | Public | — |
+| Code and data | Not released in v1 | Not publicly released (v1; ICML 2026 workshop) | Public | — |
 
 ### 2.2 OptArgus: LLM auditing of formulation and code
 **What the paper shows**
@@ -61,12 +63,12 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 - A model is a map from parameters to instances (Def. 2, p. 3). One-instance value comparison is called inadequate because "a mathematical model should be correct across all possible data configurations" (§2.2, p. 4).
 - An instantiated LP or MILP becomes a weighted bipartite graph. Equivalence means isomorphism up to renaming and reordering of variables and constraints. It is tested by a Weisfeiler–Lehman variant with a symmetric-decomposability check that guarantees the verdict (Def. 6–7, Def. 3.1, Theorem 3.1; pp. 5–7).
 - The model-level verdict uses five random parameter configurations (§2.3, §4.2). Verdicts agree across them in 100% of cases, against 94.11% for solver-based value comparison (Table 2, p. 8).
-- Bench4Opt holds model–data separated word problems, each with a description, a parameter file and a reference `.lp`. Its 16 problem classes include capacitated facility location (§4.1; Table 4, p. 13). The best direct-prompting accuracy is 54.82% (Table 3, p. 9).
+- Bench4Opt holds 394 model–data separated word problems (§4.1, §5), each with a description, a parameter file and a reference `.lp`. Its 16 problem classes include capacitated facility location (§4.1; Table 4, p. 13). The best direct-prompting accuracy is 54.82% (Table 3, p. 9).
 
 **What it leaves open**
 - By design it is stricter than equivalence in OR: slack variables or a different formulation strength make a model "different" (§3.1, p. 5). Every correct but non-isomorphic reformulation is therefore scored wrong. *Our inference:* it cannot tell a wrong big-M from a different valid big-M, because both change the coefficients.
 - It has no error classes, no injected errors and no detection or false-alarm rates per class. Its instances are random and serve verdict consistency; they are not designed to expose errors.
-- The reference must share the candidate's parameter support. The v1 PDF does not say whether code and data are available (unverified).
+- The reference must share the candidate's parameter support. Code and data are not publicly released (v1 has no public link; checked 6 Dec).
 
 **Our inference from its data.** In its solver baseline, random configurations made more than 60% of the models impossible to evaluate because they were infeasible, and 5.89% of the remaining pairs changed verdict across the five configurations (§4.2, Table 2). ORGEval reads this as unreliability of solving. We read it as evidence for two things: the instance decides what a value test sees, and instances must be feasible by construction. Both motivate designing instances rather than abandoning solving.
 
@@ -86,13 +88,13 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 **Our delta.** Exact per-instance comparison is the ceiling for any test on that instance. We treat ORSMT's public checker as an optional calibration (COULD) and replicate its central finding, that value comparison is blind to many errors, on structured MILP instead of claiming it. Its Table 43 motivates our probes in both inclusion directions (S and W). New here: the instance as the variable under study (profile and budget), and the MILP classes its operators omit (variable domains, linking, indexing, implications, big-M).
 
 ### 2.5 Why the delta holds, and what we do not claim
-- **Gap in the evidence.** No paper read reports per-class detection for instance-based solver tests on MILP models with binary, linking or big-M structure, with correct reformulations as negatives. ORSMT is closest: per-operator miss rates with preserving rewrites as negatives, but on one fixed instance and without linking, implication, big-M or indexing errors. Kill criterion K1 did not fire for OptArgus, ORSMT or ORGEval. FLARE (camera-ready), the latest ReLoop and SemOPT are read in full by 14 Dec.
+- **Gap in the evidence.** No paper read reports per-class detection for instance-based solver tests on MILP models with binary, linking or big-M structure, with correct reformulations as negatives. ORSMT is closest: per-operator miss rates with preserving rewrites as negatives, but on one fixed instance and without linking, implication, big-M or indexing errors. Kill criterion K1 is **closed (6 Dec) — not fired** across OptArgus, ORSMT, ORGEval, FLARE, ReLoop (NeurIPS 2026) and SemOPT.
 - **Different variable.** The independent variable is the instance set: how many instances (1, 5, 10, 25) and which ones (profiles aimed at error classes). ORSMT and OptArgus fix one instance; ORGEval samples five at random, for consistency only.
 - **Different notion of correctness.** Decision equivalence, with formulation quality kept separate as the brief requires. This makes false alarms on correct reformulations measurable. OptArgus cannot measure them because it counts quality issues as errors; ORGEval cannot because it rejects non-isomorphic models.
 - **Not claimed:** a new taxonomy (OptArgus); the parameterized setting or a first model–data separated benchmark (ORGEval); that value agreement hides errors (Li & Hai, ORSMT, OptArgus, FLARE); exactness (ORSMT); proofs for all instances (FLARE); a new LLM verifier.
-- **Strongest objection:** "an incremental re-evaluation on hand-built families". Answer: the quantities measured here do not exist in the papers read, and the heavier methods enter as comparators or ceilings. Hand-built families are needed because no public set found so far has class-labeled faulty models with negative controls. Bench4Opt's availability is unverified; FormulationBench and RetailOpt-190 are inspected by 14 Dec.
+- **Strongest objection:** "an incremental re-evaluation on hand-built families". Answer: the quantities measured here do not exist in the papers read, and the heavier methods enter as comparators or ceilings. Hand-built families are needed because no public set found so far has class-labeled faulty models with negative controls. Bench4Opt is not publicly released; FormulationBench and RetailOpt-190 are inspected by 14 Dec (in RetailOpt-190 only family F6, 20 of 190 instances, has binary and big-M structure; ReLoop App. A.6).
 
-*Context, not core:* Li & Hai (arXiv 2607.16646, preprint) give sound solver tests with 0.0% false positives. Without a declared formulation their pooled detection is 29.2% (§7.2, p. 19), and their corpora contain "no binary decisions, fixed charges, or capacity-linking rows" (EC.3, p. 33). FLARE (Lean proofs against a reference) and ReLoop (presence test by extreme parameter scaling) are known through an *assisted read* only. They enter as comparators V6r and V4-R.
+*Context, not core:* Li & Hai (arXiv 2607.16646, preprint) give sound solver tests with 0.0% false positives. Without a declared formulation their pooled detection is 29.2% (§7.2, p. 19), and their corpora contain "no binary decisions, fixed charges, or capacity-linking rows" (EC.3, p. 33). FLARE (arXiv 2608.25220; NeurIPS 2026 poster) proves reformulations against a reference in Lean; its natural-language variant FLARE-NL reaches 95.1–100% on 54 pairs at $0.048 per pair (Tables 1, 3). ReLoop (NeurIPS 2026) tests presence by extreme parameter scaling; on 240 injected omissions it reaches 99.2% recall but flags 26.7% of intact code (App. I), and 42 of 43 residual true modeling errors are structural (App. J). SemOPT (arXiv 2609.37361, preprint) repairs models with a learned reward model and reports no per-class detection. FLARE-NL and ReLoop's rule enter as comparators V6r and V4-R.
 
 ## 3. Scope
 
@@ -120,7 +122,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 - **Cut order:** F3 → V6r → V4-R → third generator → critic sensitivity check → ablations.
 - **Never cut:** the 16 classes, the negative controls and the size of the LLM-generated population. Proposal: if the third generator goes, samples per specification rise from 5 to 8.
 - **Gates (proposed):**
-  - G1, Mon 14 Dec: F1-base detection table from one command; K1 closed. Up to two working days late: drop F3. Later: MUST-only.
+  - G1, Mon 14 Dec: F1-base detection table from one command; K1 closed (met early, 6 Dec). Up to two working days late: drop F3. Later: MUST-only.
   - G2, Mon 21 Dec: every MUST mutant of F1 and F2 separated by the oracle pool or documented as equivalent. Missed: MUST-only.
   - G3, Mon 28 Dec: pilot done; protocol frozen. Missed: MUST-only.
   - G4, Mon 4 Jan: full run reproducible from raw outputs. Missed: no ablations.
@@ -132,7 +134,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 | Window | Deliverables | Done when / gate |
 |---|---|---|
 | Mon 7 Dec | This meeting | K4 |
-| 8–14 Dec | Close K1 (FLARE, ReLoop, SemOPT); red-team findings adjudicated; F1 specification; F1-base: reference model, interface, profiles R and P1–P4, 10 mutants, V0–V2, oracle pool | D-001 and D-002 accepted or revised; F1-base table from one command (G1) |
+| 8–14 Dec | Red-team findings adjudicated (K1 already closed on 6 Dec); F1 specification; F1-base: reference model, interface, profiles R and P1–P4, 10 mutants, V0–V2, oracle pool | D-001 and D-002 accepted or revised; F1-base table from one command (G1) |
 | 15–21 Dec | Literature freeze (15 Dec). F1 variants and controls; F2 base, variants and controls; profiles P5–P7, V3, X, S, W | All MUST mutants separated or documented (G2); D-003 and D-004 accepted |
 | 22–28 Dec (half capacity) | V4, V5, V4-R; 120 LLM-generated candidates; pilot | K2 and K3 checked; protocol frozen (G3) |
 | 29 Dec – 4 Jan (half capacity) | V6, V6r; labels; full run 1; statistics; F3 only if G2 and G3 were met | Results regenerate with one command (G4) |
@@ -149,7 +151,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 - *Default if left open:* (a), confirmed by e-mail by Wed 9 Dec.
 
 **Q2. Are F1 and F2 the right MUST families, with F3 as SHOULD?**
-- *Proposal:* F1 facility location and F2 lot sizing. Together they carry fixed charges, linking rows, big-M constraints, time indices and logical side constraints, and small instances solve in under a second (D-003). F2 adds the time-index and boundary errors (C3: initial inventory, off-by-one) and the setup big-M (D2) that F1 lacks. F1 also appears in public sets usable for cross-checks: Bench4Opt (Table 4) and FormulationBench (*assisted read*). F3 is built only if G2 and G3 are met.
+- *Proposal:* F1 facility location and F2 lot sizing. Together they carry fixed charges, linking rows, big-M constraints, time indices and logical side constraints, and small instances solve in under a second (D-003). F2 adds the time-index and boundary errors (C3: initial inventory, off-by-one) and the setup big-M (D2) that F1 lacks. F1 also appears in public sets usable for cross-checks: Bench4Opt (Table 4; not publicly released) and FormulationBench (capacitated warehouse location; public). F3 is built only if G2 and G3 are met.
 - *Alternative:* F3 instead of F2. It brings disjunctive big-M and precedence errors (OptArgus types 3.9.x) but loses F2's time-index errors, and it would need a full specification now.
 - *Also:* should a family match one used by the other theses of the research agenda?
 - *Default if left open:* F1 and F2 MUST, F3 SHOULD.
@@ -162,7 +164,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 
 **Q4. Is the balance between reference-based and reference-free validation right?**
 - *Proposal:* both pillars, on the same candidates. Reference-based tests (V2, V3, X, S, W) measure how much better instances add (hypotheses H2b, H2c). Reference-free validators (V4 relations, V5 audit, V6 critic) measure what remains possible without a reference (SQ3–SQ5). Of the five pre-registered comparisons, two are reference-based and three reference-free.
-- *Why ask:* deployment usually has no reference; benchmarking and model maintenance do. Your preference decides which results lead the thesis. For scale: Li & Hai lose about a third of their detection without a declared formulation (44.5% to 29.2%, §7.2), and in FLARE an LLM given the reference reaches 95–100% on reformulation pairs (*assisted read*).
+- *Why ask:* deployment usually has no reference; benchmarking and model maintenance do. Your preference decides which results lead the thesis. For scale: Li & Hai lose about a third of their detection without a declared formulation (44.5% to 29.2%, §7.2), and in FLARE an LLM given the reference reaches 95.1–100% on reformulation pairs (Tables 1, 3). That figure drops to 75.9–93.2% when implicit assumptions are removed from its prompt (`Allow Implicit`, Table 3).
 - *Options:* (a) balanced, as designed; (b) reference-free leads, with reference-based results as an upper bound; (c) reference-based leads.
 - *Default if left open:* (a).
 
@@ -182,7 +184,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 - *Default if left open:* (a).
 
 ## Sources and verification
-- Read in full and checked against the PDF text on 5 Dec 2026, by text extraction with figures not inspected: OptArgus v1, ORGEval v1, ORSMT v1, Li & Hai v2. Page numbers refer to the arXiv PDFs.
-- *Assisted read*, numbers to be verified before citing: FLARE, ReLoop v1. Not yet read in full: SemOPT, TriVAL, VeriSimpl, EquivaMap.
+- Read in full and checked against the PDF text on 5 Dec 2026, by text extraction with figures not inspected: OptArgus v1, ORGEval v1, ORSMT v1, Li & Hai v2. Page numbers refer to the arXiv PDFs. Slide claims on ORGEval, OptArgus and ORSMT re-verified in Gemini Notebook on 6 Dec.
+- Read in full and verified against the PDFs in Gemini Notebook on 6 Dec 2026, with a venue and release check: FLARE (arXiv 2608.25220; NeurIPS 2026 poster numbers kept apart), ReLoop (NeurIPS 2026 camera-ready), SemOPT (arXiv 2609.37361, preprint). Not yet read in full: TriVAL, VeriSimpl, EquivaMap.
 - Our inferences are labeled in the text. Main ones: ORGEval's verdict changes across instances as evidence for instance design; the "opposite sides" reading of isomorphism and testing; the closeness of decision equivalence to ORGEval's Def. 3.
 - Full evidence: `docs/literature/positioning_map.md`, `docs/literature/notes/`, `docs/decisions/`.

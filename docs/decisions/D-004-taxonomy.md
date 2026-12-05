@@ -64,6 +64,8 @@ By my count the 16 classes cover 29 of OptArgus's 67 symbolic types. OptArgus pl
 
 **Controls in other papers.** ORSMT's preserving rewrites (scale a constraint, duplicate a constraint, reorder, rename, scale the objective) correspond to N5 and N4 and to trivial cases of N1. FLARE's negative pairs include cuts that hold on one instance but not on all, which is the situation of the demand-tightened constant in F2 (N3 in F2-base, D2 in F2-a).
 
+**SemOPT's mutation operators (added 2026-12-06, full read).** SemOPT (arXiv 2609.37361, preprint) uses 10 mutation operators only to create negative training pairs for its reward model, not as test cases (Table 9, App. B.1). Mapped to our classes: Type Relax (A1), Bound Remove (A3), Sense Flip (E3), Coeff Noise (closest to E2), Term Drop (E1), Comparator Flip (C1), RHS Shift (closest to C2), Var Swap (C2), Index Mismatch (partial C3), Constraint Drop (B1). It has no operator for A2, B2, B3 or D1–D4, and no correct reformulations corresponding to N1–N5. The mapping is ours.
+
 ## Negative controls (correct models that must not be flagged as semantically wrong)
 
 | ID | Control | Example | What it tests |

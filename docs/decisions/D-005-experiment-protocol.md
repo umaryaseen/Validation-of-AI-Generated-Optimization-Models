@@ -22,7 +22,7 @@
 | S | Separation probe (add-on to V2, V3) | The specification's requirements as linear rows over the decision names (the V5 checker in symbolic form) | For each requirement group, maximize its violation over the candidate's feasible set; for each binary decision, maximize its distance from 0 and 1. A positive optimum is a decision the candidate admits and the specification forbids | MUST |
 | W | Witnesses (add-on to V2, V3) | Reference model, decision expressions | Reference optima under 5 random objective vectors are fixed in the candidate; it must stay feasible and return the same cost. Finds decisions the specification allows and the candidate forbids | MUST |
 | V4 | Metamorphic relations | Roles of the data fields only | Relabeling invariance; uniform cost scaling; monotonicity in capacities and costs; LP relaxation bound; zero-demand value; adding or removing a dominated option | MUST |
-| V4-R | Presence test by extreme scaling | Roles of the data fields only | ReLoop's rule: scale one parameter by an extreme factor (capacity × 0.001, demand × 100, cost × 0.001) and flag if the objective moves by less than 5%. Reported separately from V4 | SHOULD |
+| V4-R | Presence test by extreme scaling | Roles of the data fields only | ReLoop's rule (NeurIPS 2026 version, §3.3.2, App. E; confirmed 2026-12-06): scale one parameter by an extreme factor (capacity × 0.001, demand × 100, cost × 0.001, revenue × 100, other × 0.01); an objective change below 5% is a WARNING, 5–30% INFO, above 30% PASS; infeasibility after scaling counts as PASS for constraint-type (CPT) parameters and is skipped for objective-type (OPT) parameters; when \|z*\| < eps the absolute change is used. Flag on WARNING. Reported separately from V4 | SHOULD |
 | V5 | Solution audit | Hand-written procedural checker per specification | On targeted instances the candidate optimum satisfies every stated requirement and its objective equals the recomputed cost | MUST |
 | V6 | LLM critic | Specification text and candidate code | Verdict "faithful / not faithful" and the suspected component; majority of 5 samples | MUST |
 | V6r | LLM critic with reference | Specification text, candidate code and the reference formulation | Verdict "valid reformulation of the reference / not"; majority of 5 samples. Exploratory | SHOULD |
@@ -30,6 +30,8 @@
 COULD: an LLM-written checker for V5; ReLoop's public tool instead of the reimplemented rule; a critic that also sees a solved small instance; witnesses from a constructive heuristic instead of the reference; ORSMT's public checker on LP exports of a subset, as an exact per-instance comparison (half a day to try; drop if it does not run on F1-base).
 
 *Not built (added 2026-12-05):* a structural comparison in the style of ORGEval. Its equivalence allows only renaming and permutation (§3.1), so by definition it flags every control N1–N5. ORSMT's structural criterion accepts 36.6% of equivalence-preserving pairs (Table 42). The thesis cites both rather than re-measuring a result that follows from the definition.
+
+*Published prior for V4-R false alarms (added 2026-12-06):* in ReLoop's injected-defect study the rule flags 26.7% of intact code (64/240; 4.8% for CPT, 38.2% for OPT parameters), stable across shrink multipliers 10^-4 to 10^-2, at 99.2% recall on omission knockouts (App. I, Table 25). Omissions are the only defects tested there.
 
 V4 follows the idea of Li & Hai's sound relations, V4-R the perturbation rule of ReLoop, V6 the idea of Opt-Verifier and OptArgus, and V6r the natural-language variant of FLARE. S and W answer the two inclusion questions that ORSMT decides with an SMT solver; here S uses the MILP solver and W uses sampling. All of these are **simplified stand-ins, not reproductions**, and the thesis must say so wherever results are compared.
 
@@ -81,7 +83,7 @@ Any relation that flags a reference model on the oracle pool is removed and the 
 | Internal | Specifications, mutants and validators have one author | Operators and sites are fixed in D-004 before validators run; LLM-generated candidates are an independent population |
 | Internal | A hand-written checker (V5) can share a misreading with the reference model | Checker is procedural, written from the text, and reviewed against the specification line by line |
 | Internal | S and the V5 checker rest on the same requirement rows | Any flag by S on a reference model or on controls N1, N2, N5 is treated as a defect of the rows and fixed before the run |
-| Construct | V4-R, V6r, S and W imitate published methods with simpler means | Named as stand-ins; parameters of V4-R are taken from the paper and checked against its public code before use |
+| Construct | V4-R, V6r, S and W imitate published methods with simpler means | Named as stand-ins; parameters of V4-R are taken from the paper (confirmed against the NeurIPS 2026 PDF on 2026-12-06) and checked against its public code before use |
 | Construct | "Faulty" is defined relative to the reference and the interface; N4 shows the definition is contract-dependent | N4 is reported separately |
 | Construct | Detection is not diagnosis | Localization is reported only where a validator names a component |
 | External | Two or three families, small instances, one modeling library, three generators at one point in time | Stated as limits; no general claim |
