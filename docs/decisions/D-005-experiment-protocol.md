@@ -1,6 +1,6 @@
 # D-005: Validators, baselines, metrics and statistics
 
-- **Status:** proposed; to be frozen after the pilot on 7 Dec (tag `protocol-v1`)
+- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec)
 - **Date:** 2026-11-16
 - **Decided by:** Umar (sign-off pending)
 - **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised after the K1 check: probes S and W, validators V4-R and V6r, miss attribution) · red-team: not yet · supervisors consulted: not yet
@@ -28,6 +28,8 @@
 | V6r | LLM critic with reference | Specification text, candidate code and the reference formulation | Verdict "valid reformulation of the reference / not"; majority of 5 samples. Exploratory | SHOULD |
 
 COULD: an LLM-written checker for V5; ReLoop's public tool instead of the reimplemented rule; a critic that also sees a solved small instance; witnesses from a constructive heuristic instead of the reference; ORSMT's public checker on LP exports of a subset, as an exact per-instance comparison (half a day to try; drop if it does not run on F1-base).
+
+*Not built (added 2026-12-05):* a structural comparison in the style of ORGEval. Its equivalence allows only renaming and permutation (§3.1), so by definition it flags every control N1–N5. ORSMT's structural criterion accepts 36.6% of equivalence-preserving pairs (Table 42). The thesis cites both rather than re-measuring a result that follows from the definition.
 
 V4 follows the idea of Li & Hai's sound relations, V4-R the perturbation rule of ReLoop, V6 the idea of Opt-Verifier and OptArgus, and V6r the natural-language variant of FLARE. S and W answer the two inclusion questions that ORSMT decides with an SMT solver; here S uses the MILP solver and W uses sampling. All of these are **simplified stand-ins, not reproductions**, and the thesis must say so wherever results are compared.
 
@@ -96,7 +98,7 @@ Any relation that flags a reference model on the oracle pool is removed and the 
 F3 → V6r → V4-R → third generator → critic sensitivity check → ablations. V0–V4, X, S, W, the V5 checker and V6 on F1 and F2 are not cut.
 
 ## Kill criteria
-- If V4 produces false alarms on reference models that cannot be traced to an invalid relation by 7 Dec, restrict V4 to relabeling, cost scaling and the relaxation bound.
+- If V4 produces false alarms on reference models that cannot be traced to an invalid relation by Mon 28 Dec (was 7 Dec), restrict V4 to relabeling, cost scaling and the relaxation bound.
 - If executing LLM-generated candidates fails for more than half of them for interface reasons, simplify the interface prompt before changing anything else.
 
 ## Red-team findings and resolution

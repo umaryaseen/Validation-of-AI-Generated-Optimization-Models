@@ -17,3 +17,16 @@ The guarantee concerns isomorphism for instantiated models under the graph condi
 ## Thesis use
 
 Use reference graph comparison as a structural baseline when trusted formulations are available. Include clean controls with renamed variables and reordered rows, plus equivalent formulations with auxiliary variables, to measure which legitimate transformations the baseline accepts.
+
+*Revised 2026-12-05:* the structural baseline is not built (D-005). Its verdict on the controls N1–N5 follows from its definition and is cited together with ORSMT's measurement (Table 42).
+
+## PDF check of 2026-12-05 (Opus 5.5; text extraction of arXiv v1, figures not inspected)
+
+The summary above matches the PDF. Details added for the thesis:
+- **Definitions (§2, pp. 3–5).** A model is a map from parameters to instances (Def. 2). Model-lossless reduction (Def. 3) asks for a decision map under which optimal solutions of one model are optimal in the other for every parameter, with infeasibility or unboundedness carried over; it is close to the decision equivalence of D-003. Model isomorphism (Def. 5) is stricter and implies mutual reducibility.
+- **Stance on reformulations (§3.1, p. 5).** Only renaming and permutation are allowed. Slack variables or a different formulation strength count as a different formulation, which the authors call stricter than is usual in OR.
+- **Solver baseline (§4.2, Table 2, p. 8).** More than 60% of the models could not be evaluated because random configurations were infeasible; 5.89% of the remaining pairs gave inconsistent verdicts across five configurations. Table 2 averages: feasibility consistency 35.62%, solver consistency 94.11%, ORGEval 100%.
+- **Problem classes (Table 4, p. 13).** LP: diet, transportation, blending, production planning, network flow, portfolio, cutting stock, staff scheduling. MILP: knapsack, TSP, VRP, bin packing, set covering, capacitated facility location, capital budgeting, assignment.
+- **Counts.** The rates in Table 3 are multiples of 1/197 per description style and of 1/394 overall (for example 125/197 = 63.45%, 91/197 = 46.19%, 216/394 = 54.82%), consistent with 197 problems in two description styles. This is our arithmetic, not a statement of the paper. The 209 instances of §4 remain unexplained.
+- **Illustrations (App. D.1, pp. 26–27; Fig. 12, p. 30).** A spurious constraint that one configuration hides (Example 1, our class B3), a constant objective (Example 2), infeasible configurations (Example 3) and a verdict that flips between configurations (Example 7).
+- **Availability.** No code or data link in the v1 text (UNVERIFIED; check the arXiv page and later versions).

@@ -1,4 +1,4 @@
-# CONTEXT PACK (generated 2026-12-05 17:31)
+# CONTEXT PACK (generated 2026-12-05 20:37)
 
 ---
 
@@ -87,51 +87,64 @@ If you cannot write files (for example in a chat UI), end with a fenced block ti
 
 ## docs/STATE.md
 
-# STATE (updated 2026-11-16, after the Fable decision session and the K1 check)
+# STATE (updated 2026-12-05: re-baseline to the 31 Jan submission, ORGEval read, brief for 7 Dec)
 
-**Phase:** 1, Positioning and scoping. Decisions D-001 to D-006 are drafted (status: proposed).
-**Target for year end:** scope frozen, benchmark and validators built, main experiment run, about 60–70% of chapters drafted.
-**Official registration and submission dates:** TODO. **Weekly thesis hours:** TODO (plan assumes 20).
+**Phase:** 1, positioning and scoping, ending. D-001 to D-006 are drafted (all proposed); the build starts on 8 Dec after gate K4.
+**Fixed dates:** supervisor meetings **Mon 7 Dec 2026** (gate K4) and **Mon 11 Jan 2027** (results snapshot); **hard submission Sun 31 Jan 2027**. Literature freeze Tue 15 Dec. Gates G1–G4 on 14 Dec, 21 Dec, 28 Dec, 4 Jan; experiment freeze Fri 15 Jan (D-006).
+**Weekly thesis hours:** TODO (plan assumes 20; 22 Dec – 1 Jan at half capacity). At 20 hours the build-and-run window 8 Dec – 4 Jan has about 60 hours against about 80 planned on 16 Nov: about 27 hours per week, or MUST-only mode.
+**Repository:** no implementation yet (`src/` and `tests/` are empty).
 
 ## Decisions
 
 | ID | Decision | Status | Blocked by |
 |---|---|---|---|
-| D-001 | Contribution: class-wise detectability study on parameterized MILP models, with error-targeted test instances as the method. K1 not fired by OptArgus, ORSMT, FLARE, ReLoop v1 | proposed | red-team, rest of K1 reading, supervisors |
-| D-002 | Main research question, SQ1–SQ5, hypotheses | proposed | D-001 |
-| D-003 | Families F1 facility location, F2 lot sizing (F3 scheduling optional); own specifications; interface; ground truth | proposed | supervisors |
-| D-004 | 16 error classes and 5 negative controls, mapped to OptArgus's 83 types and ORSMT's edit operators | proposed | supervisors |
-| D-005 | Validators V0–V6, probes X, S, W, comparators V4-R and V6r, metrics, statistics | proposed, freeze on 7 Dec | pilot |
-| D-006 | Plan to 31 Dec, cut-lines, risks | proposed | hours and dates |
-| D-007 | Industry anchoring | open, low priority | supervisors |
+| D-001 | Contribution: class-wise detectability study on parameterized MILP models, error-targeted test instances as the method. K1 not fired by OptArgus, ORSMT, ORGEval (full read), FLARE, ReLoop v1 (assisted read) | proposed | K4 on 7 Dec, red-team, K1 close by 14 Dec |
+| D-002 | Main research question, SQ1–SQ5, hypotheses | proposed | D-001, red-team |
+| D-003 | Families F1 and F2 (F3 SHOULD, gated by G2 and G3); interface; ground truth | proposed | K4 on 7 Dec |
+| D-004 | 16 error classes and 5 negative controls, mapped to OptArgus and ORSMT | proposed | K4 on 7 Dec |
+| D-005 | Validators, probes, comparators, metrics, statistics | proposed; freeze as `protocol-v1` by 28 Dec | pilot |
+| D-006 | Plan to submission on 31 Jan; gates, MUST-only mode, cut-lines, risks (re-baselined 5 Dec) | proposed | weekly hours |
+| D-007 | Industry anchoring | open; proposed to close on 7 Dec (brief, Q7) | supervisors |
 
-## This week (17–23 Nov)
-- [ ] Red-team D-001 and D-002 in GPT and Gemini (`docs/prompts/cross-model/redteam.md`), then have Fable adjudicate
-- [x] Read in full: OptArgus, ORSMT (16 Nov; `docs/literature/notes/K1-check-2026-11-16.md`)
-- [ ] Close K1: read the final FLARE paper, the latest ReLoop version and SemOPT in full; verify the assisted-read numbers in Gemini Notebook
-- [ ] Two hours each: inspect FormulationBench (warehouse location formulations, license) and RetailOpt-190 (reference models, data schema)
-- [ ] Send the positioning note to Rösel and Betz by 19 Nov (`docs/meetings/2026-11-17-positioning-note.md`)
-- [ ] Push this repo to a private GitHub repository; connect Claude Code, Codex
-- [ ] Build F1-base: reference model, interface, profiles R and P1–P4, 10 mutants, V0–V2, oracle
-- [ ] Fill in submission date and weekly hours above
+## Now (5–7 Dec)
+- [x] Re-baseline D-001 to D-006 and STATE to the fixed dates; align with `WORKFLOW.md` v3 §7 (5 Dec)
+- [x] ORGEval read in full; positioning map, matrix row and note reconciled (5 Dec)
+- [x] Meeting brief: **`docs/meetings/2026-12-07-positioning-note.md`** (5 Dec)
+- [ ] Slides from the brief in ChatGPT. Attach the brief: `dist/CONTEXT_PACK.md` does not include `docs/meetings/`
+- [ ] Red-team D-001 and D-002 (GPT-6 Sol Extra High, Gemini 4 Argon; `docs/prompts/cross-model/redteam.md`)
+- [ ] Check the items below in Gemini Notebook, at least those used on the slides
+- [ ] Review this session's diff, commit, push, Sync
+- [ ] Mon 7 Dec: record the answers to Q1–Q7 in `docs/meetings/` and in D-001, D-003 and D-007
+
+## Next (8–14 Dec, gate G1 on Mon 14 Dec)
+- [ ] Close K1: camera-ready FLARE, latest ReLoop, SemOPT in full
+- [ ] Fable: adjudicate the red-team (`A_adjudicate_redteam`); accept or revise D-001 and D-002
+- [ ] Fable: `S_family_spec` for F1
+- [ ] Inspect FormulationBench and RetailOpt-190 (2 hours each); check whether Bench4Opt is available
+- [ ] F1-base: reference model, interface, profiles R and P1–P4, 10 mutants, V0–V2, oracle pool; `pytest` green; one command prints the detection table; early K2 signal
 
 ## Open questions
-- Do the supervisors accept the parameterized-model setting and the two families?
-- Answered 16 Nov: OptArgus and ORSMT do not report class-wise results for binary, linking or big-M structure (see the K1 check). Open: does the final FLARE paper or a later ReLoop version add detection rates per error type?
-- Has OptArgus released its benchmark since v1? Check before the literature freeze on 15 Dec.
-- Which three generator models (frontier, mid-tier, small open-weight) are used? Decide at the pilot.
+- Supervisor answers to Q1–Q7 of the brief: K4, families, correctness notion, reference balance, fallback, content of 11 Jan, D-007.
+- Does the camera-ready FLARE or the latest ReLoop report detection per error type? (K1)
+- Has OptArgus released its benchmark? Is Bench4Opt available? Check before the literature freeze on 15 Dec.
+- Which generator models (frontier, mid-tier, small open-weight)? Decide at the pilot.
 
 ## Unverified claims to check in Gemini Notebook
-- FLARE and ReLoop v1: every number in the K1 check comes from an assisted read and must be checked against the PDF. FLARE's arXiv text and its NeurIPS 2026 listing give different dataset sizes and accuracies.
-- Statements about TriVAL, VeriSimpl, SemOPT and EquivaMap rest on abstracts or summaries.
-- OptArgus and ORSMT were read in full by Fable; spot-check five numbers each against the PDFs.
+- **ORGEval** (text read 5 Dec, figures not inspected): Bench4Opt size, 394 word problems (§4.1, §5) vs. 209 instances (§4); is 394 = 197 problems × 2 description styles, as our arithmetic on Table 3 suggests? Code or data release? Does Bench4Opt include parameterized reference code or only `.lp` instances (Fig. 5–6)? What do "feasibility consistency" and "solver consistency" in Table 2 measure?
+- **OptArgus:** the solver role in the detector (App. F, p. 72); the D-004 count of 29 covered types is ours, not the paper's.
+- **ORSMT:** is the "structural graph" criterion of Tables 41–42 an ORGEval implementation? (288 accepted = reorder + rename rewrites is our arithmetic.)
+- **FLARE and ReLoop v1:** every number comes from an assisted read. FLARE's arXiv text and its NeurIPS listing differ (109 vs. 116 formulations; 100% vs. 96.9% and 99.3%).
+- **TriVAL, VeriSimpl, SemOPT, EquivaMap:** abstract or summary only.
+- Spot-checked against the PDF text on 5 Dec, no disagreement: OptArgus Tables 1–4, §5, App. B.3.1; ORSMT Tables 1, 3, 4, 40–43; Li & Hai §7.2, EC.3.
 
 ## Risks (full register in D-006)
-- A competitor paper covers the same slice
-- Supervisors want a different scope
-- Frontier models make too few errors on the chosen families
+- Capacity: the build window shrank to about four weeks, two at half capacity (risk 7)
+- Supervisors want a different scope (risk 2, decided on 7 Dec)
+- A competitor paper covers the same slice (risk 1, K1 by 14 Dec)
+- Frontier models make too few errors (risk 3, pilot by 28 Dec)
 
 ## Last sessions
+- 2026-12-05 (Opus 5.5): re-baselined the plan to the 31 Jan submission (D-006; dates in D-001, D-003, D-005; Fable opener and D5 prompt); read ORGEval in full from the PDF text and reconciled the positioning map, matrix and note; spot-checked OptArgus, ORSMT and Li & Hai against the PDF text; wrote the 7 Dec brief; removed the duplicated second copy of `WORKFLOW.md`.
 - 2026-11-16 evening (Fable 5.2): read OptArgus and ORSMT in full; assisted reads of FLARE and ReLoop v1; K1 not fired; D-001 to D-006 revised (claim 1 reworded, H2c, probes S and W, V4-R, V6r, taxonomy mapping).
 - 2026-11-16 (Fable 5.2): read Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine in full; searched for work since August; wrote the positioning map, D-001 to D-006 and the supervisor note.
 - 2026-11-16 (Opus 5.5): set up the workflow and context kit.
@@ -150,10 +163,10 @@ If you cannot write files (for example in a chat UI), end with a fenced block ti
 - **Date:** 2026-11-16
 - **Decided by:** Umar (sign-off pending)
 - **Inputs:** Fable 5.2 sessions of 2026-11-16 (decision session; K1 check in the evening) · red-team: not yet run · supervisors consulted: not yet
-- **Evidence base:** `docs/literature/positioning_map.md` and `docs/literature/notes/K1-check-2026-11-16.md`. Read in full: Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine, OptArgus, ORSMT, thesis brief, research agenda. Assisted targeted read (numbers to verify): FLARE, ReLoop v1. Abstract or summary only: TriVAL, VeriSimpl, SemOPT, SAC-Opt, EquivaMap, RPX. Not read: ORGEval.
+- **Evidence base:** `docs/literature/positioning_map.md` and `docs/literature/notes/K1-check-2026-11-16.md`. Read in full: Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine, OptArgus, ORSMT, thesis brief, research agenda. Assisted targeted read (numbers to verify): FLARE, ReLoop v1. Abstract or summary only: TriVAL, VeriSimpl, SemOPT, SAC-Opt, EquivaMap, RPX. ORGEval: not read on 16 Nov; full PDF text read on 2026-12-05 in an Opus 5.5 session (figures not inspected), see Rationale and the K1 table.
 
 ## Context
-The working direction was solver-grounded, property-based and adversarial testing of LLM-generated MILP models. At least nine papers on validating or verifying such models have appeared since May 2026 (see the positioning map). The thesis needs a contribution they do not already deliver, that covers the six objectives of the brief, and that one student can carry to core results by 2026-12-31.
+The working direction was solver-grounded, property-based and adversarial testing of LLM-generated MILP models. At least nine papers on validating or verifying such models have appeared since May 2026 (see the positioning map). The thesis needs a contribution they do not already deliver, that covers the six objectives of the brief, and that one student can carry to core results by 2026-12-31. *(Re-baselined 2026-12-05: full run by 2027-01-04, submission on 2027-01-31; see D-006.)*
 
 ## Options considered
 
@@ -170,7 +183,7 @@ The working direction was solver-grounded, property-based and adversarial testin
 
 | Criterion | Weight | Why this weight |
 |---|---|---|
-| Feasible by 31 Dec | 0.25 | Hard constraint set by Umar |
+| Feasible by 31 Dec (re-baselined 5 Dec: full run by 4 Jan) | 0.25 | Hard constraint set by Umar |
 | Novelty against closest work | 0.20 | Must be defensible, but a master's thesis needs a clear delta, not a new paradigm |
 | Covers brief objectives 1–6 | 0.20 | The brief is the grading basis |
 | Data and benchmarks available | 0.10 | Avoids a blocked start |
@@ -189,6 +202,8 @@ Scores from 1 (poor) to 5 (good). These are judgments, not measurements.
 | O5 | 3 | 3 | 2 | 3 | 2 | 3 | 2 | 2.60 |
 | O6 | 1 | 2 | 3 | 3 | 1 | 2 | 3 | 2.05 |
 
+*Note of 2026-12-05 (re-baseline; scores not re-estimated):* the build window shrinks from about six weeks to about four, two of them at half capacity. This lowers feasibility for every option. If O3's feasibility drops by one point, its score is 3.75, still above O4 alone (3.45) and O2 (3.25), so the ranking stands.
+
 ## Decision
 **O3 is the backbone and O4 is the method contribution inside it.** O5 shrinks to a small formulation-quality report on the negative controls.
 
@@ -201,7 +216,7 @@ In one sentence: the thesis builds a test-driven validation framework for *param
 4. An empirical detectability matrix (error class × validator × instance budget) with false-alarm rates on correct reformulations and cost. Each miss is attributed to one of two causes: the instance does not expose the error, or it does and the value comparison does not see it.
 5. Recommendations on what can be automated and where expert review remains necessary.
 
-**The thesis does not claim** the first error taxonomy or the first injected-error benchmark (OptArgus), that value agreement is unreliable (shown four times already, see Rationale), sound guarantees (Li & Hai), exact per-instance verification (ORSMT), a new LLM verifier, or equivalence proofs (FLARE). It does not check agreement between a written model and its code (ORSMT, OptArgus's implementation family): a candidate here is one executable model.
+**The thesis does not claim** the first error taxonomy or the first injected-error benchmark (OptArgus), that value agreement is unreliable (shown four times already, see Rationale), sound guarantees (Li & Hai), exact per-instance verification (ORSMT), a new LLM verifier, or equivalence proofs (FLARE). Nor does it claim the parameterized, model–data separated setting or a first benchmark of that kind: ORGEval defines a model as a map from parameters to instances and presents Bench4Opt for this setting (Def. 2, §1, §4.1; added 2026-12-05). It does not check agreement between a written model and its code (ORSMT, OptArgus's implementation family): a candidate here is one executable model.
 
 **Positioning in two sentences.** Prior work shows that agreement of the optimal value on one instance hides errors and answers with heavier machinery: sound algebraic tests, exact SMT comparison per instance, proofs for all instances, LLM auditors. The cheapest remedy for a parameterized model, testing on more and better-chosen instances, has not been measured per error class; the thesis measures how far it goes and what is left for the heavier methods.
 
@@ -218,6 +233,7 @@ What the papers show:
 - Value agreement hides errors in four independent measurements: Li & Hai 23.8% of mutants (§7.2), ORSMT 43.8% (Table 43), OptArgus 1.0–31.1% of value-matching outputs depending on the generator (Table 4), and FLARE's one-instance baseline at 83.3% accuracy (Table 1; assisted read).
 - FLARE decides reformulation claims for all instances but gives no verdict and no counterexample when a proof fails; its LLM-only variant with access to the reference reaches 95–100% on 54 pairs (assisted read, to verify).
 - ReLoop v1 tests by extreme scaling of single parameters on a structured MILP benchmark (RetailOpt-190) and reports end-to-end accuracy only: no detection rates per error type and no false alarms on correct models (assisted read, to verify).
+- *(Added 2026-12-05, full text read.)* ORGEval treats a model as a map from parameters to instances (Def. 2, p. 3) and argues that a model must be correct for all data configurations, not for one (§2.2, p. 4). It checks equivalence to a reference by graph isomorphism on five random configurations (§2.3, §4.2). By design, slack variables or a different formulation strength make a model "different" (§3.1, p. 5). It reports LLM accuracy, verdict consistency and run time, with no error classes and no injected errors (Tables 1–3).
 
 My inference:
 - The under-covered slice is detection per semantic error class on models with indexed data and discrete or logical structure, as a function of how many and which instances are tested. *Corrected on 16 Nov:* an earlier version said the evaluations rest on word problems with one instance each. RetailOpt-190 (ReLoop) and FormulationBench (FLARE) are structured MILP collections; neither comes with class-labeled faulty models or detection rates.
@@ -237,10 +253,10 @@ A reviewer can say the result is an incremental re-evaluation on hand-built prob
 ## Kill criteria
 | ID | Check by | Condition | Action |
 |---|---|---|---|
-| K1 | 23 Nov | After reading OptArgus, ORSMT, SemOPT, ReLoop and FLARE in full: one of them reports class-wise detection of solver-grounded or instance-based tests on models with binary, linking or big-M structure, including correct reformulations as negatives | Narrow to claim 3 (the instance method) and reuse their benchmark. **Status 16 Nov: not fired** for OptArgus and ORSMT (full read) and for FLARE and ReLoop v1 (assisted read). Open until FLARE's final version, ReLoop's latest version and SemOPT are read in full |
-| K2 | 7 Dec | Pilot on family 1: fewer than 10% of faulty mutants pass the nominal check **and** random instances already kill at least 95% at 5 instances | Report it as a negative result, drop the emphasis on claim 3, move effort to the reference-free validators |
-| K3 | 14 Dec | Fewer than 25 faulty LLM-generated models after adding a weaker generator and more side-constraint variants | Rest the evaluation on mutants and state the limit |
-| K4 | First supervisor reply | Supervisors reject the parameterized-model setting or the family choice | Revise D-003 before building further |
+| K1 | 14 Dec (was 23 Nov) | After reading OptArgus, ORSMT, SemOPT, ReLoop and FLARE in full: one of them reports class-wise detection of solver-grounded or instance-based tests on models with binary, linking or big-M structure, including correct reformulations as negatives | Narrow to claim 3 (the instance method) and reuse their benchmark. **Status 16 Nov: not fired** for OptArgus and ORSMT (full read) and for FLARE and ReLoop v1 (assisted read). Open until FLARE's final version, ReLoop's latest version and SemOPT are read in full. ORGEval (full read, 5 Dec): not fired |
+| K2 | 28 Dec, at the pilot (was 7 Dec); early signal on F1-base by 14 Dec | Pilot on family 1: fewer than 10% of faulty mutants pass the nominal check **and** random instances already kill at least 95% at 5 instances | Report it as a negative result, drop the emphasis on claim 3, move effort to the reference-free validators |
+| K3 | 28 Dec, at the pilot (was 14 Dec) | Fewer than 25 faulty LLM-generated models after adding a weaker generator and more side-constraint variants | Rest the evaluation on mutants and state the limit |
+| K4 | Supervisor meeting of Mon 7 Dec | Supervisors reject the parameterized-model setting or the family choice | Revise D-003 before building further |
 
 ## K1 check of 2026-11-16 (details in `docs/literature/notes/K1-check-2026-11-16.md`)
 
@@ -251,6 +267,7 @@ A reviewer can say the result is an incremental re-evaluation on hand-built prob
 | FLARE (assisted read) | No: proofs for all instances; one-instance value baseline only | Critic with reference added as comparator; FormulationBench as source of negative controls |
 | ReLoop v1 (assisted read) | No: perturbation test without detection metrics or false-alarm measurement | ReLoop-style presence test added as baseline; RetailOpt-190 as optional external check |
 | SemOPT (abstract) | Unknown | Full read pending |
+| ORGEval (full read, added 5 Dec) | No: structural isomorphism against a reference, not a solver test; no error classes; correct non-isomorphic reformulations count as different by design (§3.1) | Cited for the parameterized setting (Def. 2) and for model-lossless reduction (Def. 3), which is close to the decision equivalence of D-003. No claim changes |
 
 ## Red-team findings and resolution
 | Point raised (by) | Accepted / rejected | Reason |
@@ -382,7 +399,7 @@ Correct reformulations used as negative controls: loose valid constant `max_t C_
 **Note on the demand-tightened constant.** It preserves the optimal value in F2-base but removes feasible solutions that overproduce. In F2-a it is invalid: with a minimum lot above the remaining demand it can make a feasible problem infeasible. It is therefore a negative control only for F2-base, a test of validators that demand feasible-set equality, and a realistic big-M error in F2-a.
 
 ## F3 (SHOULD): Single-machine scheduling with release dates
-Jobs with processing time `p_j`, release date `r_j`, weight `w_j`. Variables: start `S_j >= r_j`, order `δ_jk ∈ {0,1}` for `j < k`. Minimize `Σ_j w_j (S_j + p_j)`. Disjunctive pair `S_j + p_j <= S_k + M(1 - δ_jk)` and `S_k + p_k <= S_j + M δ_jk` with `M = max_j r_j + Σ_j p_j`. Variants add precedence pairs and a "not adjacent to" rule. Full table to be written only if F1 and F2 are done by 30 Nov.
+Jobs with processing time `p_j`, release date `r_j`, weight `w_j`. Variables: start `S_j >= r_j`, order `δ_jk ∈ {0,1}` for `j < k`. Minimize `Σ_j w_j (S_j + p_j)`. Disjunctive pair `S_j + p_j <= S_k + M(1 - δ_jk)` and `S_k + p_k <= S_j + M δ_jk` with `M = max_j r_j + Σ_j p_j`. Variants add precedence pairs and a "not adjacent to" rule. Full table to be written only if F1 and F2 pass gate G2 (Mon 21 Dec) and the pilot passes gate G3 (Mon 28 Dec); F3 is then built in 29 Dec – 4 Jan (D-006). *(Re-baselined 2026-12-05; was 30 Nov.)*
 
 ## Instance generators
 
@@ -426,6 +443,7 @@ Sizes: F1 with 3–6 facilities and 4–10 customers; F2 with 2–3 items and 4�
 | FLARE FormulationBench | SHOULD: public dataset of 20 problems with correct and incorrect reformulation pairs, including capacitated warehouse location (assisted read). Take additional negative controls for F1 from it where the problem matches; check the license and the exact formulation first. Not a replacement: it has 26 negative pairs and no semantic error classes |
 | ReLoop RetailOpt-190 | COULD: public set of 38 retail-inventory MILP archetypes × 5 data variants with fixed order costs and big-M links (assisted read). Close to F2. Two hours to inspect the repository: if an archetype has a reference model and a data schema that fit the interface, use it as an external check for F2. No class-labeled faulty models, so not a replacement |
 | ORSMT checker | COULD: exact comparison of LP exports on single instances, to calibrate the ground truth on a subset (D-005) |
+| ORGEval Bench4Opt (added 2026-12-05) | COULD, availability unverified. Model–data separated word problems with a description, a parameter file and a reference `.lp` (§4.1), including a capacitated facility location class (Table 4). The v1 PDF gives no download link. Not a replacement: no class-labeled faulty models and no negative controls, and the text does not show whether a parameterized reference builder is included. If available, its facility location reference can cross-check F1-base |
 
 ## Consequences
 - Data-binding and data-extraction errors are out of scope because the interface fixes the data schema.
@@ -433,8 +451,8 @@ Sizes: F1 with 3–6 facilities and 4–10 customers; F2 with 2–3 items and 4�
 - LLM-generated code is executed, so candidates run in a subprocess with a time limit and no network access.
 
 ## Kill criteria
-- By 30 Nov: if an F1 or F2 instance class regularly needs more than 5 seconds in HiGHS, shrink sizes before adding profiles.
-- By 7 Dec: if the three generators make almost no errors on a family, add variants with two combined side constraints before adding a family.
+- By Mon 14 Dec for F1 and Mon 21 Dec for F2 (was 30 Nov): if an instance class regularly needs more than 5 seconds in HiGHS, shrink sizes before adding profiles.
+- At the pilot, by Mon 28 Dec (was 7 Dec): if the three generators make almost no errors on a family, add variants with two combined side constraints before adding a family.
 
 ## Red-team findings and resolution
 | Point raised (by) | Accepted / rejected | Reason |
@@ -546,7 +564,7 @@ The instance conditions above are stated informally. Each needs a short written 
 
 # D-005: Validators, baselines, metrics and statistics
 
-- **Status:** proposed; to be frozen after the pilot on 7 Dec (tag `protocol-v1`)
+- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec)
 - **Date:** 2026-11-16
 - **Decided by:** Umar (sign-off pending)
 - **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised after the K1 check: probes S and W, validators V4-R and V6r, miss attribution) · red-team: not yet · supervisors consulted: not yet
@@ -574,6 +592,8 @@ The instance conditions above are stated informally. Each needs a short written 
 | V6r | LLM critic with reference | Specification text, candidate code and the reference formulation | Verdict "valid reformulation of the reference / not"; majority of 5 samples. Exploratory | SHOULD |
 
 COULD: an LLM-written checker for V5; ReLoop's public tool instead of the reimplemented rule; a critic that also sees a solved small instance; witnesses from a constructive heuristic instead of the reference; ORSMT's public checker on LP exports of a subset, as an exact per-instance comparison (half a day to try; drop if it does not run on F1-base).
+
+*Not built (added 2026-12-05):* a structural comparison in the style of ORGEval. Its equivalence allows only renaming and permutation (§3.1), so by definition it flags every control N1–N5. ORSMT's structural criterion accepts 36.6% of equivalence-preserving pairs (Table 42). The thesis cites both rather than re-measuring a result that follows from the definition.
 
 V4 follows the idea of Li & Hai's sound relations, V4-R the perturbation rule of ReLoop, V6 the idea of Opt-Verifier and OptArgus, and V6r the natural-language variant of FLARE. S and W answer the two inclusion questions that ORSMT decides with an SMT solver; here S uses the MILP solver and W uses sampling. All of these are **simplified stand-ins, not reproductions**, and the thesis must say so wherever results are compared.
 
@@ -642,7 +662,7 @@ Any relation that flags a reference model on the oracle pool is removed and the 
 F3 → V6r → V4-R → third generator → critic sensitivity check → ablations. V0–V4, X, S, W, the V5 checker and V6 on F1 and F2 are not cut.
 
 ## Kill criteria
-- If V4 produces false alarms on reference models that cannot be traced to an invalid relation by 7 Dec, restrict V4 to relabeling, cost scaling and the relaxation bound.
+- If V4 produces false alarms on reference models that cannot be traced to an invalid relation by Mon 28 Dec (was 7 Dec), restrict V4 to relabeling, cost scaling and the relaxation bound.
 - If executing LLM-generated candidates fails for more than half of them for interface reasons, simplify the interface prompt before changing anything else.
 
 ## Red-team findings and resolution
@@ -654,29 +674,56 @@ F3 → V6r → V4-R → third generator → critic sensitivity check → ablatio
 
 ### D-006-plan.md
 
-# D-006: Execution plan to 31 December and on to submission
+# D-006: Execution plan to submission on 31 January 2027
 
-- **Status:** proposed
-- **Date:** 2026-11-16
+- **Status:** proposed (re-baselined 2026-12-05)
+- **Date:** 2026-11-16; re-baselined 2026-12-05
 - **Decided by:** Umar (sign-off pending)
-- **Inputs:** Fable 5.2 sessions of 2026-11-16 · D-001 to D-005 · K1 check of the same day
+- **Inputs:** Fable 5.2 sessions of 2026-11-16 · D-001 to D-005 · K1 check of the same day · re-baseline of 2026-12-05 (Opus 5.5) against the fixed dates below and `docs/WORKFLOW.md` v3 §7
+
+## Fixed dates (facts, given by Umar on 2026-12-05)
+
+| Date | Event |
+|---|---|
+| Mon 7 Dec 2026 | Supervisor meeting, one of the last two or three: gate K4 (D-001) |
+| Mon 11 Jan 2027 | Supervisor meeting: results snapshot |
+| Sun 31 Jan 2027 | Hard submission deadline |
 
 ## Assumptions (replace with facts)
-- About 20 hours per week for the thesis; 10 hours in the holiday week.
-- Official submission date not before February 2027.
-- If the weekly hours are lower, apply the cut order of D-005 from the start: two families, two generators.
+- About 20 hours per week for the thesis; 22 Dec to 1 Jan at half capacity.
+- As of 5 Dec the repository holds no implementation (`src/` and `tests/` are empty), so the build starts on 8 Dec.
+- **Capacity check.** At these rates the build-and-run window (8 Dec – 4 Jan) offers about 60 hours. The plan of 16 Nov gave the same deliverables about 80 hours (17 Nov – 14 Dec at 20 hours per week). Closing the gap needs about 27 hours per week in that window; otherwise MUST-only mode (below) is the realistic default from gate G1.
+- Whether another meeting follows 11 Jan is open (question Q6 of the 7 Dec brief).
 
 ## Week by week
+Windows and deliverables follow `docs/WORKFLOW.md` v3 §7 one to one. Every milestone of the plan of 16 Nov is kept. The build and run milestones move by three weeks, and two of those weeks fall in the holidays.
 
-| Week | Dates | Deliverables | Definition of done | Tools |
+| Week | Dates | Deliverables | Definition of done / gate | Tools |
 |---|---|---|---|---|
-| 1 | 17–23 Nov | Red-team D-001 and D-002. Close K1: OptArgus and ORSMT are read (16 Nov); read the final FLARE paper, the latest ReLoop version and SemOPT in full and check the assisted-read numbers. Send the positioning note by 19 Nov. Repo live. F1-base: reference model, interface, profiles R and P1–P4, first 10 mutants, V0–V2, oracle. Two hours each: inspect FormulationBench (warehouse location) and RetailOpt-190 | D-001 and D-002 accepted or revised. `pytest` green. One command prints the F1-base detection table | GPT and Gemini (red-team), Gemini Notebook (claims), Claude Code with Opus or Sonnet (build) |
-| 2 | 24–30 Nov | F1 variants and negative controls. F2 base and variants. Profiles P5–P7. V3, cross-injection X, requirement rows with separation probe S and witnesses W. `mutants.yaml` for F1 and F2 | Every MUST mutant is separated by the oracle pool or documented as equivalent. D-003 and D-004 accepted | Claude Code; Codex as reviewer |
-| 3 | 1–7 Dec | V4 with validity notes. V5 checkers (procedural form of the requirement rows). Generation harness and 120 candidates. Pilot run. If time: V4-R; half a day to try ORSMT's checker on F1-base | Kill criteria K2 and K3 checked. D-005 frozen as `protocol-v1` | Claude Code; Fable for the validity arguments |
-| 4 | 8–14 Dec | V6, and V6r if time. Labels for generated candidates. Full run 1. Statistics scripts. F3 only if everything above is done | Results table regenerates from raw outputs with one command | Claude Code; APIs |
-| 5 | 15–21 Dec | Analysis, failure analysis, figures. Draft of Methods and Experimental Setup. Supervisor update | Every figure has a script. Two chapters drafted | Opus (drafting from notes); Fable (examiner review) |
-| 6 | 22–31 Dec | Draft of Results. Related Work from the positioning map. Buffer | Draft covers about 60–70% of the thesis | Opus; Deep Review |
-| Jan | — | Ablations, Discussion, Introduction, Conclusion, threats, repo polish, Docker | Full draft to supervisors | — |
+| 0 | Sat 5 – Mon 7 Dec | Re-baseline of this plan, `STATE.md` and the decision dates. ORGEval read in full. Meeting brief `docs/meetings/2026-12-07-positioning-note.md`. Red-team D-001 and D-002. Sync `WORKFLOW.md` and `dist/CONTEXT_PACK.md` via GitHub | **Mon 7 Dec meeting: gate K4.** Answers recorded in `docs/meetings/` and in D-001 and D-003 | Opus (re-baseline, brief); GPT-6 Sol Extra High and Gemini 4 Argon (red-team); ChatGPT (slides) |
+| 1 | 8–14 Dec | Close K1: read the camera-ready FLARE, the latest ReLoop and SemOPT in full; check the assisted-read numbers in Gemini Notebook. Fable adjudicates the red-team; accept or revise D-001 and D-002. Inspect FormulationBench (warehouse location) and RetailOpt-190, two hours each. Fable `S_family_spec` for F1. F1-base: reference model, interface, profiles R and P1–P4, first 10 mutants, V0–V2, oracle pool. Early K2 signal on F1-base (V1 and V2) | D-001 and D-002 accepted or revised; K1 closed. `pytest` green; one command prints the F1-base detection table. **Gate G1 (Mon 14 Dec)** | Fable (adjudication, F1 specification); Gemini Notebook; Claude Code on Pro and Codex (build, cross-review) |
+| 2 | 15–21 Dec | Literature freeze (Tue 15 Dec). F1 variants F1-a to F1-c and negative controls, with FormulationBench controls where the problem matches. F2 base, variants F2-a to F2-c and negative controls. Profiles P5–P7, V3, cross-injection X, requirement rows with separation probe S and witnesses W. `mutants.yaml` for F1 and F2. 1–2 pages of thesis text (taxonomy, benchmark) | Every MUST mutant is separated by the oracle pool or documented as equivalent. D-003 and D-004 accepted. **Gate G2 (Mon 21 Dec)** | Claude Code; Codex as reviewer |
+| 3 | 22–28 Dec (half capacity) | V4 with Fable validity notes; V5 procedural checkers. V4-R (ReLoop-style presence test); half a day to try ORSMT's checker on F1-base. Generation harness and 120 candidates (8 specifications × 3 generators × 5 samples). Pilot. 1–2 pages of thesis text (validators) | K2 and K3 checked. D-005 frozen as `protocol-v1`. **Gate G3 (Mon 28 Dec)** | Fable (V4 validity arguments); Claude Code; generator APIs |
+| 4 | 29 Dec – 4 Jan (half capacity to 1 Jan) | V6 and V6r, critic sensitivity check. Hand labels for faulty LLM-generated candidates; 20% flagged for relabeling. Full run 1 and statistics scripts. F3 (single-machine scheduling with variants) only if G2 and G3 were met. COULD: RetailOpt-190 or OPT-Engine external check, LLM-written checker | Results table regenerates from raw outputs with one command. **Gate G4 (Mon 4 Jan)** | Claude Code; APIs (Batch API for V6 and V6r) |
+| 5 | 5–11 Jan | Ablations (leave one profile out; value vs. X vs. X, S and W; critic with 1 vs. 5 samples). Analysis, failure analysis, scripted figures. Draft Methods, Experimental Setup, Related Work (from the positioning map) and Results. Supervisor deck from `STATE.md` and the results | Every figure has a script. **Mon 11 Jan meeting: results snapshot** | Opus on Pro (drafting from notes); Fable (examiner review of Methods) |
+| 6–7 | 12–24 Jan | Feedback of 11 Jan worked in. Relabel the flagged 20%, at least two weeks after the first labels (D-003). Complete draft: Results, Introduction, Discussion, Limitations, Threats to Validity, Conclusion. Google Deep Review and Fable `X_examiner_review` on chapters | Full end-to-end draft reviewed by Sun 24 Jan | Opus or Sonnet on Pro; Deep Review; Fable |
+| 8 | 25–31 Jan | Rewrite in own voice for the oral exam. Finalize Zotero and `docs/literature/refs.bib`, `docs/ai-use-log.md`, repo polish, Docker setup for reproducibility | **Sun 31 Jan: submission** | — |
+
+## Gates and MUST-only mode (added 2026-12-05)
+The gates put dates on the existing cut order. They remove no milestone.
+
+| Gate | Date | Passed when | If missed |
+|---|---|---|---|
+| K4 | Mon 7 Dec | Supervisors accept the parameterized-model setting and the families | Revise D-003 before building further (D-001) |
+| G1 | Mon 14 Dec | F1-base detection table from one command, `pytest` green; K1 closed | Up to two working days late: drop F3 now. Later: MUST-only mode |
+| G2 | Mon 21 Dec | All MUST mutants of F1 and F2 separated by the oracle pool or documented as equivalent; X, S and W run | MUST-only mode; fewer sites per operator, all 16 classes kept (risk 5) |
+| G3 | Mon 28 Dec | Pilot done, K2 and K3 checked, `protocol-v1` tagged | MUST-only mode; V4 restricted to relabeling, cost scaling and the relaxation bound if validity notes are missing (D-005) |
+| G4 | Mon 4 Jan | Full run 1 regenerates from raw outputs | No ablations; the 11 Jan snapshot shows what exists |
+| Freeze | Fri 15 Jan | — | No new experiments after this date; only re-runs of existing scripts to fix bugs |
+
+**MUST-only mode** cuts every SHOULD item at once, in the cut order of D-005: F3 → V6r → V4-R → third generator → critic sensitivity check → ablations. It keeps all 16 error classes, the negative controls and the size of the LLM-generated population.
+
+*Proposal (needs sign-off; would amend D-005):* if the third generator is cut, samples per specification rise from 5 to 8. That gives 128 candidates from two generators instead of 80 and lowers the risk behind K3.
 
 ## Cut-lines
 - **MUST** (the thesis fails without it): F1 and F2; mutants and negative controls; V0–V4, probes X, S and W, V5 checker, V6; LLM-generated candidates from at least two generators; the detectability matrix with false alarms and miss attribution.
@@ -691,25 +738,27 @@ If a week slips, drop SHOULD items in the order given in D-005. Do not shrink th
 
 | # | Risk | Probability | Impact | Early warning | Mitigation |
 |---|---|---|---|---|---|
-| 1 | An unread or new paper covers the same slice | Low to medium (was medium; OptArgus and ORSMT do not) | High | FLARE and ReLoop full read in week 1; alerts on citations of Li & Hai, ReLoop, Opt-Verifier, OptArgus, ORSMT | Narrow to the instance method; reuse their benchmark |
-| 2 | Supervisors want a different scope | Medium | High | Reply to the positioning note | Send the note in week 1; build only F1-base until they reply |
-| 3 | Frontier models make almost no errors | Medium | Medium | Pilot in week 3 | Side-constraint variants, weaker generator, combined constraints |
-| 4 | Targeted instances add little over random ones | Medium | Medium | Pilot in week 3 | Report as a negative result; shift weight to SQ3 and SQ4 |
-| 5 | Mutant construction takes longer than planned | Medium | Medium | Fewer than 10 mutants by 23 Nov | Reduce sites per operator, keep all classes |
+| 1 | An unread or new paper covers the same slice | Low to medium (OptArgus, ORSMT and ORGEval do not) | High | K1 closed by 14 Dec; alerts on citations of Li & Hai, ReLoop, Opt-Verifier, OptArgus, ORSMT | Narrow to the instance method; reuse their benchmark |
+| 2 | Supervisors want a different scope | Medium | High | Answers at the 7 Dec meeting (gate K4) | Decision questions in the brief; build only F1-base until the answers are in |
+| 3 | Frontier models make almost no errors | Medium | Medium | Pilot by 28 Dec | Side-constraint variants, weaker generator, combined constraints |
+| 4 | Targeted instances add little over random ones | Medium | Medium | Early signal on F1-base by 14 Dec; pilot by 28 Dec | Report as a negative result; shift weight to SQ3 and SQ4 |
+| 5 | Mutant construction takes longer than planned | Medium | Medium | Fewer than 10 mutants by 14 Dec | Reduce sites per operator, keep all classes |
 | 6 | An unsound relation or a wrong checker produces false results | Medium | High | False alarms on reference models | Rule for V4 in D-005; line-by-line checker review |
-| 7 | Working-student hours and holidays cut capacity | High | Medium | Hours logged per week | Cut order; no F3 |
+| 7 | Working-student hours and holidays cut capacity | High | High (was medium) | Hours logged per week; gates G1–G4 | About 27 hours per week from 8 Dec to 4 Jan, or MUST-only mode |
 | 8 | Results cannot be explained in the oral exam | Low | High | Cannot explain a module without notes | No code is merged that Umar has not read and run |
+| 9 | Feedback of 11 Jan asks for changes that cannot be absorbed by 31 Jan | Medium | Medium | Size of the requested changes on 11 Jan | Send Methods before 11 Jan; ask on 7 Dec for written feedback on the full draft around 20–24 Jan |
 
 ## Supervisor touchpoints
-- By 19 Nov: positioning note (`docs/meetings/2026-11-17-positioning-note.md`) and a request for a short call.
-- Next regular meeting: D-001 to D-004 and the F1 pilot table.
-- Before 21 Dec: results snapshot and the open questions for the discussion chapter.
+- **Mon 7 Dec:** positioning brief with decision questions (`docs/meetings/2026-12-07-positioning-note.md`); gate K4.
+- **Mon 11 Jan:** results snapshot (detectability matrix for F1 and F2 with false alarms and miss attribution, first class frequencies of LLM-generated errors), failure analysis, open questions for the discussion chapter, draft Methods, Experimental Setup and Related Work.
+- **Late January (to request on 7 Dec):** written feedback on the full draft, or a short call.
 
 ## Writing plan
-- Week 2 onwards: one page per week from the decision files (taxonomy, benchmark, validators).
-- Week 5: Methods and Experimental Setup, because the protocol is frozen.
-- Week 6: Results and Related Work.
-- January: Introduction, Discussion, Limitations, Conclusion.
+- 15–21 Dec: 1–2 pages on taxonomy and benchmark, from D-003 and D-004.
+- 22–28 Dec: 1–2 pages on the validators, from D-005.
+- 5–11 Jan: Methods and Experimental Setup (protocol frozen by 28 Dec), Related Work from the positioning map, Results in draft.
+- 12–24 Jan: Results, Introduction, Discussion, Limitations, Threats to Validity, Conclusion.
+- 25–31 Jan: rewrite in own voice; references; AI-use log.
 - Literature freeze on 15 Dec; after that only alerts on direct competitors.
 
 ## What changed against the first plan (WORKFLOW.md v1)
@@ -717,6 +766,7 @@ If a week slips, drop SHOULD items in the order given in D-005. Do not shrink th
 - Reading the unread competitor papers is now a dated task with a kill criterion.
 - The plan names what is cut first.
 - 16 Nov, after the K1 check: probes S and W are MUST; V4-R and V6r are SHOULD; two public datasets are inspected in week 1.
+- **5 Dec, re-baseline.** Submission is fixed on Sun 31 Jan 2027 (before: assumed "not before February 2027"), with meetings on 7 Dec and 11 Jan. The repository shows no implementation by 5 Dec, so every build and run milestone moves by three weeks to match `WORKFLOW.md` v3 §7. The buffer before New Year is gone, and January's writing window shrinks to 12–31 Jan. Dated gates G1–G4, MUST-only mode and an experiment freeze on 15 Jan replace the buffer. The 20% relabeling moves to 12–24 Jan to keep D-003's two-week gap.
 
 ---
 
@@ -736,7 +786,7 @@ If a week slips, drop SHOULD items in the order given in D-005. Do not shrink th
 | lian2026reloop | 2026 | preprint; v1 17 Feb 2026 read, later versions up to Oct 2026 not | solver-trusting (perturbation) | medium-high (instance perturbation on structured MILP, but no detector evaluation) | assisted-read 2026-11-16 (v1); full read of latest version pending |
 | fang2026trival | 2026 | preprint | LLM-trusting | high | abstract-only; to-fetch |
 | li2026optargus | 2026 | preprint v1 (12 May 2026) | LLM-trusting (multi-agent auditors; static code checks) | medium (taxonomy and LLM auditing overlap; no instance-based testing) | read-full 2026-11-16 (Fable); spot-check pending |
-| wang2025orgeval | 2025 | preprint | reference-based | medium | to-fetch |
+| wang2025orgeval | 2025 | preprint (arXiv v1, 31 Oct 2025) | reference-based (structural graph isomorphism) | medium | read-full 2026-12-05 (Opus 5.5, PDF text; figures not inspected) |
 | xu2026optiloop | 2026 | preprint | solver-trusting | medium | to-fetch |
 | luo2026constraintinjection | 2026 | preprint | solver-trusting (probe solutions) | medium | to-fetch |
 | klamkin2025dualschool | 2025 | preprint | reference-based | medium | to-fetch |
@@ -762,11 +812,11 @@ If a week slips, drop SHOULD items in the order given in D-005. Do not shrink th
 
 ## docs/literature/positioning_map.md
 
-# Positioning map (D0 output, 2026-11-16; revised the same day after the K1 check)
+# Positioning map (D0 output, 2026-11-16; revised the same day after the K1 check; ORGEval row from the full text, 2026-12-05)
 
 Who has done what on validating LLM-generated optimization models, and how deeply each paper was actually read.
 
-**Read depth:** **F** = full PDF read in a Fable session of 2026-11-16 · **A** = assisted targeted read: fixed questions answered from the arXiv text by a retrieval tool, numbers not yet checked against the PDF · **S** = abstract or machine summary only · **N** = not read, existence confirmed
+**Read depth:** **F** = full PDF read in a Fable session of 2026-11-16 (ORGEval: full PDF text read in an Opus 5.5 session on 2026-12-05, figures not inspected) · **A** = assisted targeted read: fixed questions answered from the arXiv text by a retrieval tool, numbers not yet checked against the PDF · **S** = abstract or machine summary only · **N** = not read, existence confirmed
 
 ## 1. Works that test or verify generated models
 
@@ -776,7 +826,7 @@ Who has done what on validating LLM-generated optimization models, and how deepl
 | **ReLoop** (Lian et al.) | arXiv 2602.15983, preprint; v1 of 17 Feb 2026 read, later versions up to Oct 2026 not | A | Solver: one parameter scaled by an extreme factor (capacity × 0.001, demand × 100, cost × 0.001); objective change below 5% raises a warning (§3.3.2). An LLM picks the parameters | No | RetailOpt-190: 38 retail-inventory MILP archetypes × 5 data variants with fixed order costs and big-M links (§4); MAMO-ComplexLP; IndustryOR | End-to-end accuracy with and without the layer. No precision, recall or per-error-type detection; no false alarms on correct models (v1). Measured by others: Li & Hai 54.9% false positives for a reimplemented threshold rule; ORSMT Table 22 | Aims at missing constraints and objective terms only. Authors state that structural errors can pass and strict accuracy on RetailOpt-190 does not change (§5.4). Code and benchmark public. Closest prior work to V4 and to the instance profiles |
 | **Zadorojniy, Wasserkrug & Farchi** | arXiv 2511.16383 v2 (5 Apr 2026), preprint | F | LLM agents that write a problem-level API, unit tests, an auxiliary model and mutations | No | LPs only (§1); 97 NLP4LP problems (§5) | Mutation coverage 76% / 69% with one LLM-made mutation per problem (Fig. 6a). External check on 9 models: 2 wrong models failed, 5 correct passed, 2 correct failed (Table 1) | LP only; mutations are not class-labeled; no per-class results; false positives measured on 7 correct models |
 | **Opt-Verifier** (Liu et al.) | ICML 2026; arXiv 2605.29556 | F | LLM: back-translation of structure and interpretation of solutions | No | 5 public benchmarks; goal is solving accuracy (Table 1) | Verifier precision 83–93%, recall 68–86% on 30 IndustryOR problems with 270 randomly corrupted models (Tables 5–6); recall on real constraint errors 0.67 / 0.79 (Table 9) | No guarantee; small verifier evaluation; equivalent reformulations not tested |
-| **OptArgus** (Li Z., Guo, Lu, Wang, Song, Shen, Wu, Sun) | arXiv 2605.11738 v1 (12 May 2026), preprint | F | LLM auditors (single agent and multi-agent) that read problem text, symbolic model and code; static code checks in one branch (App. A.3). No solver-based test (App. F) | No for detection; certified references are used to build and label the benchmark | 484 certified artifacts from IndustryOR (10), MAMO (265), NL4Opt (69), ReSocratic (140); 1,266 single-error injections covering 58 of 83 taxonomy types; 6,292 outputs of 13 generators (App. B) | At least one finding on 14.7% of correct artifacts (multi-agent) and 51.7% (single agent); top-ranked finding has the right type in 40.3% of injected cases; artifact-level F1 0.617 on natural outputs (Tables 1–2). 1.0–31.1% of value-matching outputs are wrong (Table 4) | Taxonomy of 83 types that contains our classes, so D-004 maps to it. No detection rate per type; 13 of 31 constraint types not buildable from the seeds, Big-M types among the rare ones (Table 3, App. B.3.1). Counts formulation-quality issues as errors. Benchmark not released (§5) |
+| **OptArgus** (Li Z., Guo, Lu, Wang, Song, Shen, Wu, Sun) | arXiv 2605.11738 v1 (12 May 2026), preprint | F | LLM auditors (single agent and multi-agent) that read problem text, symbolic model and code; static code checks in one branch (App. A.3). Solver runs build and screen the benchmark; in the detector loop they are "not the dominant operation" (App. F, p. 72) | No for detection; certified references are used to build and label the benchmark | 484 certified artifacts from IndustryOR (10), MAMO (265), NL4Opt (69), ReSocratic (140); 1,266 single-error injections covering 58 of 83 taxonomy types; 6,292 outputs of 13 generators (App. B) | At least one finding on 14.7% of correct artifacts (multi-agent) and 51.7% (single agent); top-ranked finding has the right type in 40.3% of injected cases; artifact-level F1 0.617 on natural outputs (Tables 1–2). 1.0–31.1% of value-matching outputs are wrong (Table 4) | Taxonomy of 83 types that contains our classes, so D-004 maps to it. No detection rate per type; 13 of 31 constraint types not buildable from the seeds, Big-M types among the rare ones (Table 3, App. B.3.1). Counts formulation-quality issues as errors. Benchmark not released (§5) |
 | **VeriSimpl** (Abdul Rahman et al.) | ICML 2026; arXiv 2607.20474 | S | Hybrid: solver builds witness points around each constraint, LLM judges them | No | NL4Opt, NLP4LP, ComplexOR, IndustryOR; LP and MILP with logical constraints | Self-verification precision 91.5% at 34.2% coverage (GPT-4o) | Assumes variable definitions are right; no check for requirements the model ignores |
 | **TriVAL** (Fang et al.) | arXiv 2605.23966 (May 2026), preprint | S | LLM validation at three pipeline stages | No | NL4COP (50 problem types, 150 instances) and public benchmarks | Accuracy gains | Detection quality per error class not the target |
 | **SemOPT** (Zhou, Zhang, Wang, Yang, Wang et al.) | arXiv 2609.37361 (29 Sep 2026), preprint | S | Learned semantic reward model, trained on mutated models | No | IndustryOR and others | Repair accuracy | Uses semantic mutation operators for variables, objective, constraints. Read for operator overlap |
@@ -784,7 +834,7 @@ Who has done what on validating LLM-generated optimization models, and how deepl
 | **ORSMT** (Zhang R., Zhou, Lin, Wu, Ge, Song) | arXiv 2610.29145 v1 (21 Oct 2026), preprint | F | SMT solver (Z3, cvc5): exact comparison of feasible region and preference between the written model and the model captured from code, on one fixed instance | No for model–code agreement; requirements from the text only where an adapter supplies them | 3,034 problems from 12 word-problem benchmarks × 6 Qwen2.5 sizes; affine models over real, integer and Boolean variables | 1,905 refuted and 7,867 equivalent model–code pairs (Table 3). Edit study: value comparison misses 43.8% of 10,781 proved changes (relaxed integrality 63.6%, dropped constraints 53.5%); one-direction inclusion misses 53.2%; four sampled points detect 76.0% and accept 99.5% of equivalent pairs (Tables 42–43). 94.6% decided in 10 s; 4 of 14 problems with 1,000 or more constraints (Table 4) | Per instance only; five edit operators without implication, big-M or indexing errors; no instance design. Exact per-instance comparison is the ceiling for our instance tests and an optional comparator. Code public |
 | **FLARE** (Robbins, Lawless, Udell, Vitercik) | arXiv 2608.25220 (25 Aug 2026); listed as NeurIPS 2026 poster | A | Lean proofs written by an LLM agent; also FLARE-NL, an LLM that judges the pair in natural language | Yes | FormulationBench: 20 problems, 109 formulations, 89 pairs (63 positive, 26 negative); evaluated on 54 pairs. Includes capacitated warehouse location, job shop, TSP (Sec. 6.1, Table 4). The NeurIPS listing says 116 formulations | On 54 pairs: value comparison on one instance 83.3%, EquivaMap 81.5%, FLARE 100%, FLARE-NL 100% (95–96% with other backbones) (Tables 1, 3). The NeurIPS listing says 96.9% and 99.3% | Valid for all instances, but a failed proof gives no verdict and no counterexample; no semantic error classes; instance testing only as a one-instance baseline. FLARE-NL is the reference-based LLM baseline to include (V6r). Dataset and code public |
 | **EquivaMap** (Zhai et al.) | ICML 2025 | S | LLM-found variable mapping, then a check | Yes | Dataset of equivalent formulations made by transformations | Better equivalence detection than heuristics | Instance-level equivalence only |
-| **ORGEval** (Wang et al.) | arXiv 2510.27610, preprint | N | Graph isomorphism against a reference (per Li & Hai §2.2) | Yes | ? | ? | Structural comparison can reject valid reformulations (to verify) |
+| **ORGEval** (Wang Z., Zhu, Li Z., Chen C., Han, Lin Y., Lin Z., Gu, Hu, Sun, Ding) | arXiv 2510.27610 v1 (31 Oct 2025), preprint | F (5 Dec; figures not inspected) | Structure: an instantiated LP/MILP becomes a weighted bipartite graph (variable and constraint nodes, coefficients as edge weights). Equivalence means isomorphism up to renaming and reordering of variables and constraints, tested by a Weisfeiler–Lehman variant with a symmetric-decomposability check that makes equal colorings sufficient (Def. 6–7, Def. 3.1, Theorem 3.1, Alg. 1; pp. 5–7). The model verdict uses 5 random parameter configurations (§2.3, §4.2) | Yes, with the same parameter support | Bench4Opt: model–data separated word problems with description, parameter file and reference `.lp` (§4.1); 8 LP and 8 MILP problem classes, among them capacitated facility location, set covering, bin packing, TSP and VRP (Table 4, p. 13). The paper gives 394 word problems (§4.1, §5) and 209 LP/MILP instances (§4); Table 3's rates fit 197 problems × 2 description styles (our arithmetic) | 100% verdict consistency over 5 random configurations, against 94.11% for solver-based value comparison, which could not evaluate more than 60% of the models because the random configurations were infeasible; 5.89% of the evaluable pairs changed verdict (§4.2, Table 2, p. 8). Best direct-prompting accuracy 54.82% (DeepSeek-V3, Claude Opus 4; Table 3). Graph check 0.21 s, 3.83 s and 32.07 s on average for MIPLIB easy, hard and open instances (Table 1). No error classes, no injected errors | Stricter than equivalence in OR by design: slack variables or a different formulation strength make a model "different" (§3.1, p. 5). Every correct non-isomorphic reformulation (our N1–N5) is scored wrong, so a wrong big-M cannot be told from a different valid one (our inference). Instances are random and serve verdict consistency, not error exposure. Formalizes the parameterized setting we use (Def. 2) and an equivalence close to our decision equivalence (model-lossless reduction, Def. 3, p. 4). Code and data availability not stated in v1 (UNVERIFIED) |
 | **RPX** (Bai et al.) | arXiv 2611.15035 (11 Nov 2026), preprint | S | Certificate checker for instance-level MILP reformulations | Yes (source model) | 240 MIPLIB pairs | All certified | Not about natural-language semantics. Peripheral |
 
 ## 2. Benchmarks and generation studies we build on
@@ -807,6 +857,14 @@ Who has done what on validating LLM-generated optimization models, and how deepl
 2. That value agreement hides errors is measured four times (Li & Hai, ORSMT, OptArgus, FLARE's baseline). The thesis replicates it and does not claim it.
 3. ORSMT's 58.2% for Opt-Verifier and 9.5% for ReLoop are flags on model–code pairs. ORSMT notes that these tools check other relations, so the figures are not false-alarm or recall rates with respect to the problem text.
 4. Details and section references: `notes/K1-check-2026-11-16.md`.
+
+## 5. Corrections of 2026-12-05 (ORGEval full text; PDF spot checks)
+
+1. **ORGEval was listed as unread.** Its full text is now read (arXiv v1; figures not inspected; details in `notes/11_wang_2025_orgeval.md`). It already formalizes the parameterized, model–data separated setting (Def. 2) and presents Bench4Opt as the first dataset of that kind (§1). The thesis claims neither (D-001). Its model-lossless reduction (Def. 3) is close to the decision equivalence of D-003. Its structural equivalence rejects valid reformulations by design (§3.1). ORSMT measured the same effect for its structural criterion: 36.6% of equivalence-preserving pairs accepted (Table 42).
+2. **ORGEval's solver baseline as evidence for instance design (our inference).** Random configurations left more than 60% of the models unevaluable because they were infeasible, and 5.89% of the evaluable pairs changed verdict across five configurations (§4.2, Table 2). The paper reads this as unreliability of solving. For the thesis it shows that the instance decides what a value test sees, and that generators must produce feasible instances by construction.
+3. **OptArgus and solvers.** "No solver-based test" was too strong. Solver runs build and screen the benchmark, and App. F (p. 72) calls solver execution "not the dominant operation" in the detector loop. The implementation branch adds deterministic code-contract evidence (§4, p. 16). The detectors remain LLM auditors.
+4. **ORSMT's structural criterion.** It accepts 288 of 787 equivalent pairs (Tables 41–42). 288 equals the reorder and rename rewrites (2 × 144, Table 40), which fits a permutation-only notion like ORGEval's. This is our arithmetic; ORSMT does not name its implementation.
+5. **Spot checks against the PDF text** found no disagreement with this map: OptArgus Tables 1–4, §5 and App. B.3.1; ORSMT Tables 1, 3, 4 and 40–43 and p. 2; Li & Hai §7.2 and EC.3.
 
 ---
 

@@ -63,7 +63,7 @@ Correct reformulations used as negative controls: loose valid constant `max_t C_
 **Note on the demand-tightened constant.** It preserves the optimal value in F2-base but removes feasible solutions that overproduce. In F2-a it is invalid: with a minimum lot above the remaining demand it can make a feasible problem infeasible. It is therefore a negative control only for F2-base, a test of validators that demand feasible-set equality, and a realistic big-M error in F2-a.
 
 ## F3 (SHOULD): Single-machine scheduling with release dates
-Jobs with processing time `p_j`, release date `r_j`, weight `w_j`. Variables: start `S_j >= r_j`, order `δ_jk ∈ {0,1}` for `j < k`. Minimize `Σ_j w_j (S_j + p_j)`. Disjunctive pair `S_j + p_j <= S_k + M(1 - δ_jk)` and `S_k + p_k <= S_j + M δ_jk` with `M = max_j r_j + Σ_j p_j`. Variants add precedence pairs and a "not adjacent to" rule. Full table to be written only if F1 and F2 are done by 30 Nov.
+Jobs with processing time `p_j`, release date `r_j`, weight `w_j`. Variables: start `S_j >= r_j`, order `δ_jk ∈ {0,1}` for `j < k`. Minimize `Σ_j w_j (S_j + p_j)`. Disjunctive pair `S_j + p_j <= S_k + M(1 - δ_jk)` and `S_k + p_k <= S_j + M δ_jk` with `M = max_j r_j + Σ_j p_j`. Variants add precedence pairs and a "not adjacent to" rule. Full table to be written only if F1 and F2 pass gate G2 (Mon 21 Dec) and the pilot passes gate G3 (Mon 28 Dec); F3 is then built in 29 Dec – 4 Jan (D-006). *(Re-baselined 2026-12-05; was 30 Nov.)*
 
 ## Instance generators
 
@@ -107,6 +107,7 @@ Sizes: F1 with 3–6 facilities and 4–10 customers; F2 with 2–3 items and 4�
 | FLARE FormulationBench | SHOULD: public dataset of 20 problems with correct and incorrect reformulation pairs, including capacitated warehouse location (assisted read). Take additional negative controls for F1 from it where the problem matches; check the license and the exact formulation first. Not a replacement: it has 26 negative pairs and no semantic error classes |
 | ReLoop RetailOpt-190 | COULD: public set of 38 retail-inventory MILP archetypes × 5 data variants with fixed order costs and big-M links (assisted read). Close to F2. Two hours to inspect the repository: if an archetype has a reference model and a data schema that fit the interface, use it as an external check for F2. No class-labeled faulty models, so not a replacement |
 | ORSMT checker | COULD: exact comparison of LP exports on single instances, to calibrate the ground truth on a subset (D-005) |
+| ORGEval Bench4Opt (added 2026-12-05) | COULD, availability unverified. Model–data separated word problems with a description, a parameter file and a reference `.lp` (§4.1), including a capacitated facility location class (Table 4). The v1 PDF gives no download link. Not a replacement: no class-labeled faulty models and no negative controls, and the text does not show whether a parameterized reference builder is included. If available, its facility location reference can cross-check F1-base |
 
 ## Consequences
 - Data-binding and data-extraction errors are out of scope because the interface fixes the data schema.
@@ -114,8 +115,8 @@ Sizes: F1 with 3–6 facilities and 4–10 customers; F2 with 2–3 items and 4�
 - LLM-generated code is executed, so candidates run in a subprocess with a time limit and no network access.
 
 ## Kill criteria
-- By 30 Nov: if an F1 or F2 instance class regularly needs more than 5 seconds in HiGHS, shrink sizes before adding profiles.
-- By 7 Dec: if the three generators make almost no errors on a family, add variants with two combined side constraints before adding a family.
+- By Mon 14 Dec for F1 and Mon 21 Dec for F2 (was 30 Nov): if an instance class regularly needs more than 5 seconds in HiGHS, shrink sizes before adding profiles.
+- At the pilot, by Mon 28 Dec (was 7 Dec): if the three generators make almost no errors on a family, add variants with two combined side constraints before adding a family.
 
 ## Red-team findings and resolution
 | Point raised (by) | Accepted / rejected | Reason |

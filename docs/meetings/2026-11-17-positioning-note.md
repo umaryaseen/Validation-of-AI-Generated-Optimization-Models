@@ -1,5 +1,7 @@
 # Positioning note for the supervisors (draft)
 
+> Superseded for the meeting of Mon 7 Dec 2026 by `2026-12-07-positioning-note.md`. Kept as the draft of 17 Nov; whether it was sent is not recorded.
+
 **To:** Florian Rösel, Martin Betz
 **Subject:** Thesis "Validation of AI-generated Optimization Models": proposed focus and a request for a short call
 
