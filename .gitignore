@@ -13,3 +13,4 @@ docs/literature/papers/*.pdf
 *.log
 results/raw/
 .DS_Store
+*.pptx

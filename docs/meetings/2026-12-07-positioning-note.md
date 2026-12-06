@@ -151,7 +151,7 @@ An LLM-generated optimization model can run, solve and return a feasible optimum
 - *Default if left open:* (a), confirmed by e-mail by Wed 9 Dec.
 
 **Q2. Are F1 and F2 the right MUST families, with F3 as SHOULD?**
-- *Proposal:* F1 facility location and F2 lot sizing. Together they carry fixed charges, linking rows, big-M constraints, time indices and logical side constraints, and small instances solve in under a second (D-003). F2 adds the time-index and boundary errors (C3: initial inventory, off-by-one) and the setup big-M (D2) that F1 lacks. F1 also appears in public sets usable for cross-checks: Bench4Opt (Table 4; not publicly released) and FormulationBench (capacitated warehouse location; public). F3 is built only if G2 and G3 are met.
+- *Proposal:* F1 facility location and F2 lot sizing. Together they carry fixed charges, linking rows, big-M constraints, time indices and logical side constraints, and small instances solve in under a second (D-003). F2 adds the time-index and boundary errors (C3: initial inventory, off-by-one) and the setup big-M (D2) that F1 lacks. FormulationBench provides a public capacitated warehouse location cross-check for F1. Bench4Opt includes capacitated facility location (Table 4) and is not publicly released. F3 is built only if G2 and G3 are met.
 - *Alternative:* F3 instead of F2. It brings disjunctive big-M and precedence errors (OptArgus types 3.9.x) but loses F2's time-index errors, and it would need a full specification now.
 - *Also:* should a family match one used by the other theses of the research agenda?
 - *Default if left open:* F1 and F2 MUST, F3 SHOULD.
