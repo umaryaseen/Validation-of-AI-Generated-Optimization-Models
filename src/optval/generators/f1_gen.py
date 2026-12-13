@@ -1,8 +1,10 @@
-"""Seeded, feasible-by-construction instance generators for F1-base (D-003 profiles R, P1-P4).
+"""Seeded, feasible-by-construction instance generators for F1 (D-003 profiles R, P1-P4, P6, P7, plus ``nominal``).
 
-Every generator guarantees ``sum_j u_j >= sum_i d_i`` (so the reference is feasible with all facilities open),
+Every generator guarantees ``sum_j u_j >= sum_i d_i`` (so F1-base and F1-a are feasible with all facilities open),
 ``d_i > 0``, ``u_j > 0``, ``f_j >= 0`` and ``c_ij >= 0``. Capacities are rounded *up* after the demand has been
-rounded, so rounding never breaks the capacity ratio.
+rounded, so rounding never breaks the capacity ratio. Variant data are added on top (``_extras_*``) and repaired so
+that the variant's feasibility certificate holds (F1-b: top-K certificate; F1-c: worst-fit single-source
+certificate, see ``optval.families.f1_cflp``).
 
 Profiles (D-003 table):
 - ``R``  broad realistic baseline (RT-1): magnitudes over two to three decades, mixed integer and fractional values,
@@ -11,16 +13,23 @@ Profiles (D-003 table):
 - ``P1`` heterogeneous, asymmetric data: ``|I| != |J|``, non-geometric cost matrix c_ij = a_i * b_j * noise,
          dispersed demands, capacities and fixed costs (misbinding, indexing).
 - ``P2`` tight capacity: ``sum u`` in ``[1.05, 1.20] * sum d`` (omitted or reversed capacity rows, over-restriction).
+         F1-c capacities may be raised above this range by the single-source repair.
 - ``P3`` high fixed cost relative to shipping cost, slack capacity (relaxed integrality A1, linking omission B2).
 - ``P4`` concentrated demand: one dominant customer with 40-70% of total demand (big-M too small, D2).
-- ``nominal`` benchmark-like ("textbook") data for V1 only, not part of the oracle pool or of the V2/V3 suites:
-         integer demands in multiples of 5, integer capacities in multiples of 10 with total slack
-         ``sum u / sum d`` in [1.3, 1.6], integer transport costs from grid distances, integer fixed costs in
-         multiples of 10 on one common scale. V1 then measures the field's usual single-instance execution
-         accuracy, instead of a single draw from the strengthened profile R.
+- ``P5`` not applicable to F1 (no time index, no initial inventory).
+- ``P6`` F1-a: cost asymmetry inside implication pairs (per pair either the dependent facility a is cheap and the
+         required facility b expensive, so the implication binds, or the reverse); F1-b: cardinality binding
+         (K = smallest feasible count, low fixed costs) or non-binding (K = |J|), 50/50. Base data as in R with
+         moderate ranges. Not applicable to F1-base and F1-c.
+- ``P7`` boundary values: zero fixed cost at one or all facilities, very small fractional demands (0.01-0.5) for
+         some customers, zero shipping costs on some pairs, fractional data. F1 demands stay > 0 (schema).
+- ``nominal`` benchmark-like ("textbook") data for V1 only: integer demands in multiples of 5, integer capacities in
+         multiples of 10 with total slack ``sum u / sum d`` in [1.3, 1.6], integer transport costs from grid
+         distances, integer fixed costs in multiples of 10 on one common scale.
 
-Generators are plain functions of a seed (numpy ``default_rng``) so that pools are reproducible from the config;
-``instance_strategy`` wraps them as Hypothesis strategies for property-based tests.
+Seeding: F1-base uses ``numpy.random.default_rng(seed)`` (unchanged since G1, so the G1 pools are reproducible);
+the variants use ``default_rng([seed, code])`` with a fixed code per specification. Generators are plain functions of
+a seed; ``instance_strategy`` wraps them as Hypothesis strategies for property-based tests.
 """
 
 from __future__ import annotations
@@ -32,7 +41,15 @@ from typing import Any, Callable
 import numpy as np
 from hypothesis import strategies as st
 
-PROFILES: tuple[str, ...] = ("R", "P1", "P2", "P3", "P4", "nominal")
+PROFILES: tuple[str, ...] = ("R", "P1", "P2", "P3", "P4", "P6", "P7", "nominal")
+SPEC_CODES: dict[str, int | None] = {"F1-base": None, "F1-a": 12, "F1-b": 13, "F1-c": 14}
+# Targeted profiles that apply to each specification (V3 round-robin, D-005)
+APPLICABLE_TARGETED: dict[str, tuple[str, ...]] = {
+    "F1-base": ("P1", "P2", "P3", "P4", "P7"),
+    "F1-a": ("P1", "P2", "P3", "P4", "P6", "P7"),
+    "F1-b": ("P1", "P2", "P3", "P4", "P6", "P7"),
+    "F1-c": ("P1", "P2", "P3", "P4", "P7"),
+}
 
 
 @dataclass(frozen=True)
@@ -214,23 +231,160 @@ def gen_nominal(rng: np.random.Generator, sizes: Sizes) -> dict[str, Any]:
         return {"I": I, "J": J, "d": d, "u": u, "f": f, "c": c}
 
 
+def gen_P6(rng: np.random.Generator, sizes: Sizes) -> dict[str, Any]:
+    """Base data for P6 (the pair and cardinality design is applied by the variant extras): R-like, moderate ranges."""
+    n_i, n_j = _sizes(rng, sizes)
+    demand = 10 ** rng.uniform(0.5, 2.0) * rng.lognormal(0, 0.5, size=n_i)
+    ratio = rng.uniform(1.5, 3.0)
+    cap_w = rng.lognormal(0, 0.4, size=n_j)
+    cost = _geometric_costs(rng, n_i, n_j, 10 ** rng.uniform(-1, 0.3))
+    fixed = _fixed_costs(rng, cost, float(demand.sum()), np.full(n_j, 10 ** rng.uniform(-0.5, 0.7)))
+    return _assemble(rng, demand, cap_w, ratio, cost, fixed)
+
+
+def gen_P7(rng: np.random.Generator, sizes: Sizes) -> dict[str, Any]:
+    """Boundary values: zero fixed costs, tiny fractional demands, zero shipping costs, fractional data."""
+    n_i, n_j = _sizes(rng, sizes)
+    demand = 10 ** rng.uniform(0.3, 2.0) * rng.lognormal(0, 0.6, size=n_i)
+    tiny = rng.random(n_i) < 0.3
+    demand[tiny] = rng.uniform(0.01, 0.5, size=int(tiny.sum()))
+    ratio = 10 ** rng.uniform(math.log10(1.05), math.log10(3.0))
+    cap_w = rng.lognormal(0, 0.5, size=n_j)
+    cost = _geometric_costs(rng, n_i, n_j, 10 ** rng.uniform(-1, 0.3))
+    cost[rng.random(cost.shape) < 0.15] = 0.0
+    fixed = _fixed_costs(rng, cost, float(demand.sum()), np.full(n_j, 10 ** rng.uniform(-0.7, 0.7)))
+    if rng.random() < 0.3:
+        fixed[:] = 0.0
+    else:
+        fixed[rng.integers(0, n_j)] = 0.0
+    data = _assemble(rng, demand, cap_w, ratio, cost, fixed, cap_mode="dec")
+    for i in data["I"]:  # fractional data: keep two decimals, never integers by construction
+        data["d"][i] = max(0.01, round(data["d"][i] + (0.37 if data["d"][i] == int(data["d"][i]) else 0.0), 2))
+    total = sum(data["d"].values())
+    while sum(data["u"].values()) < total:
+        data["u"][data["J"][0]] = round(data["u"][data["J"][0]] + 1.0, 2)
+    return data
+
+
 GENERATORS: dict[str, Callable[[np.random.Generator, Sizes], dict[str, Any]]] = {
     "R": gen_R,
     "P1": gen_P1,
     "P2": gen_P2,
     "P3": gen_P3,
     "P4": gen_P4,
+    "P6": gen_P6,
+    "P7": gen_P7,
     "nominal": gen_nominal,
 }
 
 
-def generate(profile: str, seed: int, sizes: Sizes = Sizes()) -> dict[str, Any]:
-    """Deterministic: the same ``(profile, seed, sizes)`` always gives the same instance."""
+# --------------------------------------------------------------------------------------------------------------------
+# Variant extras (F1-a pairs, F1-b cardinality and minimum shipments, F1-c single-source repair)
+# --------------------------------------------------------------------------------------------------------------------
+
+
+def _floor2(v: float) -> float:
+    return math.floor(v * 100) / 100
+
+
+def _ceil2(v: float) -> float:
+    return math.ceil(v * 100 - 1e-9) / 100
+
+
+def _extras_a(rng: np.random.Generator, data: dict[str, Any], profile: str) -> dict[str, Any]:
+    J = list(data["J"])
+    n_pairs = 1 if len(J) <= 3 else int(rng.integers(1, 3))
+    pairs: list[list[str]] = []
+    while len(pairs) < n_pairs:
+        a, b = (str(x) for x in rng.choice(J, size=2, replace=False))
+        if [a, b] not in pairs and [b, a] not in pairs:
+            pairs.append([a, b])
+    data["P"] = pairs
+    if profile == "P6":  # cost asymmetry inside the pairs
+        for a, b in pairs:
+            base = max(data["f"][a], data["f"][b], 1.0)
+            if rng.random() < 0.5:  # dependent facility attractive, required facility expensive: implication binds
+                data["f"][a] = round(base * rng.uniform(0.05, 0.3), 2)
+                data["f"][b] = round(base * rng.uniform(2.0, 4.0), 2)
+                for i in data["I"]:
+                    data["c"][i][a] = round(data["c"][i][a] * rng.uniform(0.3, 0.7), 2)
+            else:  # reverse asymmetry: implication typically slack
+                data["f"][a] = round(base * rng.uniform(2.0, 4.0), 2)
+                data["f"][b] = round(base * rng.uniform(0.05, 0.3), 2)
+    return data
+
+
+def _extras_b(rng: np.random.Generator, data: dict[str, Any], profile: str) -> dict[str, Any]:
+    J = list(data["J"])
+    D = sum(data["d"].values())
+    by_cap = sorted(J, key=lambda j: (-data["u"][j], j))
+    acc, k_min = 0.0, len(J)
+    for k, j in enumerate(by_cap, start=1):
+        acc += data["u"][j]
+        if acc >= D:
+            k_min = k
+            break
+    if profile == "P6":
+        if rng.random() < 0.5:  # binding: smallest feasible K and cheap facilities (the optimum wants more)
+            K = k_min
+            for j in J:
+                data["f"][j] = round(data["f"][j] * rng.uniform(0.05, 0.2), 2)
+        else:
+            K = len(J)
+    elif profile == "nominal":
+        K = int(rng.integers(k_min, len(J) + 1))
+    else:
+        K = int(rng.integers(k_min, len(J) + 1))
+    data["K"] = int(K)
+    frac = rng.uniform(0.05, 0.5, size=len(J))
+    mm: dict[str, float] = {}
+    for k, j in enumerate(J):
+        v = frac[k] * min(data["u"][j], D / K)
+        if profile == "nominal":
+            mm[j] = float(5 * math.floor(v / 5))
+        elif profile == "P7" and rng.random() < 0.3:
+            mm[j] = 0.0
+        else:
+            mm[j] = _floor2(v)
+    data["m"] = mm
+    return data
+
+
+def _extras_c(rng: np.random.Generator, data: dict[str, Any], profile: str) -> dict[str, Any]:
+    """Raise capacities until the worst-fit decreasing single-source certificate succeeds (deterministic)."""
+    step = 10.0 if profile == "nominal" else 0.01
+    while True:
+        res = dict(data["u"])
+        failed: tuple[str, float] | None = None
+        for i in sorted(data["I"], key=lambda i: (-data["d"][i], i)):
+            j = max(sorted(res), key=lambda j: res[j])
+            if res[j] < data["d"][i] - 1e-9:
+                failed = (j, data["d"][i] - res[j])
+                break
+            res[j] -= data["d"][i]
+        if failed is None:
+            return data
+        j, deficit = failed
+        data["u"][j] = round(data["u"][j] + step * math.ceil(deficit / step - 1e-9), 2)
+
+
+EXTRAS: dict[str, Callable[[np.random.Generator, dict[str, Any], str], dict[str, Any]]] = {
+    "F1-a": _extras_a, "F1-b": _extras_b, "F1-c": _extras_c,
+}
+
+
+def generate(profile: str, seed: int, sizes: Sizes = Sizes(), spec_id: str = "F1-base") -> dict[str, Any]:
+    """Deterministic: the same ``(profile, seed, sizes, spec_id)`` always gives the same instance."""
     if profile not in GENERATORS:
-        raise KeyError(f"unknown profile {profile!r}; Sprint 1 has {PROFILES}")
-    return GENERATORS[profile](np.random.default_rng(seed), sizes)
+        raise KeyError(f"unknown F1 profile {profile!r}; F1 has {PROFILES} (P5 does not apply to F1)")
+    code = SPEC_CODES[spec_id]
+    rng = np.random.default_rng(seed if code is None else [seed, code])
+    data = GENERATORS[profile](rng, sizes)
+    if spec_id in EXTRAS:
+        data = EXTRAS[spec_id](rng, data, profile)
+    return data
 
 
-def instance_strategy(profile: str, sizes: Sizes = Sizes()) -> st.SearchStrategy[dict[str, Any]]:
+def instance_strategy(profile: str, sizes: Sizes = Sizes(), spec_id: str = "F1-base") -> st.SearchStrategy[dict[str, Any]]:
     """Hypothesis strategy over seeds (shrinking acts on the seed, not on the data)."""
-    return st.integers(min_value=0, max_value=2**31 - 1).map(lambda s: generate(profile, s, sizes))
+    return st.integers(min_value=0, max_value=2**31 - 1).map(lambda s: generate(profile, s, sizes, spec_id))

@@ -38,7 +38,9 @@ class AlertType(str, Enum):
     """What kind of discrepancy a validator claims (D-005 reporting columns)."""
 
     DECISION_ERROR = "decision_error"  # status or optimal value or decision feasibility differs
-    REGION_ONLY = "region_only"  # feasible region differs, optimal decisions do not (probes S, W; not built yet)
+    REGION_ONLY = "region_only"  # feasible region differs, optimal decisions do not (classified per candidate in reports)
+    PROBE = "probe"  # raw discrepancy found by probe X, S or W; the report classifies it with the oracle label:
+    # detection (oracle-faulty candidate), region-only (oracle-equivalent N3) or strict false alarm (REF, N1, N2, N4, N5)
     QUALITY_ONLY = "quality_only"  # formulation quality (LP gap, nodes); never an error
     UNRESOLVED = "unresolved"  # TIMEOUT or NUMERICAL_UNCERTAIN on either side
 
@@ -63,9 +65,16 @@ class SolverSettings:
     mip_feasibility_tolerance: float = 1e-6
     threads: int = 1
     random_seed: int = 0
+    # Integer polishing of candidate/reference optima (D-005 amendment, G2): after an OPTIMAL MIP solve, fix every
+    # integer variable to its rounded value and re-solve the LP, so decisions are read at an exactly integral point.
+    # Off by default (G1 behaviour); omitted from ``to_dict`` while off so G1 fingerprints and cache keys are unchanged.
+    polish_integers: bool = False
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        if not self.polish_integers:
+            d.pop("polish_integers")
+        return d
 
     def fingerprint(self, solver_version: str = "") -> str:
         payload = json.dumps({"settings": self.to_dict(), "solver": solver_version}, sort_keys=True)
@@ -128,7 +137,7 @@ class Instance:
     instance_id: str
     spec_id: str
     pool: str  # dev | oracle | eval
-    profile: str  # R | P1 | ... | P4
+    profile: str  # R | P1 | ... | P7 | nominal
     seed: int
     hash: str  # SHA-256 of the canonical JSON of ``data``
     data: dict[str, Any] = field(compare=False, hash=False, repr=False)
@@ -157,8 +166,46 @@ class CandidateSpec:
 
 
 @dataclass(frozen=True)
+class Row:
+    """One linear requirement over the decision names (probe S, D-005): ``sum coef * decision[name][idx] (sense) rhs``.
+
+    Rows are written from the specification text, not from the reference linearization; they must hold at every
+    point the specification allows (so S raises no flag on the reference model)."""
+
+    name: str
+    terms: tuple[tuple[str, Hashable, float], ...]  # (decision name, index, coefficient)
+    sense: str  # "<=" | ">=" | "=="
+    rhs: float
+
+    def as_leq(self) -> list[tuple[str, tuple[tuple[str, Hashable, float], ...], float]]:
+        """Split into ``<=`` rows ``(name, terms, rhs)``; an equality gives two rows."""
+        neg = tuple((n, i, -c) for n, i, c in self.terms)
+        if self.sense == "<=":
+            return [(self.name, self.terms, self.rhs)]
+        if self.sense == ">=":
+            return [(self.name, neg, -self.rhs)]
+        if self.sense == "==":
+            return [(self.name + "<=", self.terms, self.rhs), (self.name + ">=", neg, -self.rhs)]
+        raise ValueError(f"unknown sense {self.sense!r}")
+
+
+@dataclass(frozen=True)
+class RequirementGroup:
+    """A named group of requirement rows; probe S maximizes the largest violation in each group with one solve."""
+
+    name: str
+    rows: tuple[Row, ...]
+
+
+@dataclass(frozen=True)
 class Family:
-    """Everything the harness needs to know about one specification."""
+    """Everything the harness needs to know about one specification.
+
+    ``requirements``, ``binary_decisions`` and ``decision_bounds`` are used by the probes S and W (D-005):
+    ``requirements(data)`` gives the specification's requirement rows over the decision names, ``binary_decisions``
+    names the decisions that the specification declares binary, and ``decision_bounds(data)`` gives a valid upper
+    bound on the absolute value of every decision at every point the specification allows (used for the probe box
+    and to scale random witness objectives)."""
 
     spec_id: str
     spec_text: str
@@ -167,6 +214,10 @@ class Family:
     decision_expressions: Callable[[Any], dict]
     expected_indices: Callable[[dict], dict[str, set]]
     recompute_cost: Callable[[dict, Decisions], float]
+    requirements: Callable[[dict], list[RequirementGroup]] | None = None
+    binary_decisions: tuple[str, ...] = ()
+    decision_bounds: Callable[[dict], dict[str, float]] | None = None
+    validate_data: Callable[[dict], None] | None = None
 
 
 @dataclass

@@ -34,7 +34,8 @@ from typing import Any, Callable, Hashable, Mapping, Protocol
 import pyomo.environ as pyo
 
 from optval.config import SandboxConfig
-from optval.solver import solve_model
+from optval.probe_exec import execute_probe
+from optval.solver import polish_integer_solution, solve_model
 from optval.types import (
     CandidateResult,
     Decisions,
@@ -124,6 +125,8 @@ def execute_candidate(cand: _HasContract, data: dict, settings: SolverSettings, 
         return _contract_fail(f"model has {n_obj} active objectives, expected 1", settings, build_time)
 
     rec, loaded = solve_model(model, settings)
+    if settings.polish_integers and rec.status == Outcome.OPTIMAL and loaded:
+        polish_integer_solution(model, settings, rec)
     rec.build_time_s = build_time
     indices = {name: [idx for idx, _ in items] for name, items in collected.items()}
     values: dict[str, dict[Hashable, float | None]] | None = None
@@ -203,6 +206,8 @@ def finalize(raw: Mapping[str, Any], family: Family, data: dict, tol: Tolerances
 class Executor(Protocol):
     def run(self, data: dict) -> dict: ...
 
+    def run_probe(self, data: dict, request: dict) -> dict: ...
+
     def close(self) -> None: ...
 
 
@@ -216,6 +221,9 @@ class InProcessExecutor:
 
     def run(self, data: dict) -> dict:
         return execute_candidate(self.cand, data, self.settings, self.build_timeout_s)
+
+    def run_probe(self, data: dict, request: dict) -> dict:
+        return execute_probe(self.cand, data, request, self.settings, self.build_timeout_s)
 
     def close(self) -> None:
         pass
@@ -238,10 +246,16 @@ def _worker_main(conn: Any, ref: str, settings: SolverSettings, build_timeout_s:
         if msg is None:
             break
         try:
-            out = execute_candidate(cand, msg, settings, build_timeout_s)
-            conn.send(out)
+            if isinstance(msg, tuple) and msg and msg[0] == "probe":
+                conn.send(execute_probe(cand, msg[1], msg[2], settings, build_timeout_s))
+            else:
+                conn.send(execute_candidate(cand, msg, settings, build_timeout_s))
         except BaseException:
-            conn.send(_contract_fail("worker error: " + traceback.format_exc(limit=3), settings))
+            if isinstance(msg, tuple):
+                conn.send({"error": "worker error: " + traceback.format_exc(limit=3), "solver_calls": 0,
+                           "wall_time_s": 0.0})
+            else:
+                conn.send(_contract_fail("worker error: " + traceback.format_exc(limit=3), settings))
     conn.close()
 
 
@@ -292,24 +306,38 @@ class SandboxExecutor:
             self._conn.close()
         self._proc, self._conn = None, None
 
-    def run(self, data: dict) -> dict:
+    def _call(self, msg: Any, deadline_s: float) -> tuple[Any, str | None]:
         if self._load_error is None and self._proc is None:
             self._start()
         if self._load_error is not None:
-            return _contract_fail(self._load_error, self.settings)
-        t0 = time.perf_counter()
+            return None, self._load_error
         try:
-            self._conn.send(data)
-            if self._conn.poll(self.deadline_s):
-                return self._conn.recv()
-            detail = f"exceeds the sandbox limit ({self.deadline_s:.1f}s wall clock); worker killed"
+            self._conn.send(msg)
+            if self._conn.poll(deadline_s):
+                return self._conn.recv(), None
+            detail = f"exceeds the sandbox limit ({deadline_s:.1f}s wall clock); worker killed"
         except (EOFError, OSError, BrokenPipeError) as exc:
             detail = f"sandbox worker crashed: {type(exc).__name__}"
         self._kill()
         self.restarts += 1
-        out = _contract_fail(detail, self.settings)
+        return None, detail
+
+    def run(self, data: dict) -> dict:
+        t0 = time.perf_counter()
+        out, err = self._call(data, self.deadline_s)
+        if err is None:
+            return out
+        out = _contract_fail(err, self.settings)
         out["record"]["wall_time_s"] = time.perf_counter() - t0
         return out
+
+    def run_probe(self, data: dict, request: dict) -> dict:
+        """Probe request (``optval.probe_exec``). Deadline: build plus ``probe_max_solves`` solver time limits."""
+        deadline = self.sandbox.build_timeout_s + self.sandbox.probe_max_solves * self.settings.time_limit_s + self.sandbox.grace_s
+        out, err = self._call(("probe", data, request), deadline)
+        if err is None:
+            return out
+        return {"error": err, "solver_calls": 0, "wall_time_s": 0.0}
 
     def close(self) -> None:
         if self._conn is not None:

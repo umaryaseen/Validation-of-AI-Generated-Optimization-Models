@@ -1,0 +1,106 @@
+# F2 mutation sites (D-004 rule 4), fixed 2026-12-13 for gate G2 (Sprint 2) before any validator was run on them.
+# Same entry format as experiments/benchmark/f1/mutants.yaml.
+
+specs:
+  # ===================================================================================================================
+  - spec_id: F2-base
+    reference: {id: REF, ref: "optval.families.f2_clsp:REF_BASE"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f2_mutants:base_A1", site: "z_pt domain", operator: "Binary -> [0, 1]", visible_when: "positive setup costs (fractional setups are cheaper)", target_profile: P3}
+      - {id: A2, class: A2, ref: "optval.mutants.f2_mutants:base_A2", site: "q_pt domain", operator: "NonNegativeReals -> NonNegativeIntegers", visible_when: "fractional demand or capacity", target_profile: P7}
+      - {id: A3_inv, class: A3, ref: "optval.mutants.f2_mutants:base_A3_inv", site: "inv_pt domain", operator: "non-negativity dropped (backlogging)", visible_when: "delaying production saves setups or holding", target_profile: P3}
+      - {id: B1_cap, class: B1, ref: "optval.mutants.f2_mutants:base_B1_cap", site: "(cap)", operator: "rows deleted", visible_when: "capacity binds", target_profile: P2}
+      - {id: B2_set, class: B2, ref: "optval.mutants.f2_mutants:base_B2_set", site: "(set)", operator: "rows deleted (only q-z coupling, D-004 rule 5)", visible_when: "setup costs positive", target_profile: P3}
+      - {id: B3_inv, class: B3, ref: "optval.mutants.f2_mutants:base_B3_inv", site: "new rows", operator: "inv_pt <= d_p,t+1, no end stock (spurious rule)", visible_when: "the optimal plan holds stock for more than one period (batching)", target_profile: P3}
+      - {id: C1_cap, class: C1, ref: "optval.mutants.f2_mutants:base_C1_cap", site: "(cap)", operator: "<= reversed to >=", visible_when: "almost always", target_profile: any}
+      - {id: C2_rot, class: C2, ref: "optval.mutants.f2_mutants:base_C2_rot", site: "(cap) coefficient", operator: "a_p replaced by a_{p+1} (cyclic)", visible_when: "heterogeneous a_p and binding capacity", target_profile: P1}
+      - {id: C3_off, class: C3, ref: "optval.mutants.f2_mutants:base_C3_off", site: "(bal) time index", operator: "q_p,t-1 instead of q_pt (off-by-one)", visible_when: "demand in period 1 not covered by I0, or varying demand", target_profile: P5}
+      - {id: C3_I0, class: C3, ref: "optval.mutants.f2_mutants:base_C3_I0", site: "(bal) boundary", operator: "I0_p dropped (inv_p,0 = 0)", visible_when: "I0_p > 0", target_profile: P5}
+      - {id: C3_cap, class: C3, ref: "optval.mutants.f2_mutants:base_C3_cap", site: "(cap) index set", operator: "a_p q_pt <= C_t per item instead of summed", visible_when: "items compete for capacity", target_profile: P2}
+      - {id: D2_dem, class: D2, ref: "optval.mutants.f2_mutants:base_D2_dem", site: "(set) constant", operator: "C_t / a_p replaced by d_pt", visible_when: "the optimal plan produces ahead of demand (high setup cost, peaks)", target_profile: P4}
+      - {id: D3, class: D3, ref: "optval.mutants.f2_mutants:base_D3", site: "(set)", operator: "q_pt <= (C_t / a_p)(1 - z_pt)", visible_when: "almost always", target_profile: any}
+      - {id: E1_setup, class: E1, ref: "optval.mutants.f2_mutants:base_E1_setup", site: "objective", operator: "setup-cost term dropped", visible_when: "setup cost positive at the optimum", target_profile: any}
+      - {id: E2_hq, class: E2, ref: "optval.mutants.f2_mutants:base_E2_hq", site: "objective holding term", operator: "h_p applied to q_pt instead of inv_pt (D-004 example)", visible_when: "heterogeneous data, production differs from stock", target_profile: P1}
+      - {id: E3, class: E3, ref: "optval.mutants.f2_mutants:base_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f2_mutants:base_N1", description: "cumulative production form; inv[p,t] = I0_p + cumulative production - cumulative demand"}
+      - {id: N2, class: N2, ref: "optval.mutants.f2_mutants:base_N2", description: "loose valid setup constant max_t C_t / a_p"}
+      - {id: N3, class: N3, ref: "optval.mutants.f2_mutants:base_N3", expected_region_only: true, description: "demand-tightened setup constant min(C_t / a_p, sum_{tau >= t} d_p,tau): optimality-preserving tightening (D-003 note)"}
+      - {id: N4, class: N4, ref: "optval.mutants.f2_mutants:base_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f2_mutants:base_N5", description: "redundant rows on total production and on inventory"}
+    deferred_sites:
+      - {id: B1_bal, class: B1, reason: "deleting (bal) is trivially visible on every instance (zero cost); B1_cap kept"}
+      - {id: D1, class: D1, reason: "no implication in F2"}
+      - {id: D4, class: D4, reason: "no logical operator in F2-base; D4 lives in F2-b and F2-c"}
+
+  # ===================================================================================================================
+  - spec_id: F2-a
+    reference: {id: REF, ref: "optval.families.f2_clsp:REF_A"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f2_mutants:a_A1", site: "z_pt domain", operator: "Binary -> [0, 1]", visible_when: "positive setup costs; fractional z also weakens the minimum lot", target_profile: P3}
+      - {id: A3_inv, class: A3, ref: "optval.mutants.f2_mutants:a_A3_inv", site: "inv_pt domain", operator: "non-negativity dropped", visible_when: "backlogging saves cost", target_profile: P3}
+      - {id: B1_lot, class: B1, ref: "optval.mutants.f2_mutants:a_B1_lot", site: "(lot)", operator: "rows deleted", visible_when: "the optimum would produce less than L_p", target_profile: P5}
+      - {id: B2_set, class: B2, ref: "optval.mutants.f2_mutants:a_B2_set", site: "(set)", operator: "rows deleted ((lot) still forces production when z = 1)", visible_when: "setup costs positive", target_profile: P3}
+      - {id: C1_lot, class: C1, ref: "optval.mutants.f2_mutants:a_C1_lot", site: "(lot)", operator: ">= reversed to <=", visible_when: "a lot above L_p is optimal", target_profile: P3}
+      - {id: C2_lot, class: C2, ref: "optval.mutants.f2_mutants:a_C2_lot", site: "(lot) coefficient", operator: "L_p replaced by L_{p+1} (cyclic)", visible_when: "heterogeneous L_p and a binding minimum lot", target_profile: P1}
+      - {id: C3_I0, class: C3, ref: "optval.mutants.f2_mutants:a_C3_I0", site: "(bal) boundary", operator: "I0_p dropped", visible_when: "I0_p > 0", target_profile: P5}
+      - {id: D2_tight, class: D2, ref: "optval.mutants.f2_mutants:a_D2_tight", site: "(set) constant", operator: "C_t / a_p replaced by min(C_t / a_p, remaining demand) (valid in F2-base, invalid with L_p)", visible_when: "a lot of L_p above the remaining demand is needed or optimal", target_profile: P5}
+      - {id: D3_lot, class: D3, ref: "optval.mutants.f2_mutants:a_D3_lot", site: "(lot)", operator: "q_pt >= L_p (1 - z_pt)", visible_when: "almost always", target_profile: any}
+      - {id: E1_hold, class: E1, ref: "optval.mutants.f2_mutants:a_E1_hold", site: "objective", operator: "holding-cost term dropped", visible_when: "the optimal plan carries stock", target_profile: P3}
+      - {id: E2_srot, class: E2, ref: "optval.mutants.f2_mutants:a_E2_srot", site: "objective setup term", operator: "s_p replaced by s_{p+1} (cyclic)", visible_when: "heterogeneous setup costs", target_profile: P1}
+      - {id: E3, class: E3, ref: "optval.mutants.f2_mutants:a_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f2_mutants:a_N1", description: "cumulative production form with minimum lots"}
+      - {id: N2, class: N2, ref: "optval.mutants.f2_mutants:a_N2", description: "loose valid setup constant max_t C_t / a_p"}
+      - {id: N4, class: N4, ref: "optval.mutants.f2_mutants:a_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f2_mutants:a_N5", description: "redundant rows on total production and on inventory"}
+    deferred_sites:
+      - {id: N3, class: N3, reason: "the demand-tightened constant is invalid in F2-a (D-003 note); it is the D2_tight mutant here"}
+
+  # ===================================================================================================================
+  - spec_id: F2-b
+    reference: {id: REF, ref: "optval.families.f2_clsp:REF_B"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f2_mutants:b_A1", site: "z_pt domain", operator: "Binary -> [0, 1]", visible_when: "positive setup costs; z_pt + z_rt <= 1 admits two half setups", target_profile: P6}
+      - {id: A3_inv, class: A3, ref: "optval.mutants.f2_mutants:b_A3_inv", site: "inv_pt domain", operator: "non-negativity dropped", visible_when: "backlogging saves cost", target_profile: P3}
+      - {id: B1_inc, class: B1, ref: "optval.mutants.f2_mutants:b_B1_inc", site: "(inc)", operator: "rows deleted", visible_when: "the optimum sets up both items of a pair in one period", target_profile: P6}
+      - {id: B2_set, class: B2, ref: "optval.mutants.f2_mutants:b_B2_set", site: "(set)", operator: "rows deleted", visible_when: "setup costs positive", target_profile: P3}
+      - {id: C1_cap, class: C1, ref: "optval.mutants.f2_mutants:b_C1_cap", site: "(cap)", operator: "<= reversed to >=", visible_when: "almost always", target_profile: any}
+      - {id: C2_rot, class: C2, ref: "optval.mutants.f2_mutants:b_C2_rot", site: "(cap) coefficient", operator: "a_p replaced by a_{p+1} (cyclic)", visible_when: "heterogeneous a_p and binding capacity", target_profile: P1}
+      - {id: C3_inc_t, class: C3, ref: "optval.mutants.f2_mutants:b_C3_inc_t", site: "(inc) time index", operator: "z_pt + z_r,t+1 <= 1 instead of z_pt + z_rt <= 1", visible_when: "a pair is set up in consecutive periods, or both in one period", target_profile: P6}
+      - {id: D2_dem, class: D2, ref: "optval.mutants.f2_mutants:b_D2_dem", site: "(set) constant", operator: "C_t / a_p replaced by d_pt", visible_when: "the optimal plan produces ahead of demand", target_profile: P4}
+      - {id: D3_inc, class: D3, ref: "optval.mutants.f2_mutants:b_D3_inc", site: "(inc)", operator: "z_pt <= z_rt (instead of z_pt <= 1 - z_rt)", visible_when: "the optimum sets up p without r", target_profile: P6}
+      - {id: D4_xor, class: D4, ref: "optval.mutants.f2_mutants:b_D4_xor", site: "(inc)", operator: "z_pt + z_rt = 1 (exactly one, D-004 example)", visible_when: "the optimum sets up neither item in some period", target_profile: P3}
+      - {id: E1_setup, class: E1, ref: "optval.mutants.f2_mutants:b_E1_setup", site: "objective", operator: "setup-cost term dropped", visible_when: "setup cost positive at the optimum", target_profile: any}
+      - {id: E3, class: E3, ref: "optval.mutants.f2_mutants:b_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f2_mutants:b_N1", description: "cumulative production form with incompatibility rows"}
+      - {id: N2, class: N2, ref: "optval.mutants.f2_mutants:b_N2", description: "loose valid setup constant max_t C_t / a_p"}
+      - {id: N4, class: N4, ref: "optval.mutants.f2_mutants:b_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f2_mutants:b_N5", description: "redundant rows on total production and on inventory"}
+    deferred_sites:
+      - {id: C2_pair, class: C2, reason: "with two items there is no other pair to misbind; C2 is covered by C2_rot"}
+
+  # ===================================================================================================================
+  - spec_id: F2-c
+    reference: {id: REF, ref: "optval.families.f2_clsp:REF_C"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f2_mutants:c_A1", site: "z_pt domain", operator: "Binary -> [0, 1]", visible_when: "positive setup costs; fractional setups also relax the limit", target_profile: P6}
+      - {id: A2, class: A2, ref: "optval.mutants.f2_mutants:c_A2", site: "q_pt domain", operator: "NonNegativeReals -> NonNegativeIntegers", visible_when: "fractional data", target_profile: P7}
+      - {id: B1_card, class: B1, ref: "optval.mutants.f2_mutants:c_B1_card", site: "(card)", operator: "rows deleted", visible_when: "the setup limit binds", target_profile: P6}
+      - {id: B2_set, class: B2, ref: "optval.mutants.f2_mutants:c_B2_set", site: "(set)", operator: "rows deleted", visible_when: "setup costs positive", target_profile: P3}
+      - {id: C1_card, class: C1, ref: "optval.mutants.f2_mutants:c_C1_card", site: "(card)", operator: "<= reversed to >=", visible_when: "the optimum sets up fewer than S items in some period", target_profile: P3}
+      - {id: C3_card, class: C3, ref: "optval.mutants.f2_mutants:c_C3_card", site: "(card) index set", operator: "one row over all periods instead of one per period", visible_when: "more than S setups in total are needed", target_profile: P5}
+      - {id: C3_I0, class: C3, ref: "optval.mutants.f2_mutants:c_C3_I0", site: "(bal) boundary", operator: "I0_p dropped", visible_when: "I0_p > 0", target_profile: P5}
+      - {id: D2_dem, class: D2, ref: "optval.mutants.f2_mutants:c_D2_dem", site: "(set) constant", operator: "C_t / a_p replaced by d_pt", visible_when: "the optimal plan produces ahead of demand", target_profile: P4}
+      - {id: D4_eq, class: D4, ref: "optval.mutants.f2_mutants:c_D4_eq", site: "(card)", operator: "<= S read as = S", visible_when: "the optimum sets up fewer than S items in some period", target_profile: P6}
+      - {id: E1_hold, class: E1, ref: "optval.mutants.f2_mutants:c_E1_hold", site: "objective", operator: "holding-cost term dropped", visible_when: "the optimal plan carries stock", target_profile: P3}
+      - {id: E2_hq, class: E2, ref: "optval.mutants.f2_mutants:c_E2_hq", site: "objective holding term", operator: "h_p applied to q_pt instead of inv_pt", visible_when: "production differs from stock", target_profile: P1}
+      - {id: E3, class: E3, ref: "optval.mutants.f2_mutants:c_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f2_mutants:c_N1", description: "cumulative production form with the setup limit"}
+      - {id: N2, class: N2, ref: "optval.mutants.f2_mutants:c_N2", description: "loose valid setup constant max_t C_t / a_p"}
+      - {id: N4, class: N4, ref: "optval.mutants.f2_mutants:c_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f2_mutants:c_N5", description: "redundant rows on total production and on inventory"}
+    deferred_sites:
+      - {id: D1, class: D1, reason: "no implication in F2"}

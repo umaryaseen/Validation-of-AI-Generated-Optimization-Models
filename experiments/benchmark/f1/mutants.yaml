@@ -1,113 +1,116 @@
-# F1-base mutation sites (D-004 rule 4: sites listed before validators are run).
-# Fixed on 2026-12-13 for Sprint 1 (gate G1). Classes from D-004; references are importable candidates.
-spec_id: F1-base
+# F1 mutation sites (D-004 rule 4: sites listed before validators are run).
+# F1-base sites A1..E1 fixed 2026-12-13 for gate G1; the remaining F1-base sites and F1-a/b/c fixed 2026-12-13 for
+# gate G2 (Sprint 2), before any validator was run on them. Classes from D-004. Each entry: id, D-004 class, importable
+# candidate, site, operator, the instance condition under which the error is visible (D-004), and the targeted profile
+# meant to expose it (D-003). unit_factor declares an objective unit change (N4) that the value comparison normalizes.
 
-reference:
-  id: REF
-  ref: optval.families.f1_cflp
+specs:
+  # ===================================================================================================================
+  - spec_id: F1-base
+    reference: {id: REF, ref: optval.families.f1_cflp}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f1_mutants:A1", site: "y_j domain", operator: "Binary -> [0, 1]", visible_when: "LP optimum fractional and cheaper: positive fixed costs, slack capacity", target_profile: P3}
+      - {id: A2, class: A2, ref: "optval.mutants.f1_mutants:A2", site: "x_ij domain", operator: "NonNegativeReals -> NonNegativeIntegers", visible_when: "fractional demand or capacity (equivalent on all-integer data)", target_profile: P7}
+      - {id: A3, class: A3, ref: "optval.mutants.f1_mutants:A3", site: "y_j domain", operator: "Binary -> NonNegativeIntegers (upper bound dropped)", visible_when: "doubling an open facility is cheaper than opening another", target_profile: P2}
+      - {id: B1_cap, class: B1, ref: "optval.mutants.f1_mutants:B1_cap", site: "(cap)", operator: "row deleted; (lnk) remains", visible_when: "capacity binds at the optimum", target_profile: P2}
+      - {id: B1_dem, class: B1, ref: "optval.mutants.f1_mutants:B1_dem", site: "(dem)", operator: "row deleted", visible_when: "always (nothing needs to be shipped)", target_profile: any}
+      - {id: B2_link, class: B2, ref: "optval.mutants.f1_mutants:B2_link", site: "(cap) y_j term AND (lnk)", operator: "whole conceptual linking coupling removed (D-004 rule 5)", visible_when: "fixed costs positive", target_profile: P3}
+      - {id: B3, class: B3, ref: "optval.mutants.f1_mutants:B3", site: "new rows (single sourcing)", operator: "add z_ij binary, x_ij = d_i z_ij, sum_j z_ij = 1", visible_when: "the true optimum splits a customer (tight capacity)", target_profile: P2}
+      - {id: C1, class: C1, ref: "optval.mutants.f1_mutants:C1", site: "(cap)", operator: "<= reversed to >=", visible_when: "almost always", target_profile: any}
+      - {id: C2, class: C2, ref: "optval.mutants.f1_mutants:C2", site: "(cap) coefficient", operator: "u_j replaced by f_j", visible_when: "f_j differs from u_j where capacity binds or f_j < load", target_profile: P1}
+      - {id: C2_rot, class: C2, ref: "optval.mutants.f1_mutants:C2_rot", site: "(cap) coefficient", operator: "u_j replaced by u_{j+1} (cyclic; subtle swap)", visible_when: "heterogeneous capacities and a binding capacity row", target_profile: P1}
+      - {id: C3_agg, class: C3, ref: "optval.mutants.f1_mutants:C3_agg", site: "(cap) index set", operator: "one aggregated row sum_ij x_ij <= sum_j u_j y_j instead of one row per j", visible_when: "a single facility's capacity binds", target_profile: P2}
+      - {id: D2, class: D2, ref: "optval.mutants.f1_mutants:D2", site: "(lnk) constant", operator: "min(d_i, u_j) replaced by mean demand", visible_when: "an above-average customer is best served by fewer facilities than the constant allows", target_profile: P4}
+      - {id: D3, class: D3, ref: "optval.mutants.f1_mutants:D3", site: "(cap) y_j term AND (lnk)", operator: "x_ij <= min(d_i, u_j)(1 - y_j), (cap) without y_j", visible_when: "almost always (positive fixed costs)", target_profile: any}
+      - {id: E1, class: E1, ref: "optval.mutants.f1_mutants:E1", site: "objective", operator: "sum_j f_j y_j dropped", visible_when: "fixed cost positive at the optimum", target_profile: any}
+      - {id: E2, class: E2, ref: "optval.mutants.f1_mutants:E2", site: "objective shipping term", operator: "c_ij replaced by c_{i,j+1} (cyclic)", visible_when: "heterogeneous shipping costs", target_profile: P1}
+      - {id: E3, class: E3, ref: "optval.mutants.f1_mutants:E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f1_mutants:N1", description: "share variables w_ij = x_ij / d_i in [0, 1]; ship[i,j] = d_i * w_ij"}
+      - {id: N2, class: N2, ref: "optval.mutants.f1_mutants:N2", description: "weak but correct: (lnk) deleted"}
+      - {id: N4, class: N4, ref: "optval.mutants.f1_mutants:N4", unit_factor: 100.0, description: "objective in cents (x 100), declared unit factor 100"}
+      - {id: N5, class: N5, ref: "optval.mutants.f1_mutants:N5", description: "redundant loose rows x_ij <= (sum d) y_j and sum_i x_ij <= sum d"}
+    guards:  # construction guards (D-004 rule 5): expected decision-equivalent; oracle only, not benchmark mutants
+      - {id: B2_cap_only, class: B2, ref: "optval.mutants.f1_mutants:B2_cap_only", expected_equivalent: true, description: "y_j removed from (cap) only; (lnk) still forces x_ij = 0 when y_j = 0"}
+    deferred_sites:
+      - {id: C2_transposed, class: C2, reason: "c_ij transposed is only well-defined when |I| = |J|; otherwise a key failure, not a semantic mutant"}
+      - {id: D1, class: D1, reason: "F1-base has no implication; D1 lives in F1-a"}
+      - {id: D4, class: D4, reason: "F1-base has no logical operator; D4 lives in F1-b and F1-c"}
 
-mutants:
-  - id: A1
-    class: A1
-    ref: optval.mutants.f1_mutants:A1
-    site: "y_j domain"
-    operator: "Binary -> continuous [0, 1]"
-    visible_when: "LP optimum fractional and cheaper: positive fixed costs, slack capacity at open facilities"
-    target_profile: P3
-  - id: A2
-    class: A2
-    ref: optval.mutants.f1_mutants:A2
-    site: "x_ij domain"
-    operator: "NonNegativeReals -> NonNegativeIntegers"
-    visible_when: "fractional demand or capacity (equivalent on all-integer data)"
-    target_profile: R
-  - id: A3
-    class: A3
-    ref: optval.mutants.f1_mutants:A3
-    site: "y_j domain"
-    operator: "Binary -> NonNegativeIntegers (upper bound dropped)"
-    visible_when: "doubling an open facility is cheaper than opening another (capacity binds)"
-    target_profile: P2
-  - id: B1_cap
-    class: B1
-    ref: optval.mutants.f1_mutants:B1_cap
-    site: "(cap)"
-    operator: "row deleted; (lnk) remains"
-    visible_when: "capacity binds at the optimum"
-    target_profile: P2
-  - id: B2_link
-    class: B2
-    ref: optval.mutants.f1_mutants:B2_link
-    site: "(cap) y_j term AND (lnk)"
-    operator: "whole conceptual linking coupling removed (D-004 rule 5): sum_i x_ij <= u_j, (lnk) deleted"
-    visible_when: "fixed costs positive"
-    target_profile: P3
-  - id: B3
-    class: B3
-    ref: optval.mutants.f1_mutants:B3
-    site: "new rows (single sourcing)"
-    operator: "add z_ij binary, x_ij = d_i z_ij, sum_j z_ij = 1"
-    visible_when: "the true optimum splits a customer (tight capacity)"
-    target_profile: P2
-  - id: C1
-    class: C1
-    ref: optval.mutants.f1_mutants:C1
-    site: "(cap)"
-    operator: "<= reversed to >="
-    visible_when: "almost always"
-    target_profile: any
-  - id: C2
-    class: C2
-    ref: optval.mutants.f1_mutants:C2
-    site: "(cap) coefficient"
-    operator: "u_j replaced by f_j"
-    visible_when: "f_j differs from u_j where capacity binds or f_j < load"
-    target_profile: P1
-  - id: D2
-    class: D2
-    ref: optval.mutants.f1_mutants:D2
-    site: "(lnk) constant"
-    operator: "min(d_i, u_j) replaced by mean demand"
-    visible_when: "an above-average customer is best served by fewer facilities than the constant allows"
-    target_profile: P4
-  - id: E1
-    class: E1
-    ref: optval.mutants.f1_mutants:E1
-    site: "objective"
-    operator: "sum_j f_j y_j dropped"
-    visible_when: "fixed cost positive at the optimum"
-    target_profile: any
+  # ===================================================================================================================
+  - spec_id: F1-a
+    reference: {id: REF, ref: "optval.families.f1_cflp:REF_A"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f1_mutants:a_A1", site: "y_j domain", operator: "Binary -> [0, 1]", visible_when: "positive fixed costs; fractional y can also satisfy y_a <= y_b cheaply", target_profile: P3}
+      - {id: A3, class: A3, ref: "optval.mutants.f1_mutants:a_A3", site: "y_j domain", operator: "Binary -> NonNegativeIntegers", visible_when: "doubling an open facility is cheaper than opening another", target_profile: P2}
+      - {id: B1_impl, class: B1, ref: "optval.mutants.f1_mutants:a_B1_impl", site: "(impl)", operator: "implication rows deleted", visible_when: "the optimum wants a without b", target_profile: P6}
+      - {id: B2_link, class: B2, ref: "optval.mutants.f1_mutants:a_B2_link", site: "(cap) y_j term AND (lnk)", operator: "whole linking coupling removed", visible_when: "fixed costs positive", target_profile: P3}
+      - {id: C3_pair, class: C3, ref: "optval.mutants.f1_mutants:a_C3_pair", site: "(impl) index", operator: "y_a <= y_b' with b' the facility after b (skipping a)", visible_when: "the optimum opens a and b but not b', or a requires b in a binding way", target_profile: P6}
+      - {id: D1_rev, class: D1, ref: "optval.mutants.f1_mutants:a_D1_rev", site: "(impl)", operator: "y_b <= y_a", visible_when: "the optimum wants exactly one of the pair", target_profile: P6}
+      - {id: D1_two, class: D1, ref: "optval.mutants.f1_mutants:a_D1_two", site: "(impl)", operator: "y_a = y_b", visible_when: "the optimum opens b without a", target_profile: P6}
+      - {id: D2, class: D2, ref: "optval.mutants.f1_mutants:a_D2", site: "(lnk) constant", operator: "min(d_i, u_j) replaced by mean demand", visible_when: "concentrated demand", target_profile: P4}
+      - {id: D3_excl, class: D3, ref: "optval.mutants.f1_mutants:a_D3_excl", site: "(impl)", operator: "y_a <= 1 - y_b (indicator on the wrong side)", visible_when: "the optimum opens a (it then needs b)", target_profile: P6}
+      - {id: E1, class: E1, ref: "optval.mutants.f1_mutants:a_E1", site: "objective", operator: "sum_j f_j y_j dropped", visible_when: "fixed cost positive at the optimum", target_profile: any}
+      - {id: E2_pair, class: E2, ref: "optval.mutants.f1_mutants:a_E2_pair", site: "objective fixed-cost term", operator: "f_a and f_b swapped inside each pair (subtle swap)", visible_when: "asymmetric fixed costs inside a pair", target_profile: P6}
+      - {id: E3, class: E3, ref: "optval.mutants.f1_mutants:a_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f1_mutants:a_N1", description: "share variables with the implication rows"}
+      - {id: N2, class: N2, ref: "optval.mutants.f1_mutants:a_N2", description: "weak but correct: (lnk) deleted"}
+      - {id: N4, class: N4, ref: "optval.mutants.f1_mutants:a_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f1_mutants:a_N5", description: "redundant rows: loose links, loose capacity, y_a <= 1"}
+    deferred_sites:
+      - {id: A2, class: A2, reason: "same operator as F1-base A2; one A2 site per split-demand spec is kept in F1-base and F1-b"}
+      - {id: D4, class: D4, reason: "no quantifier in the implication; D4 lives in F1-b and F1-c"}
 
-controls:
-  - id: N1
-    class: N1
-    ref: optval.mutants.f1_mutants:N1
-    description: "share variables w_ij = x_ij / d_i in [0, 1]; ship[i,j] = d_i * w_ij"
-  - id: N2
-    class: N2
-    ref: optval.mutants.f1_mutants:N2
-    description: "weak but correct: (lnk) deleted"
-  - id: N5
-    class: N5
-    ref: optval.mutants.f1_mutants:N5
-    description: "redundant loose rows x_ij <= (sum d) y_j and sum_i x_ij <= sum d"
+  # ===================================================================================================================
+  - spec_id: F1-b
+    reference: {id: REF, ref: "optval.families.f1_cflp:REF_B"}
+    mutants:
+      - {id: A1, class: A1, ref: "optval.mutants.f1_mutants:b_A1", site: "y_j domain", operator: "Binary -> [0, 1]", visible_when: "fractional y beats the cardinality and minimum shipments", target_profile: P3}
+      - {id: A2, class: A2, ref: "optval.mutants.f1_mutants:b_A2", site: "x_ij domain", operator: "NonNegativeReals -> NonNegativeIntegers", visible_when: "fractional demand or minimum shipments", target_profile: P7}
+      - {id: A3, class: A3, ref: "optval.mutants.f1_mutants:b_A3", site: "y_j domain", operator: "Binary -> NonNegativeIntegers", visible_when: "binding cardinality: a doubled facility counts once per unit of y in (card) but doubles capacity", target_profile: P6}
+      - {id: B1_card, class: B1, ref: "optval.mutants.f1_mutants:b_B1_card", site: "(card)", operator: "row deleted", visible_when: "cardinality binds", target_profile: P6}
+      - {id: B1_min, class: B1, ref: "optval.mutants.f1_mutants:b_B1_min", site: "(min)", operator: "rows deleted", visible_when: "an open facility ships less than m_j at the unconstrained optimum", target_profile: P7}
+      - {id: B2_link, class: B2, ref: "optval.mutants.f1_mutants:b_B2_link", site: "(cap) y_j term AND (lnk)", operator: "whole linking coupling removed ((min) still forces shipping from open facilities)", visible_when: "fixed costs positive", target_profile: P3}
+      - {id: C1_card, class: C1, ref: "optval.mutants.f1_mutants:b_C1_card", site: "(card)", operator: "<= reversed to >=", visible_when: "the optimum opens fewer than K", target_profile: P6}
+      - {id: C1_min, class: C1, ref: "optval.mutants.f1_mutants:b_C1_min", site: "(min)", operator: ">= reversed to <=", visible_when: "almost always (capacity reduced to m_j)", target_profile: any}
+      - {id: C2_minrot, class: C2, ref: "optval.mutants.f1_mutants:b_C2_minrot", site: "(min) coefficient", operator: "m_j replaced by m_{j+1} (cyclic)", visible_when: "heterogeneous m_j and a binding minimum shipment", target_profile: P1}
+      - {id: C3_agg, class: C3, ref: "optval.mutants.f1_mutants:b_C3_agg", site: "(cap) index set", operator: "one aggregated capacity row", visible_when: "a single facility's capacity binds", target_profile: P2}
+      - {id: D2, class: D2, ref: "optval.mutants.f1_mutants:b_D2", site: "(lnk) constant", operator: "min(d_i, u_j) replaced by mean demand", visible_when: "concentrated demand", target_profile: P4}
+      - {id: D4_eq, class: D4, ref: "optval.mutants.f1_mutants:b_D4_eq", site: "(card)", operator: "<= K read as = K", visible_when: "the optimum opens fewer than K (non-binding cardinality)", target_profile: P6}
+      - {id: E1, class: E1, ref: "optval.mutants.f1_mutants:b_E1", site: "objective", operator: "sum_j f_j y_j dropped", visible_when: "fixed cost positive at the optimum", target_profile: any}
+      - {id: E3, class: E3, ref: "optval.mutants.f1_mutants:b_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f1_mutants:b_N1", description: "share variables with cardinality and minimum shipments on d_i w_ij"}
+      - {id: N2, class: N2, ref: "optval.mutants.f1_mutants:b_N2", description: "weak but correct: (lnk) deleted"}
+      - {id: N4, class: N4, ref: "optval.mutants.f1_mutants:b_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f1_mutants:b_N5", description: "redundant rows: loose links, loose capacity, sum_j y_j <= |J|"}
+    deferred_sites:
+      - {id: D1, class: D1, reason: "no implication in F1-b"}
 
-# Construction guard (D-004 rule 5): expected to be decision-equivalent. Oracle only; not a benchmark mutant.
-guards:
-  - id: B2_cap_only
-    class: B2
-    ref: optval.mutants.f1_mutants:B2_cap_only
-    expected_equivalent: true
-    description: "y_j removed from (cap) only; (lnk) still forces x_ij = 0 when y_j = 0"
-
-# Sites listed but not built in Sprint 1 (10 mutants chosen, one per class). Reasons recorded.
-deferred_sites:
-  - id: B1_dem
-    class: B1
-    reason: "same class as B1_cap; trivially visible (cost 0, nothing shipped) on every instance"
-  - id: E3
-    class: E3
-    reason: "trivially visible on every instance (maximizes cost); adds no information on instance design"
-  - id: C2_transposed
-    class: C2
-    reason: "c_ij transposed is only well-defined when |I| = |J|; otherwise a contract/key failure, not a semantic mutant"
+  # ===================================================================================================================
+  - spec_id: F1-c
+    reference: {id: REF, ref: "optval.families.f1_cflp:REF_C"}
+    mutants:
+      - {id: A1_z, class: A1, ref: "optval.mutants.f1_mutants:c_A1_z", site: "z_ij domain", operator: "Binary -> [0, 1] (splitting allowed)", visible_when: "tight capacity: splitting a customer is cheaper or needed", target_profile: P2}
+      - {id: A3_y, class: A3, ref: "optval.mutants.f1_mutants:c_A3_y", site: "y_j domain", operator: "Binary -> NonNegativeIntegers", visible_when: "doubling a facility's capacity is cheaper than opening another", target_profile: P2}
+      - {id: B1_cap, class: B1, ref: "optval.mutants.f1_mutants:c_B1_cap", site: "(cap)", operator: "row deleted (z_ij <= y_j remains)", visible_when: "capacity binds", target_profile: P2}
+      - {id: B2_link, class: B2, ref: "optval.mutants.f1_mutants:c_B2_link", site: "(cap) y_j term AND (lnk)", operator: "whole coupling removed", visible_when: "fixed costs positive", target_profile: P3}
+      - {id: B3_min2, class: B3, ref: "optval.mutants.f1_mutants:c_B3_min2", site: "new row", operator: "sum_j y_j >= 2 added (D-004 example)", visible_when: "the optimum opens a single facility (high fixed cost, slack capacity)", target_profile: P3}
+      - {id: C1_cap, class: C1, ref: "optval.mutants.f1_mutants:c_C1_cap", site: "(cap)", operator: "<= reversed to >=", visible_when: "almost always", target_profile: any}
+      - {id: C2_rot, class: C2, ref: "optval.mutants.f1_mutants:c_C2_rot", site: "(cap) coefficient", operator: "u_j replaced by u_{j+1} (cyclic)", visible_when: "heterogeneous capacities and a binding capacity row", target_profile: P1}
+      - {id: C3_assign, class: C3, ref: "optval.mutants.f1_mutants:c_C3_assign", site: "(asg) index set", operator: "sum_i z_ij = 1 for all j instead of sum_j z_ij = 1 for all i", visible_when: "almost always (|I| != |J|)", target_profile: P1}
+      - {id: D4_assign, class: D4, ref: "optval.mutants.f1_mutants:c_D4_assign", site: "(asg)", operator: "= 1 read as <= 1", visible_when: "always (serving nobody is cheaper)", target_profile: any}
+      - {id: E1, class: E1, ref: "optval.mutants.f1_mutants:c_E1", site: "objective", operator: "sum_j f_j y_j dropped", visible_when: "fixed cost positive at the optimum", target_profile: any}
+      - {id: E2_unit, class: E2, ref: "optval.mutants.f1_mutants:c_E2_unit", site: "objective service term", operator: "c_ij d_i z_ij replaced by c_ij z_ij (unit misbinding)", visible_when: "heterogeneous demands", target_profile: P1}
+      - {id: E3, class: E3, ref: "optval.mutants.f1_mutants:c_E3", site: "objective sense", operator: "minimize -> maximize", visible_when: "always", target_profile: any}
+    controls:
+      - {id: N1, class: N1, ref: "optval.mutants.f1_mutants:c_N1", description: "complement binaries closed_j = 1 - y_j, unserved_ij = 1 - z_ij"}
+      - {id: N2, class: N2, ref: "optval.mutants.f1_mutants:c_N2", description: "weak but correct: (lnk) z_ij <= y_j deleted"}
+      - {id: N4, class: N4, ref: "optval.mutants.f1_mutants:c_N4", unit_factor: 100.0, description: "objective in cents (x 100)"}
+      - {id: N5, class: N5, ref: "optval.mutants.f1_mutants:c_N5", description: "redundant rows sum_i z_ij <= |I| y_j and sum_j y_j >= 1"}
+    guards:
+      - {id: A1_y_lnk, class: A1, ref: "optval.mutants.f1_mutants:c_A1_y_lnk", expected_equivalent: true, description: "y_j relaxed to [0, 1]; z_ij <= y_j with binary z forces y_j = 1 for every used facility, unused ones go to 0 when f_j > 0"}
+    deferred_sites:
+      - {id: A2, class: A2, reason: "F1-c has no continuous decision"}
+      - {id: D2, class: D2, reason: "F1-c has no big-M constant besides u_j in (cap)"}

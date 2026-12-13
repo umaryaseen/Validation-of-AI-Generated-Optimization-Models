@@ -1,12 +1,14 @@
-"""Orchestration of one experiment run (used by ``experiments/run_f1_base.py`` and the tests).
+"""Orchestration of experiment runs (used by ``experiments/run_f1_base.py``, ``experiments/run_mutants.py`` and tests).
 
 Per-candidate work is a top-level function (``evaluate_candidate``) so it can run in a spawned process pool. Each
 worker reloads the config, rebuilds the (deterministic) pools and reads the reference cache that the parent filled
-before the pool started, so reference models are solved exactly once per ``(spec_id, instance_hash)``.
+before the pool started, so reference models (and, for the probes, polished reference optima and W witnesses) are
+solved exactly once per ``(key, instance_hash)``. Configs, pools and the cache are memoized per worker process.
 """
 
 from __future__ import annotations
 
+import functools
 import importlib
 import time
 from dataclasses import dataclass, field
@@ -15,12 +17,11 @@ from typing import Any
 
 import yaml
 
-from optval.config import Config, load_config
-from optval.generators.f1_gen import Sizes
+from optval.config import Config, load_config, load_spec_config
 from optval.interface import InProcessExecutor, SandboxExecutor, load_candidate
 from optval.pools import build_pool, nominal_instance, r_suite, targeted_suite
 from optval.solver import ReferenceCache, solver_version
-from optval.types import CandidateSpec, Family, Instance
+from optval.types import CandidateSpec, Family, Instance, ValidatorResult
 from optval.validators.core import (
     Harness,
     differential,
@@ -29,6 +30,7 @@ from optval.validators.core import (
     v0,
     v1,
     v2,
+    v3,
     v3_preview,
 )
 
@@ -42,10 +44,23 @@ class Benchmark:
     guards: list[CandidateSpec]
     expected_equivalent: frozenset[str] = frozenset()
     deferred: list[dict[str, Any]] = field(default_factory=list)
+    expected_region_only: frozenset[str] = frozenset()  # controls expected to be region-different (N3)
+    meta: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    @property
+    def all_specs(self) -> list[CandidateSpec]:
+        return [self.reference, *self.controls, *self.mutants, *self.guards]
 
 
-def load_benchmark(path: Path) -> Benchmark:
+def load_benchmark(path: Path, spec_id: str | None = None) -> Benchmark:
+    """Read a mutant catalogue. Multi-spec files (``specs:`` list) need ``spec_id`` (default: F1-base, the G1 slice)."""
     raw = yaml.safe_load(Path(path).read_text())
+    if "specs" in raw:
+        sid = spec_id or "F1-base"
+        matches = [e for e in raw["specs"] if e["spec_id"] == sid]
+        if not matches:
+            raise KeyError(f"{sid} not in {path}")
+        raw = matches[0]
 
     def spec(e: dict[str, Any], kind: str) -> CandidateSpec:
         return CandidateSpec(
@@ -58,6 +73,9 @@ def load_benchmark(path: Path) -> Benchmark:
             unit_factor=float(e.get("unit_factor", 1.0)),
         )
 
+    def meta(e: dict[str, Any]) -> dict[str, Any]:
+        return {k: e[k] for k in ("visible_when", "target_profile", "expected_region_only") if k in e}
+
     r = raw["reference"]
     return Benchmark(
         spec_id=raw["spec_id"],
@@ -67,19 +85,23 @@ def load_benchmark(path: Path) -> Benchmark:
         guards=[spec(e, "guard") for e in raw.get("guards", [])],
         expected_equivalent=frozenset(e["id"] for e in raw.get("guards", []) if e.get("expected_equivalent")),
         deferred=list(raw.get("deferred_sites", [])),
+        expected_region_only=frozenset(e["id"] for e in raw.get("controls", []) if e.get("expected_region_only")),
+        meta={e["id"]: meta(e) for e in raw.get("mutants", []) + raw.get("controls", [])},
     )
 
 
 def load_family(cfg: Config) -> Family:
-    return importlib.import_module(cfg.family_module).FAMILY
+    mod = importlib.import_module(cfg.family_module)
+    fams = getattr(mod, "FAMILIES", None)
+    if fams is not None and cfg.spec_id in fams:
+        return fams[cfg.spec_id]
+    return mod.FAMILY
 
 
 def _generator(cfg: Config) -> Any:
-    # Sprint 1: F1 only. F2 will add its own generator module selected by the family.
-    from optval.generators.f1_gen import generate
-
-    sizes = Sizes.from_config(cfg.generator)
-    return lambda profile, seed: generate(profile, seed, sizes)
+    mod = importlib.import_module(cfg.generator_module)
+    sizes = mod.Sizes.from_config(cfg.generator)
+    return lambda profile, seed: mod.generate(profile, seed, sizes, cfg.spec_id)
 
 
 def make_pools(cfg: Config) -> dict[str, list[Instance]]:
@@ -132,7 +154,7 @@ def precompute_references(cfg: Config, family: Family, instances: list[Instance]
 
 
 def evaluate_candidate(config_path: str, spec: CandidateSpec, run_validators: bool, sandbox: bool) -> dict[str, Any]:
-    """Oracle verdict on the oracle pool, then (optionally) V0-V3_preview on the eval suites of every replicate."""
+    """G1 path (single-spec config): oracle verdict on the oracle pool, then (optionally) V0-V3_preview."""
     t0 = time.perf_counter()
     cfg = load_config(config_path)
     family = load_family(cfg)
@@ -180,8 +202,198 @@ def quality_task(config_path: str, spec: CandidateSpec) -> dict[str, Any]:
     return formulation_quality(load_candidate(spec.ref), spec.candidate_id, pools["oracle"], cfg.solver).to_dict()
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Sprint 2: multi-spec runs with V3 and probes X, S, W (memoized per worker process)
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+@functools.lru_cache(maxsize=None)
+def spec_config(config_path: str, spec_id: str) -> Config:
+    return load_spec_config(config_path, spec_id)
+
+
+@functools.lru_cache(maxsize=None)
+def spec_pools(config_path: str, spec_id: str) -> dict[str, list[Instance]]:
+    return make_pools(spec_config(config_path, spec_id))
+
+
+@functools.lru_cache(maxsize=None)
+def shared_cache(config_path: str, spec_id: str) -> ReferenceCache:
+    """Read-only per process: the parent fills and saves the cache before workers start."""
+    return make_cache(spec_config(config_path, spec_id))
+
+
+def probe_instances(cfg: Config, suite: Suite) -> list[Instance]:
+    """Instances on which X, S, W run for one replicate: the first ``probes.max_budget`` of the R and V3 suites."""
+    n = cfg.probes.max_budget
+    return suite.random[:n] + suite.targeted[:n]
+
+
+def precompute_spec(config_path: str, spec_id: str, with_probes: bool) -> dict[str, Any]:
+    """Solve and cache every reference (oracle + eval pools) and, for probe instances, the polished reference optimum
+    and the W witnesses. Returns the new cache entries (the parent merges and saves them) and statistics."""
+    from optval.validators.probes import Prober
+
+    t0 = time.perf_counter()
+    cfg = spec_config(config_path, spec_id)
+    family = load_family(cfg)
+    pools = spec_pools(config_path, spec_id)
+    cache = ReferenceCache(cfg.solver.fingerprint(solver_version()), cfg.reference_cache_file)
+    before = set(cache._mem)
+    harness = make_harness(cfg, family, cache, sandbox=False)
+    worst_cpu, n_ref, not_opt = 0.0, 0, []
+    for inst in pools["oracle"] + pools["eval"] + pools["dev"]:
+        r = harness.reference(inst)
+        n_ref += 1
+        worst_cpu = max(worst_cpu, r.record.cpu_time_s)
+        if r.record.status.value != "OPTIMAL":
+            not_opt.append(inst.instance_id)
+    n_probe = 0
+    if with_probes and cfg.probes.enabled:
+        prober = Prober(harness, cfg.probes)
+        seen: set[str] = set()
+        for suite in make_suites(cfg, pools["eval"]):
+            for inst in probe_instances(cfg, suite):
+                if inst.hash not in seen:
+                    seen.add(inst.hash)
+                    prober.precompute(inst)
+        n_probe = len(seen)
+    new = {k: v for k, v in cache._mem.items() if k not in before}
+    from optval.solver import encode_decisions
+
+    entries = [{"spec_id": k[0], "instance_hash": k[1], "record": v.record.to_dict(),
+                "decisions": encode_decisions(v.decisions)} for k, v in new.items()]
+    return {"spec_id": spec_id, "entries": entries, "references": n_ref, "probe_instances": n_probe,
+            "worst_reference_cpu_s": worst_cpu, "reference_not_optimal": not_opt,
+            "seconds": time.perf_counter() - t0}
+
+
+def _combine(name: str, a: ValidatorResult, b: list[ValidatorResult]) -> ValidatorResult:
+    flagged = a.flagged or any(x.flagged for x in b)
+    return ValidatorResult(validator=name, candidate_id=a.candidate_id, replicate=a.replicate, budget=a.budget,
+                           flagged=flagged, alerts=[], instance_ids=a.instance_ids,
+                           n_unresolved=a.n_unresolved + sum(x.n_unresolved for x in b),
+                           n_contract_fail=a.n_contract_fail,
+                           candidate_solves=a.candidate_solves + sum(x.candidate_solves for x in b),
+                           reference_solves=a.reference_solves,
+                           wall_time_s=a.wall_time_s + sum(x.wall_time_s for x in b))
+
+
+def _probe_result(name: str, spec: CandidateSpec, insts: list[Instance], outs: list[Any], rep: int,
+                  n: int) -> ValidatorResult:
+    from optval.types import AlertType, ValidatorAlert
+
+    alerts = [ValidatorAlert(AlertType.PROBE, f"{o.probe}: {','.join(k for k, v in o.sub.items() if v)} "
+                             f"[{i.instance_id}] {'; '.join(o.details[:1])}") for i, o in zip(insts, outs) if o.flagged]
+    alerts += [ValidatorAlert(AlertType.UNRESOLVED, f"{o.probe}: unresolved [{i.instance_id}]")
+               for i, o in zip(insts, outs) if o.unresolved and not o.flagged]
+    return ValidatorResult(validator=name, candidate_id=spec.candidate_id, replicate=rep, budget=n,
+                           flagged=any(o.flagged for o in outs), alerts=alerts,
+                           instance_ids=[i.instance_id for i in insts],
+                           n_unresolved=sum(1 for o in outs if o.unresolved and not o.flagged),
+                           n_contract_fail=sum(1 for o in outs if o.na and "contract_fail" in o.details),
+                           candidate_solves=sum(o.solver_calls for o in outs), reference_solves=0,
+                           wall_time_s=sum(o.wall_time_s for o in outs))
+
+
+def evaluate_spec_candidate(config_path: str, spec_id: str, spec: CandidateSpec, run_validators: bool,
+                            sandbox: bool, with_probes: bool) -> dict[str, Any]:
+    """Sprint 2 path: oracle verdict, then V0, V1, V2, V3 over budgets and replicates and, if enabled, the probes
+    X, S, W on the first ``probes.max_budget`` instances of the R and V3 suites with combined columns
+    V2+X, V2+XSW, V3+X, V3+XSW."""
+    from optval.validators.probes import PROBES, Prober
+
+    t0 = time.perf_counter()
+    cfg = spec_config(config_path, spec_id)
+    family = load_family(cfg)
+    pools = spec_pools(config_path, spec_id)
+    cache = shared_cache(config_path, spec_id)
+    h0, m0 = cache.hits, cache.misses
+    harness = make_harness(cfg, family, cache, sandbox=sandbox)
+    prober = Prober(harness, cfg.probes)
+    probes_on = with_probes and cfg.probes.enabled and run_validators
+
+    def run_probes(inst: Instance) -> dict[str, Any]:
+        """X, S, W on one instance; skipped (outcome ``na``, detail ``value_flagged``) where the value comparison
+        already flags it and ``probes.only_on_value_pass`` is set."""
+        from optval.validators.probes import ProbeOutcome
+
+        c = harness.compare(spec, inst, with_injection=False)
+        if cfg.probes.only_on_value_pass and (c.decision_error or c.contract_fail):
+            return {p: ProbeOutcome(p, inst.instance_id, na=True, details=["value_flagged"]) for p in PROBES}
+        return prober.run_all(spec, inst)
+    try:
+        verdict, comps = oracle_check(harness, spec, pools["oracle"])
+        out: dict[str, Any] = {
+            "spec_id": spec_id,
+            "candidate_id": spec.candidate_id,
+            "verdict": verdict.to_dict(),
+            "oracle_records": [c.to_record() for c in comps],
+            "eval_records": [],
+            "validator_results": [],
+        }
+        if run_validators:
+            seen: dict[str, Instance] = {}
+            probe_out: dict[str, dict[str, Any]] = {}
+            vr: list[ValidatorResult] = []
+            for rep, suite in enumerate(make_suites(cfg, pools["eval"])):
+                rs, ts = suite.random, suite.targeted
+                for n in cfg.eval.budgets:
+                    vr.append(v0(harness, spec, rs[:n], replicate=rep, budget=n))
+                vr.append(v1(harness, spec, suite.nominal, replicate=rep))
+                value: dict[tuple[str, int], ValidatorResult] = {}
+                for n in cfg.eval.budgets:
+                    value[("R", n)] = v2(harness, spec, rs, n, replicate=rep)
+                    value[("T", n)] = v3(harness, spec, ts, n, replicate=rep)
+                    vr += [value[("R", n)], value[("T", n)]]
+                if probes_on:
+                    for sname, insts, vname in (("R", rs, "V2"), ("T", ts, "V3")):
+                        for inst in insts[: cfg.probes.max_budget]:
+                            if inst.hash not in probe_out:
+                                probe_out[inst.hash] = {k: o.to_dict() for k, o in run_probes(inst).items()}
+                        for n in [b for b in cfg.eval.budgets if b <= cfg.probes.max_budget]:
+                            res = {p: _probe_result(f"{p}@{sname}", spec, insts[:n],
+                                                    [run_probes(i)[p] for i in insts[:n]], rep, n)
+                                   for p in PROBES}
+                            vr += list(res.values())
+                            vr.append(_combine(f"{vname}+X", value[(sname, n)], [res["X"]]))
+                            vr.append(_combine(f"{vname}+XSW", value[(sname, n)], list(res.values())))
+                seen.update({i.hash: i for i in rs + ts + [suite.nominal]})
+            out["validator_results"] = [r.to_dict() for r in vr]
+            recs = []
+            for h, inst in seen.items():
+                rec = harness.compare(spec, inst, with_injection=False).to_record()
+                if h in probe_out:
+                    rec["probes"] = probe_out[h]
+                recs.append(rec)
+            out["eval_records"] = recs
+        out["reference_cache"] = {"hits": cache.hits - h0, "misses": cache.misses - m0}
+        out["solver_calls"] = {
+            "candidate": harness.candidate_solver_calls,
+            "injection": harness.injection_solver_calls,
+            "probe_candidate_side": harness.probe_solver_calls,
+            "probe_reference_side_uncached": harness.reference_probe_solver_calls,
+        }
+    finally:
+        harness.close()
+    out["seconds"] = time.perf_counter() - t0
+    return out
+
+
+def quality_spec_task(config_path: str, spec_id: str, spec: CandidateSpec) -> dict[str, Any]:
+    """Formulation quality (LP relaxation gap, nodes, solve time) on the oracle pool. Trusted code only."""
+    cfg = spec_config(config_path, spec_id)
+    q = formulation_quality(load_candidate(spec.ref), spec.candidate_id, spec_pools(config_path, spec_id)["oracle"],
+                            cfg.solver).to_dict()
+    q["spec_id"] = spec_id
+    return q
+
+
 __all__ = [
     "Benchmark",
+    "evaluate_spec_candidate",
+    "precompute_spec",
+    "quality_spec_task",
     "Suite",
     "differential",
     "evaluate_candidate",

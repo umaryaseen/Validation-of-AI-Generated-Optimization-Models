@@ -1,0 +1,91 @@
+# Sprint 2 / gate G2: full F1 and F2 families (8 MUST specifications), all D-004 classes, controls N1-N5,
+# profiles R, P1-P7 and nominal, validators V0-V3 and probes X, S, W (D-003, D-004 accepted; D-005 proposed).
+# Relative paths resolve against the current working directory (run from the repo root) or $OPTVAL_ROOT.
+#
+#   python -m experiments.run_mutants --config configs/f1_f2_mutants.yaml
+
+solver:
+  name: highs                      # HiGHS via pyomo.contrib.appsi (D-003 item 5)
+  time_limit_s: 5.0
+  mip_rel_gap: 1.0e-6
+  mip_abs_gap: 1.0e-9
+  primal_feasibility_tolerance: 1.0e-7
+  mip_feasibility_tolerance: 1.0e-6  # integrality tolerance
+  threads: 1                       # determinism
+  random_seed: 0
+  polish_integers: true            # D-005 amendment (G2): read decisions at an exactly integral optimum; see solver.polish_integer_solution
+
+tolerances:
+  objective_rel: 1.0e-5            # |a - b| <= max(objective_abs, objective_rel * max(|a|, |b|, 1))
+  objective_abs: 1.0e-6
+  injection_tol: 1.0e-6            # decisions feasible in a model iff min-distance t* <= tol (relative L-inf)
+  integrality_tol: 1.0e-6          # injected values of binary/integer decision variables must be this close to an integer
+  finite_max_abs: 1.0e12
+
+sandbox:
+  build_timeout_s: 5.0
+  grace_s: 2.0
+  startup_timeout_s: 60.0
+  probe_max_solves: 60             # hard deadline of one probe request: build + 60 x time limit + grace
+
+execution:
+  sandbox: true                    # candidates (also trusted mutants) run in the sandbox worker, as LLM candidates will
+  jobs: 0                          # candidates evaluated in parallel; 0 = number of CPUs
+  reference_cpu_limit_s: 1.5       # runner check on the worst reference CPU time during the PARALLEL precompute
+                                   # (8 workers); solo reference solves stay < 1.0 s (D-005, G2 amendment 7)
+
+probes:
+  enabled: true
+  max_budget: 10                   # D-005: S and W run at budgets up to 10 instances (also X here)
+  witnesses: 5                     # W: 5 deterministic random objective vectors per instance
+  separation_tol: 1.0e-5           # S: flag if the scaled violation (a.e - b) / max(1, |b|, max|a|) exceeds this
+  box_factor: 10.0                 # S: decisions boxed at 10 x a valid bound of the specification
+  max_retries: 2
+  only_on_value_pass: true         # probes skipped where V2/V3's value comparison already flags the instance
+                                   # (combined columns and miss attribution unaffected; controls pass everywhere)
+
+pools:                             # per specification; seed ranges disjoint by construction, hashes checked as well
+  dev:
+    seed_base: 1000000
+    per_profile_default: 10
+    per_profile: {R: 20}
+  oracle:                          # ground truth (D-003): >= 200 per spec, every profile a validator sees (incl. nominal)
+    seed_base: 2000000
+    per_profile_default: 30
+    per_profile: {R: 40}
+  eval:                            # sized from eval.replicates and max(eval.budgets), plus one nominal instance per replicate
+    seed_base: 3000000
+
+eval:
+  replicates: 4                    # replicate r rotates the V3 starting profile to targeted_profiles[r % k]
+  budgets: [1, 5, 10, 25]
+  nominal_profile: nominal
+
+families:
+  F1:
+    family_module: optval.families.f1_cflp
+    generator_module: optval.generators.f1_gen
+    generator: {facilities: [3, 6], customers: [4, 10]}
+    mutants_file: experiments/benchmark/f1/mutants.yaml
+  F2:
+    family_module: optval.families.f2_clsp
+    generator_module: optval.generators.f2_gen
+    generator: {items: [2, 3], periods: [4, 8]}
+    mutants_file: experiments/benchmark/f2/mutants.yaml
+
+specs:                             # targeted profiles = the applicable subset of P1-P7 (D-005 V3 round-robin)
+  - {spec_id: F1-base, family: F1, targeted_profiles: [P1, P2, P3, P4, P7]}
+  - {spec_id: F1-a,    family: F1, targeted_profiles: [P1, P2, P3, P4, P6, P7]}
+  - {spec_id: F1-b,    family: F1, targeted_profiles: [P1, P2, P3, P4, P6, P7]}
+  - {spec_id: F1-c,    family: F1, targeted_profiles: [P1, P2, P3, P4, P7]}
+  - {spec_id: F2-base, family: F2, targeted_profiles: [P1, P2, P3, P4, P5, P7]}
+  - {spec_id: F2-a,    family: F2, targeted_profiles: [P1, P2, P3, P4, P5, P7]}
+  - {spec_id: F2-b,    family: F2, targeted_profiles: [P1, P2, P3, P4, P5, P6, P7]}
+  - {spec_id: F2-c,    family: F2, targeted_profiles: [P1, P2, P3, P4, P5, P6, P7]}
+
+output:
+  dir: results/mutants
+  runs_file: runs.jsonl            # raw records (gitignored)
+  reference_cache: reference_cache.json  # references, polished reference optima and W witnesses (gitignored)
+  summary_md: summary.md           # compact, committed
+  summary_json: summary.json       # compact, committed

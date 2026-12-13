@@ -42,3 +42,9 @@ def harness(cfg: Config):
     h: Harness = make_harness(cfg, FAMILY, cache, sandbox=False)
     yield h
     h.close()
+
+
+G2_CONFIG = str(ROOT / "configs" / "f1_f2_mutants.yaml")
+F1_SPECS = ("F1-base", "F1-a", "F1-b", "F1-c")
+F2_SPECS = ("F2-base", "F2-a", "F2-b", "F2-c")
+ALL_SPECS = F1_SPECS + F2_SPECS

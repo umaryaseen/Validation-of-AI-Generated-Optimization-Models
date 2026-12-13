@@ -18,15 +18,17 @@ def _spec(bench, cid):
 
 
 def test_benchmark_registry_matches_yaml(cfg, bench):
-    raw = yaml.safe_load(cfg.mutants_file.read_text())
-    assert [m["id"] for m in raw["mutants"]] == list(f1_mutants.MUTANTS)
-    assert [c["id"] for c in raw["controls"]] == list(f1_mutants.CONTROLS)
-    assert len(bench.mutants) == 10
-    assert len({m.error_class for m in bench.mutants}) == 10  # one mutant per D-004 class
-    assert {c.error_class for c in bench.controls} == {"N1", "N2", "N5"}
+    """G1 slice view of the multi-spec catalogue: ``load_benchmark`` defaults to F1-base."""
+    raw = next(e for e in yaml.safe_load(cfg.mutants_file.read_text())["specs"] if e["spec_id"] == "F1-base")
+    assert [m["id"] for m in raw["mutants"]] == list(f1_mutants.MUTANTS["F1-base"])
+    assert [c["id"] for c in raw["controls"]] == list(f1_mutants.CONTROLS["F1-base"])
+    assert bench.spec_id == "F1-base" and len(bench.mutants) == 16
+    assert {m.error_class for m in bench.mutants} == {"A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "D2",
+                                                      "D3", "E1", "E2", "E3"}
+    assert {c.error_class for c in bench.controls} == {"N1", "N2", "N4", "N5"}
 
 
-@pytest.mark.parametrize("cid", ["REF", "N1", "N2", "N5"])
+@pytest.mark.parametrize("cid", ["REF", "N1", "N2", "N4", "N5"])
 def test_zero_false_alarms_on_oracle_pool(harness, pools, bench, cid):
     verdict, comps = oracle_check(harness, _spec(bench, cid), pools["oracle"])
     assert verdict.n_instances == len(pools["oracle"]) >= 200
@@ -35,7 +37,7 @@ def test_zero_false_alarms_on_oracle_pool(harness, pools, bench, cid):
     assert verdict.label == "equivalent_on_pool"
 
 
-@pytest.mark.parametrize("cid", list(f1_mutants.MUTANTS))
+@pytest.mark.parametrize("cid", list(f1_mutants.MUTANTS["F1-base"]))
 def test_every_mutant_separated_by_oracle_pool(harness, pools, bench, cid):
     verdict, _ = oracle_check(harness, _spec(bench, cid), pools["oracle"], stop_at_first=True)
     assert verdict.separated, f"{cid} is equivalent on the oracle pool"

@@ -1,4 +1,4 @@
-"""Oracle (ground truth) and validators V0, V1, V2, V3_preview.
+"""Oracle (ground truth) and validators V0, V1, V2, V3 (and the G1 ``V3_preview``). Probes X, S, W: ``probes.py``.
 
 Comparison rule (decision equivalence, D-003 "Ground truth"; comparison values per D-005, revised 2026-12-13):
 - solver status of candidate and reference must agree;
@@ -130,6 +130,8 @@ class Harness:
         self._cmp: dict[tuple[str, str, bool], Comparison] = {}
         self.candidate_solver_calls = 0
         self.injection_solver_calls = 0
+        self.probe_solver_calls = 0
+        self.reference_probe_solver_calls = 0  # witnesses and polished reference optima solved here (cache misses)
 
     # -- solving -----------------------------------------------------------------------------------------------------
 
@@ -140,12 +142,22 @@ class Harness:
             lambda: finalize(self._ref_exec.run(inst.data), self.family, inst.data, self.tol),
         )
 
+    def executor(self, spec: CandidateSpec) -> Executor:
+        ex = self._executors.get(spec.candidate_id)
+        if ex is None:
+            ex = self._executors[spec.candidate_id] = self.executor_factory(spec)
+        return ex
+
+    def probe(self, spec: CandidateSpec, inst: Instance, request: dict[str, Any]) -> dict[str, Any]:
+        """Run a probe request (``optval.probe_exec``) on the candidate's own model, in its executor (sandbox)."""
+        out = self.executor(spec).run_probe(inst.data, request)
+        self.probe_solver_calls += int(out.get("solver_calls", 0))
+        return out
+
     def candidate(self, spec: CandidateSpec, inst: Instance) -> CandidateResult:
         key = (spec.candidate_id, inst.hash)
         if key not in self._cand:
-            ex = self._executors.get(spec.candidate_id)
-            if ex is None:
-                ex = self._executors[spec.candidate_id] = self.executor_factory(spec)
+            ex = self.executor(spec)
             res = finalize(ex.run(inst.data), self.family, inst.data, self.tol)
             self.candidate_solver_calls += res.record.solver_calls
             self._cand[key] = res
@@ -408,6 +420,13 @@ def v1(harness: Harness, spec: CandidateSpec, nominal: Instance, *, replicate: i
 def v2(harness: Harness, spec: CandidateSpec, r_suite: list[Instance], n: int, *, replicate: int | None = None) -> ValidatorResult:
     """V2, differential on the first ``n`` instances of a random (R) eval suite."""
     return differential(harness, spec, r_suite[:n], "V2", replicate=replicate, budget=n)
+
+
+def v3(harness: Harness, spec: CandidateSpec, targeted: list[Instance], n: int, *,
+       replicate: int | None = None) -> ValidatorResult:
+    """V3, differential on the first ``n`` instances of a targeted round-robin suite over the applicable profiles of
+    P1-P7 (starting profile rotated per replicate, D-005)."""
+    return differential(harness, spec, targeted[:n], "V3", replicate=replicate, budget=n)
 
 
 def v3_preview(harness: Harness, spec: CandidateSpec, targeted: list[Instance], n: int, *,

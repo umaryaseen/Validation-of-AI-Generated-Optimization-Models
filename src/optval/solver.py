@@ -69,13 +69,27 @@ def relax_integrality(model: pyo.ConcreteModel) -> pyo.ConcreteModel:
     return clone
 
 
-def solve_model(model: pyo.ConcreteModel, settings: SolverSettings) -> tuple[SolveRecord, bool]:
-    """Solve ``model`` with HiGHS. Returns the record and whether a solution was loaded into the model."""
+def persistent_solver(settings: SolverSettings, presolve: bool = True) -> Highs:
+    """A HiGHS instance to pass to ``solve_model`` for a sequence of solves on the *same* model: APPSI then updates
+    the loaded model incrementally (changed parameters, bounds, objective, added or removed blocks) instead of
+    rebuilding it. Used by the probes, which solve one candidate model many times. ``presolve=False`` gives the
+    instance used for the probes' no-presolve re-check."""
+    return _make_solver(settings, presolve=presolve)
+
+
+def solve_model(model: pyo.ConcreteModel, settings: SolverSettings, solver: Highs | None = None) -> tuple[SolveRecord, bool]:
+    """Solve ``model`` with HiGHS. Returns the record and whether a solution was loaded into the model.
+
+    ``solver``: optional persistent instance (``persistent_solver``) reused across solves of the same model. The
+    disambiguating re-solve without presolve always uses a fresh instance."""
     rec = SolveRecord(status=Outcome.NUMERICAL_UNCERTAIN, settings=settings.to_dict())
     loaded = False
 
     def _run(presolve: bool) -> tuple[Any, Highs, float, float]:
-        solver = _make_solver(settings, presolve=presolve)
+        solver_ = solver if (presolve and solver is not None) else _make_solver(settings, presolve=presolve)
+        return _timed(solver_)
+
+    def _timed(solver: Highs) -> tuple[Any, Highs, float, float]:
         t0, c0 = time.perf_counter(), time.process_time()
         res = solver.solve(model)
         return res, solver, time.perf_counter() - t0, time.process_time() - c0
@@ -135,6 +149,46 @@ def solve_model(model: pyo.ConcreteModel, settings: SolverSettings) -> tuple[Sol
         rec.status = Outcome.NUMERICAL_UNCERTAIN
         rec.detail = rec.detail or f"termination {rec.termination}"
     return rec, loaded
+
+
+def polish_integer_solution(model: pyo.ConcreteModel, settings: SolverSettings, rec: SolveRecord) -> bool:
+    """Integer polishing of a loaded OPTIMAL MIP solution (D-005 amendment, G2).
+
+    HiGHS accepts an integer variable within ``mip_feasibility_tolerance`` of an integer. Under a big-M link
+    ``q <= M z`` a setup value of 5e-7 then admits q = 5e-7 * M (observed: q = 0.0027 with M ~ 5000 on F2-base N1),
+    a point that is not feasible at exact integrality. Polishing fixes every free integer variable to its rounded
+    value and re-solves the remaining LP with a fresh solver; on success the polished values stay loaded and
+    ``rec.objective`` becomes the polished objective. The polished point is a restriction of the MIP, so it is a
+    genuine integral optimum of the *same* model whenever its objective agrees with the MIP objective within the
+    MIP gap tolerances. If the LP fails or the objectives disagree, the MIP values are restored, the record keeps
+    the MIP result and ``rec.detail`` notes the failure. The model's variables are unfixed again in every case.
+    Returns True if the polished point was adopted."""
+    ints = [v for v in model.component_data_objects(pyo.Var, descend_into=True)
+            if (v.is_integer() or v.is_binary()) and not v.fixed]
+    if not ints:
+        return False
+    saved = {id(v): v.value for v in model.component_data_objects(pyo.Var, descend_into=True)}
+    all_vars = list(model.component_data_objects(pyo.Var, descend_into=True))
+    try:
+        for v in ints:
+            v.fix(float(round(v.value)) if v.value is not None else 0.0)
+        rec2, loaded2 = solve_model(model, settings)
+    finally:
+        for v in ints:
+            v.unfix()
+    rec.solver_calls += rec2.solver_calls
+    rec.wall_time_s += rec2.wall_time_s
+    rec.cpu_time_s += rec2.cpu_time_s
+    p, q = rec.objective, rec2.objective
+    allowed = None if p is None else max(settings.mip_abs_gap, settings.mip_rel_gap * max(abs(p), 1.0)) * 1.5 + 1e-9
+    if rec2.status == Outcome.OPTIMAL and loaded2 and q is not None and allowed is not None and abs(q - p) <= allowed:
+        rec.objective = q
+        return True
+    for v in all_vars:
+        v.set_value(saved[id(v)], skip_validation=True)
+    note = f"polish rejected: {rec2.status.value}" + ("" if q is None or p is None else f", |dObj|={abs(q - p):.3g}")
+    rec.detail = (rec.detail + "; " if rec.detail else "") + note
+    return False
 
 
 # ---------------------------------------------------------------------------------------------------------------------

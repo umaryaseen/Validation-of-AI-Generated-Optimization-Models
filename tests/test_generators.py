@@ -62,7 +62,10 @@ def test_P3_feasible_high_fixed_slack(d):
 def test_P4_feasible_concentrated(d):
     _feasible_and_sized(d)
     dem = sorted(d["d"].values())
-    assert dem[-1] >= 0.39 * sum(dem)  # one dominant customer
+    # One dominant customer: share >= 40% before rounding. Rounding moves each demand by at most 0.5, so with tiny
+    # integer demands the rounded share can drop below 40% (min 37.8% over 50,001 seeds, e.g. seed 175703:
+    # 1, 2, 2, 3, 5). The rounding-aware bound below holds on all of them.
+    assert dem[-1] + 0.5 >= 0.4 * (sum(dem) - 0.5 * len(dem))
     assert dem[-1] > fmean(dem)
 
 
