@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optval"
+version = "0.1.0"
+description = "Validation of AI-generated MILP models: reference-based and reference-free semantic checks (thesis prototype)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyomo>=6.7",
+    "highspy>=1.7",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "hypothesis>=6.100",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

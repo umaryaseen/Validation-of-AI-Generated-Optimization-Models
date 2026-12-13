@@ -1,6 +1,6 @@
 # D-005: Validators, baselines, metrics and statistics
 
-- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec). **Stays `proposed` until the pilot freezes `protocol-v1`.** Revised 2026-12-13 for the MUST-only population, solver outcomes, reporting columns and the pre-selected V6 comparator; the supervisors approved equal weight on reference-based and reference-free validators (Q4, 2026-12-07)
+- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec). **Stays `proposed` until the pilot freezes `protocol-v1`.** Revised 2026-12-13 for the MUST-only population, solver outcomes, reporting columns and the pre-selected V6 comparator; amended 2026-12-13 after the F1-base build (sixth outcome `PROVEN_UNBOUNDED`, comparison values, injection check, V1 `nominal` profile; see "Amendments from the F1-base build"); the supervisors approved equal weight on reference-based and reference-free validators (Q4, 2026-12-07)
 - **Date:** 2026-11-16; revised 2026-12-13
 - **Decided by:** Umar (sign-off pending until `protocol-v1`)
 - **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised after the K1 check: probes S and W, validators V4-R and V6r, miss attribution) · red-team: Gemini RT-1 to RT-7 adjudicated 2026-12-13 (D-001, D-002) · GPT-6.3-Astra scope audit of 2026-12-13 · supervisors consulted: yes, 2026-12-07
@@ -15,7 +15,7 @@
 | ID | Validator | What it needs | Check | Scope |
 |---|---|---|---|---|
 | V0 | Execution and contract | Nothing | Builds, solves to optimality within the time limit, decision expressions have the right index sets | MUST, baseline |
-| V1 | Nominal objective | Reference optimal value | Objective equals the reference at one benchmark-like instance. This is the field's "execution accuracy" | MUST, baseline |
+| V1 | Nominal objective | Reference optimal value | Objective equals the reference at one benchmark-like instance, drawn from the dedicated `nominal` profile (integer demands and capacities, total slack 1.3–1.6×, one cost scale), not from the strengthened profile R. This is the field's "execution accuracy" | MUST, baseline |
 | V2 | Differential, random instances | Reference model | Solver status and optimal value agree on `N` instances from profile R | MUST |
 | V3 | Differential, targeted instances | Reference model | Same check on `N` instances drawn round-robin from profiles P1–P7 | MUST |
 | X | Cross-injection (add-on to V2, V3) | Reference model, decision expressions | The reference optimum must be feasible in the candidate at the same objective, and the candidate optimum feasible in the reference at the same objective | MUST |
@@ -52,17 +52,22 @@ A relation is run on a specification variant only if a written validity argument
 Any relation that flags a reference model on the oracle pool is removed and the removal is reported.
 
 ## Solver outcomes and recorded quantities (added 2026-12-13)
-Every solve ends in exactly one of five outcomes, stored per `(candidate, instance_id)`:
+Every solve ends in exactly one of six outcomes, stored per `(candidate, instance_id)` (`PROVEN_UNBOUNDED` added 2026-12-13):
 
 | Outcome | Meaning |
 |---|---|
 | `CONTRACT_FAIL` | V0 failure: the candidate does not build, crashes, returns decision expressions with wrong index sets, or exceeds the sandbox limit. Counted and reported separately; excluded from class frequencies (SQ1, RT-7) |
 | `PROVEN_INFEASIBLE` | The solver proves infeasibility |
+| `PROVEN_UNBOUNDED` | The solver proves the objective unbounded (after a re-solve without presolve if HiGHS first reports "infeasible or unbounded"). A resolved outcome: a status mismatch with an optimal reference is a decision error, not an unresolved result |
 | `OPTIMAL` | Optimal within the stated MIP gap and tolerances |
 | `TIMEOUT` | Time limit reached without a proof |
 | `NUMERICAL_UNCERTAIN` | Solver reports numerical trouble, or status and bounds are inconsistent within tolerance |
 
-For every solve the log keeps the HiGHS dual bound, primal bound and incumbent, MIP gap, the time limit and the feasibility, integrality and gap tolerances. **The objective cost is recomputed independently** from the returned decisions with the reference cost function; the value reported by the candidate's own objective is stored but never used as the comparison value. For the control N4 and for LLM candidates that rescale the objective, the declared unit factor (recorded in the control's metadata) is used to normalize the reported value, so that decision equivalence is tested on cost in reference units and a unit change alone is not a difference (N4 is still reported on its own row).
+For every solve the log keeps the HiGHS dual bound, primal bound and incumbent, MIP gap, the time limit and the feasibility, integrality and gap tolerances. **The objective cost is also recomputed independently** from the returned decisions with the reference cost function and stored on every solve record.
+
+**Comparison values (revised 2026-12-13).** When candidate and reference are both `OPTIMAL`, the value comparison (V1, V2, V3 and the oracle) requires *both*: (a) the candidate's own objective value, divided by its declared unit factor, equals the reference optimum; and (b) the recomputed cost of the candidate's optimal decisions equals the reference optimum. Both use `|a − b| ≤ max(1e-6, 1e-5 · max(|a|, |b|, 1))`. (a) catches objective errors that leave the optimal decisions unchanged: on F1-base, E1 (fixed cost dropped) has the reference's optimal cost on 37 of 240 oracle instances and is separated there only by (a). (b) catches decisions that are optimal only under a wrong objective. The recomputed cost is what X and V5 use. The unit factor is 1 unless the benchmark declares a unit change: for N4, and for LLM candidates that rescale the objective, it is recorded in the candidate's metadata, so a unit change alone is not a difference (N4 is still reported on its own row). *Before this revision the candidate's own objective was stored but never compared.*
+
+**Injection (oracle; revised 2026-12-13).** If status and both values agree, the candidate's optimal decisions are injected into the reference model. (1) *Integrality*: every decision that is a binary or integer variable in the reference must have a candidate value within `1e-6` of an integer inside its bounds, i.e. of {0, 1} for binaries; otherwise the instance is separated without a solve. This check does not depend on HiGHS's own integrality tolerance. (2) *Minimum distance*: minimize `t` subject to the reference constraints and `|e_k − v_k| ≤ t · max(1, |v_k|)` for every decision expression `e_k` with candidate value `v_k`; the decisions are feasible in the reference iff `t* ≤ 1e-6`. This replaces fixing each decision within a tolerance band, for which HiGHS presolve reported false infeasibility on degenerate, capacity-binding solutions (seen on the reference itself, F1-base oracle instance R/039, during the build). The distance problem is feasible whenever the reference is.
 
 `TIMEOUT` and `NUMERICAL_UNCERTAIN` are **unresolved**: they are never counted as a detection, as a pass or as a false alarm. They are reported as their own column, and detection rates are shown for resolved solves with the unresolved share stated next to them.
 
@@ -78,7 +83,7 @@ False alarms on **N1, N2, N3, N4 and N5 are reported individually** (counts k/n)
 
 ## Metrics
 - **Detection rate** `DR(v, c, N)`: share of faulty candidates of class `c` flagged by validator `v` with `N` instances, for `N ∈ {1, 5, 10, 25}`. Targeted suites of size `N` are drawn round-robin from P1–P7 with a **rotated starting profile** (a fixed rotation per candidate or seed, not always P1), so that `N = 1` does not always mean P1 (RT-1). Instances come from the eval pool only; dev and oracle pools are separate by seed and hash (D-003).
-- **Blind share**: share of faulty candidates that pass V0 and V1.
+- **Blind share**: share of faulty candidates that pass V0 and V1 on the `nominal` instance. V1 compares status, so it flags everything V0 flags on that instance; the implementation counts candidates not flagged by V1.
 - **Miss attribution**: for each faulty candidate and instance where the value comparison passes, the miss is *exposed but value-blind* if X, S or W flags a difference, and *masked by the instance* otherwise. Because W is a sample, the masked share is an upper bound.
 - **False alarms**: number of negative controls flagged, per validator and control type, reported as counts.
 - **Precision and recall** on LLM-generated candidates.
@@ -136,6 +141,14 @@ F3 → V6r → V4-R → third generator → critic sensitivity check → non-ess
 ## Kill criteria
 - If V4 produces false alarms on reference models that cannot be traced to an invalid relation by Mon 28 Dec (was 7 Dec), restrict V4 to relabeling, cost scaling and the relaxation bound.
 - If executing LLM-generated candidates fails for more than half of them for interface reasons, simplify the interface prompt before changing anything else.
+
+## Amendments from the F1-base build (2026-12-13; part of `protocol-v1` once frozen)
+1. Sixth solver outcome `PROVEN_UNBOUNDED` (table above).
+2. Value comparison uses both the candidate's own objective (unit-normalized) and the recomputed cost (above).
+3. Injection: integrality within 1e-6, then minimum distance ≤ 1e-6 (above).
+4. V1 runs on a dedicated `nominal` profile, one instance per replicate from the eval pool, disjoint by seed and hash. The oracle pool also contains `nominal` instances (40 of 240), so that ground truth covers every profile a validator sees. The D-003 profile table (R, P1–P7) is unchanged; `nominal` is a V1-only profile.
+
+**Consequence to discuss at G3:** the early K2 signal depends on what "benchmark-like" means. With V1 on an R instance it fired (blind share 3/40 = 7.5%). With V1 on `nominal` it does not fire (6/40 = 15.0%), mainly because A2 (integral shipments) is equivalent on all 40 `nominal` oracle instances: with integer data, integer shipments are optimal anyway. Both runs: V2@5 = 40/40.
 
 ## Red-team findings and resolution
 Gemini RT-1 to RT-7 were adjudicated on 2026-12-13 in D-001 and D-002. Their protocol consequences, which take effect when `protocol-v1` is frozen:

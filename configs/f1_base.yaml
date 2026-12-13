@@ -1,0 +1,58 @@
+# Sprint 1 / gate G1: F1-base vertical slice (D-003, D-004, D-005 proposed).
+# All relative paths are resolved against the current working directory (run from the repo root)
+# or against $OPTVAL_ROOT if that variable is set.
+
+spec_id: F1-base
+family_module: optval.families.f1_cflp
+
+solver:
+  name: highs                      # HiGHS via pyomo.contrib.appsi (D-003 item 5)
+  time_limit_s: 5.0
+  mip_rel_gap: 1.0e-6
+  mip_abs_gap: 1.0e-9
+  primal_feasibility_tolerance: 1.0e-7
+  mip_feasibility_tolerance: 1.0e-6  # integrality tolerance
+  threads: 1                       # determinism
+  random_seed: 0
+
+tolerances:
+  objective_rel: 1.0e-5            # |a - b| <= max(objective_abs, objective_rel * max(|a|, |b|, 1))
+  objective_abs: 1.0e-6
+  injection_tol: 1.0e-6            # candidate decisions feasible in reference iff min_x max_k |e_k - v_k| / max(1, |v_k|) <= tol
+  integrality_tol: 1.0e-6          # injected binary/integer reference decisions must be this close to {0,1} / an integer
+  finite_max_abs: 1.0e12           # contract: decision values must be finite and below this bound
+
+sandbox:
+  build_timeout_s: 5.0             # candidate code (build + decision_expressions); exceeded => CONTRACT_FAIL
+  grace_s: 2.0                     # hard kill at build_timeout_s + 2 * solver.time_limit_s + grace_s
+  startup_timeout_s: 60.0          # worker import + candidate load
+
+generator:
+  facilities: [3, 6]               # |J| range, inclusive
+  customers: [4, 10]               # |I| range, inclusive
+
+pools:                             # seed ranges are disjoint by construction; hashes are checked as well
+  dev:
+    seed_base: 1000000
+    per_profile: {R: 20, P1: 10, P2: 10, P3: 10, P4: 10, nominal: 10}
+  oracle:                          # ground truth (D-003): >= 200 instances, every profile a validator sees (incl. nominal for V1)
+    seed_base: 2000000
+    per_profile: {R: 40, P1: 40, P2: 40, P3: 40, P4: 40, nominal: 40}
+  eval:                            # sized from eval.replicates and max(eval.budgets), plus one nominal instance per replicate
+    seed_base: 3000000
+
+eval:
+  replicates: 4                    # replicate r rotates the V3 starting profile to targeted_profiles[r % 4]
+  budgets: [1, 5, 10, 25]
+  targeted_profiles: [P1, P2, P3, P4]
+  nominal_profile: nominal         # V1 only: benchmark-like data (integer, slack 1.3-1.6x); never in the R or targeted suites
+
+benchmark:
+  mutants_file: experiments/benchmark/f1/mutants.yaml
+
+output:
+  dir: results/f1_base
+  runs_file: runs.jsonl              # raw records, regenerated each run (gitignored)
+  reference_cache: reference_cache.json  # gitignored
+  summary_md: summary.md             # compact, committed
+  summary_json: summary.json         # compact, committed

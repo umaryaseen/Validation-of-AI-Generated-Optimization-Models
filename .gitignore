@@ -14,3 +14,12 @@ docs/literature/papers/*.pdf
 results/raw/
 .DS_Store
 *.pptx
+# Python packaging
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+
+# Regenerated raw run outputs (summary.md / summary.json stay tracked)
+results/**/*.jsonl
+results/**/*cache*.json
+results/**/cache/

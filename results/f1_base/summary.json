@@ -1,0 +1,1776 @@
+{
+ "run_id": "20261213T182528Z-566199a8",
+ "config": "configs/f1_base.yaml",
+ "config_hash": "566199a8c4e3e278",
+ "git": "ea6004a-dirty",
+ "optval": "0.1.0",
+ "solver": "highs-1.16.1",
+ "solver_settings": {
+  "time_limit_s": 5.0,
+  "mip_rel_gap": 1e-06,
+  "mip_abs_gap": 1e-09,
+  "primal_feasibility_tolerance": 1e-07,
+  "mip_feasibility_tolerance": 1e-06,
+  "threads": 1,
+  "random_seed": 0
+ },
+ "tolerances": {
+  "objective_rel": 1e-05,
+  "objective_abs": 1e-06,
+  "injection_tol": 1e-06,
+  "integrality_tol": 1e-06,
+  "finite_max_abs": 1000000000000.0
+ },
+ "sandbox": true,
+ "budgets": [
+  1,
+  5,
+  10,
+  25
+ ],
+ "replicates": 4,
+ "pools": {
+  "dev": 70,
+  "oracle": 240,
+  "eval": 216
+ },
+ "checks": [
+  {
+   "check": "1. dev/oracle/eval pools disjoint (seed + SHA-256)",
+   "ok": true,
+   "detail": "dev=70, oracle=240, eval=216"
+  },
+  {
+   "check": "2. REF: 0 oracle false alarms",
+   "ok": true,
+   "detail": "0/240 separating, 0 unresolved"
+  },
+  {
+   "check": "2. N1: 0 oracle false alarms",
+   "ok": true,
+   "detail": "0/240 separating, 0 unresolved"
+  },
+  {
+   "check": "2. N2: 0 oracle false alarms",
+   "ok": true,
+   "detail": "0/240 separating, 0 unresolved"
+  },
+  {
+   "check": "2. N5: 0 oracle false alarms",
+   "ok": true,
+   "detail": "0/240 separating, 0 unresolved"
+  },
+  {
+   "check": "3. A1 (A1) separated by oracle",
+   "ok": true,
+   "detail": "193/240"
+  },
+  {
+   "check": "3. A2 (A2) separated by oracle",
+   "ok": true,
+   "detail": "181/240"
+  },
+  {
+   "check": "3. A3 (A3) separated by oracle",
+   "ok": true,
+   "detail": "161/240"
+  },
+  {
+   "check": "3. B1_cap (B1) separated by oracle",
+   "ok": true,
+   "detail": "220/240"
+  },
+  {
+   "check": "3. B2_link (B2) separated by oracle",
+   "ok": true,
+   "detail": "240/240"
+  },
+  {
+   "check": "3. B3 (B3) separated by oracle",
+   "ok": true,
+   "detail": "178/240"
+  },
+  {
+   "check": "3. C1 (C1) separated by oracle",
+   "ok": true,
+   "detail": "240/240"
+  },
+  {
+   "check": "3. C2 (C2) separated by oracle",
+   "ok": true,
+   "detail": "225/240"
+  },
+  {
+   "check": "3. D2 (D2) separated by oracle",
+   "ok": true,
+   "detail": "231/240"
+  },
+  {
+   "check": "3. E1 (E1) separated by oracle",
+   "ok": true,
+   "detail": "240/240"
+  },
+  {
+   "check": "3. guard B2_cap_only equivalent as expected",
+   "ok": true,
+   "detail": "0/240 separating"
+  },
+  {
+   "check": "4. no redundant reference solves in candidate runs (cache misses)",
+   "ok": true,
+   "detail": "misses=0, hits=6456"
+  }
+ ],
+ "oracle": {
+  "REF": {
+   "candidate_id": "REF",
+   "label": "equivalent_on_pool",
+   "n_instances": 240,
+   "n_separating": 0,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {},
+   "reasons": {},
+   "first_separating": null
+  },
+  "N1": {
+   "candidate_id": "N1",
+   "label": "equivalent_on_pool",
+   "n_instances": 240,
+   "n_separating": 0,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {},
+   "reasons": {},
+   "first_separating": null
+  },
+  "N2": {
+   "candidate_id": "N2",
+   "label": "equivalent_on_pool",
+   "n_instances": 240,
+   "n_separating": 0,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {},
+   "reasons": {},
+   "first_separating": null
+  },
+  "N5": {
+   "candidate_id": "N5",
+   "label": "equivalent_on_pool",
+   "n_instances": 240,
+   "n_separating": 0,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {},
+   "reasons": {},
+   "first_separating": null
+  },
+  "A1": {
+   "candidate_id": "A1",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 193,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 25,
+    "P1": 30,
+    "P2": 39,
+    "P3": 32,
+    "P4": 33,
+    "nominal": 34
+   },
+   "reasons": {
+    "objective": 193,
+    "value": 193
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "A2": {
+   "candidate_id": "A2",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 181,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 33,
+    "P1": 39,
+    "P2": 40,
+    "P3": 31,
+    "P4": 38
+   },
+   "reasons": {
+    "status": 159,
+    "objective": 22,
+    "value": 22
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "A3": {
+   "candidate_id": "A3",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 161,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 18,
+    "P1": 32,
+    "P2": 36,
+    "P3": 21,
+    "P4": 22,
+    "nominal": 32
+   },
+   "reasons": {
+    "objective": 161,
+    "value": 161
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "B1_cap": {
+   "candidate_id": "B1_cap",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 220,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 30,
+    "P1": 36,
+    "P2": 40,
+    "P3": 37,
+    "P4": 37,
+    "nominal": 40
+   },
+   "reasons": {
+    "objective": 219,
+    "value": 219,
+    "injection": 1
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "B2_link": {
+   "candidate_id": "B2_link",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 240,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "reasons": {
+    "objective": 240,
+    "value": 240
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "B3": {
+   "candidate_id": "B3",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 178,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 23,
+    "P1": 32,
+    "P2": 40,
+    "P3": 14,
+    "P4": 31,
+    "nominal": 38
+   },
+   "reasons": {
+    "objective": 141,
+    "value": 141,
+    "status": 37
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "C1": {
+   "candidate_id": "C1",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 240,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "reasons": {
+    "objective": 237,
+    "value": 237,
+    "status": 3
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "C2": {
+   "candidate_id": "C2",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 225,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 31,
+    "P1": 40,
+    "P2": 40,
+    "P3": 37,
+    "P4": 37,
+    "nominal": 40
+   },
+   "reasons": {
+    "objective": 213,
+    "value": 213,
+    "status": 12
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "D2": {
+   "candidate_id": "D2",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 231,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 34,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 37
+   },
+   "reasons": {
+    "objective": 208,
+    "value": 208,
+    "status": 23
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "E1": {
+   "candidate_id": "E1",
+   "label": "faulty",
+   "n_instances": 240,
+   "n_separating": 240,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 240,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "reasons": {
+    "objective": 240,
+    "value": 203
+   },
+   "first_separating": "F1-base/oracle/R/000"
+  },
+  "B2_cap_only": {
+   "candidate_id": "B2_cap_only",
+   "label": "equivalent_on_pool",
+   "n_instances": 240,
+   "n_separating": 0,
+   "n_unresolved": 0,
+   "n_contract_fail": 0,
+   "n_reported_inconsistent": 0,
+   "n_by_profile": {
+    "R": 40,
+    "P1": 40,
+    "P2": 40,
+    "P3": 40,
+    "P4": 40,
+    "nominal": 40
+   },
+   "separating_by_profile": {},
+   "reasons": {},
+   "first_separating": null
+  }
+ },
+ "detection": {
+  "REF": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "N1": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "N2": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "N5": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "A1": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "A2": {
+   "V0@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "A3": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 2,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "B1_cap": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "B2_link": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "B3": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 1,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "C1": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "C2": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 1,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 2,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 3,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "D2": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 1,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  },
+  "E1": {
+   "V0@1": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@5": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@10": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V0@25": {
+    "flagged": 0,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V2@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@1": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@5": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@10": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   },
+   "V3p@25": {
+    "flagged": 4,
+    "n": 4,
+    "unresolved": 0,
+    "contract_fail": 0
+   }
+  }
+ },
+ "detection_rate_faulty": {
+  "V0@1": {
+   "flagged": 4,
+   "n": 40,
+   "rate": 0.1
+  },
+  "V0@5": {
+   "flagged": 5,
+   "n": 40,
+   "rate": 0.125
+  },
+  "V0@10": {
+   "flagged": 7,
+   "n": 40,
+   "rate": 0.175
+  },
+  "V0@25": {
+   "flagged": 12,
+   "n": 40,
+   "rate": 0.3
+  },
+  "V1": {
+   "flagged": 34,
+   "n": 40,
+   "rate": 0.85
+  },
+  "V2@1": {
+   "flagged": 38,
+   "n": 40,
+   "rate": 0.95
+  },
+  "V2@5": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  },
+  "V2@10": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  },
+  "V2@25": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  },
+  "V3p@1": {
+   "flagged": 34,
+   "n": 40,
+   "rate": 0.85
+  },
+  "V3p@5": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  },
+  "V3p@10": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  },
+  "V3p@25": {
+   "flagged": 40,
+   "n": 40,
+   "rate": 1.0
+  }
+ },
+ "k2_early": {
+  "blind_share": 0.15,
+  "v2_at_5": 1.0,
+  "fires": false,
+  "pairs": 40,
+  "passing_v1": 6,
+  "passing_v1_pairs": [
+   "A2(r0)",
+   "A2(r1)",
+   "A2(r2)",
+   "A2(r3)",
+   "A3(r0)",
+   "B3(r3)"
+  ]
+ },
+ "quality": [
+  {
+   "candidate_id": "REF",
+   "n": 240,
+   "mean_lp_gap": 0.08548636246505917,
+   "max_lp_gap": 0.5131740160251232,
+   "mean_nodes": 0.9875,
+   "mean_solve_time_s": 0.02891554663607773,
+   "max_solve_time_s": 0.21091977297328413,
+   "mean_cpu_time_s": 0.027011350000000225,
+   "max_cpu_time_s": 0.1703590000000048
+  },
+  {
+   "candidate_id": "N1",
+   "n": 240,
+   "mean_lp_gap": 0.08548636246505918,
+   "max_lp_gap": 0.5131740160251234,
+   "mean_nodes": 0.975,
+   "mean_solve_time_s": 0.02700760860874046,
+   "max_solve_time_s": 0.2544061429798603,
+   "mean_cpu_time_s": 0.025527404166666507,
+   "max_cpu_time_s": 0.14328100000000177
+  },
+  {
+   "candidate_id": "N2",
+   "n": 240,
+   "mean_lp_gap": 0.1263060278363251,
+   "max_lp_gap": 0.5158039181076983,
+   "mean_nodes": 1.0875,
+   "mean_solve_time_s": 0.02748830406999332,
+   "max_solve_time_s": 0.17474382504587993,
+   "mean_cpu_time_s": 0.02631704583333351,
+   "max_cpu_time_s": 0.1721639999999951
+  }
+ ],
+ "reference_precompute": {
+  "instances": 456,
+  "solved": 44,
+  "seconds": 2.267134570982307
+ },
+ "wall_time_s": 279.8
+}

@@ -4,7 +4,7 @@
 **Fixed dates:** meeting **Mon 11 Jan 2027** (snapshot); **hard experiment freeze Fri 15 Jan**; full draft Sun 24 Jan; **hard submission Sun 31 Jan 2027**. Literature freeze Tue 15 Dec.
 **Milestones (D-006):** G1 14–16 Dec (F1-base) · G2 21–22 Dec (F1/F2, X/S/W) · G3 Mon 28 Dec (pilot, `protocol-v1`) · **first labels of the 20% repeat sample by Fri 1 Jan** · G4 Mon 4 Jan (reproducible full run) · 15 Jan repeat labeling complete + freeze.
 **Capacity (assumes 20 h/week, half in 22 Dec – 1 Jan; weekly hours still TODO to confirm):** about 47 h to G4, about 79 h to the freeze.
-**Repository:** no implementation yet (`src/` and `tests/` are empty).
+**Repository:** F1-base vertical slice built 13 Dec, G1 fixes applied (not committed): `src/optval/`, 52 tests green, `python -m experiments.run_f1_base --config configs/f1_base.yaml` prints the detection table (about 5 min). Committed outputs: `results/f1_base/summary.{md,json}`; raw JSONL and the reference cache are gitignored.
 **Supervisor reporting (Q6):** email results and draft chapters as soon as each piece exists (F1-base table after G1, etc.); log each send here. Sent so far: none.
 
 ## Decisions
@@ -25,7 +25,11 @@
 - [ ] Review this diff, commit, push, sync `dist/CONTEXT_PACK.md`
 - [ ] **Read Opt-Judger in full before 15 Dec** (very high overlap; K1 reopens if it meets the condition). Then ReplenishVerifier (F2) and Luo et al. (X/W context); abstract-check the other provisional papers
 - [ ] Fable: `S_family_spec` for F1
-- [ ] F1-base for G1: reference model, interface, strengthened R and P1–P4, mutants (B2 per D-004 rule 5), V0–V2, oracle pool; `pytest` green; one command prints the detection table; then email the table (Q6)
+- [x] F1-base for G1 (13 Dec, Claude Code): reference, sandboxed interface, R + P1–P4 + `nominal` (V1 only), pools disjoint by hash, 10 mutants (one per class) + N1/N2/N5, oracle (240), V0–V2 + V3 preview; all checks pass (0/240 false alarms on REF/N1/N2/N5; 10/10 mutants separated; B2 guard equivalent)
+- [x] G1 fixes (13 Dec): own objective compared in addition to recomputed cost (E1 now separated on 240/240); integrality check in injection; V1 on `nominal` profile; summary.md/json; raw results gitignored
+- [ ] Review the Sprint 1 diff and commit; then email the F1-base table (Q6)
+- [ ] **Early K2 observation on F1-base, deferred to the full F1 + F2 evaluation at G3 (28 Dec).** V2@5 kills 40/40 faulty mutant × replicate pairs in both runs. Blind share: 3/40 = 7.5% with V1 on an R instance (K2 fired); 6/40 = 15.0% with V1 on `nominal` (does not fire), mainly because A2 is equivalent on integer `nominal` data (A2 ×4, A3 ×1, B3 ×1). The verdict depends on the V1 instance definition and on mutant difficulty (most mutants separate on >65% of oracle instances); decide at G3 between harder mutant sites and reporting K2 as a negative result (D-001)
+- [ ] D-005 amendments (documented 13 Dec in D-005 "Amendments from the F1-base build"; confirm in `protocol-v1`): sixth outcome `PROVEN_UNBOUNDED`; own objective + recomputed cost both compared; injection = integrality within 1e-6, then min-distance ≤ 1e-6; V1 `nominal` profile
 - [ ] Inspect FormulationBench and RetailOpt-190 F6 (2 h each) only if time allows (Bench4Opt: no time allocated)
 
 ## Next
@@ -51,6 +55,8 @@
 - Feedback of 11 Jan arrives late (risk 9; mitigated by incremental emails)
 
 ## Last sessions
+- 2026-12-13 (Claude Opus 5.5, Claude Code): G1 fixes to F1-base (objective comparison, integrality in injection, `nominal` profile for V1, summaries, gitignore); D-005 amendments documented; K2 observation deferred to G3. Not committed.
+- 2026-12-13 (Claude Opus 5.5, Claude Code): Sprint 1 F1-base build (package, tests, runner, first detection table); STATE and AI log updated. Not committed.
 - 2026-12-13 (GPT-6.3-Astra audit; repo lock by Claude Sonnet 5.5 in Claude Code): recorded the 7 Dec sign-off; accepted D-001–D-004, D-006, D-007; revised D-005; activated MUST-only mode; resolved RT-1 to RT-7; literature fixes and provisional competitors; context pack rebuilt. Not committed.
 - 2026-12-06 (Gemini + Gemini Notebook; Opus 5.5): K1 closed, not fired; PDF verifications; Gemini red-team logged.
 - 2026-12-05 (Opus 5.5): re-baselined the plan to 31 Jan; ORGEval read in full; 7 Dec brief.

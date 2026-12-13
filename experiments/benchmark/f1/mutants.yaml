@@ -1,0 +1,113 @@
+# F1-base mutation sites (D-004 rule 4: sites listed before validators are run).
+# Fixed on 2026-12-13 for Sprint 1 (gate G1). Classes from D-004; references are importable candidates.
+spec_id: F1-base
+
+reference:
+  id: REF
+  ref: optval.families.f1_cflp
+
+mutants:
+  - id: A1
+    class: A1
+    ref: optval.mutants.f1_mutants:A1
+    site: "y_j domain"
+    operator: "Binary -> continuous [0, 1]"
+    visible_when: "LP optimum fractional and cheaper: positive fixed costs, slack capacity at open facilities"
+    target_profile: P3
+  - id: A2
+    class: A2
+    ref: optval.mutants.f1_mutants:A2
+    site: "x_ij domain"
+    operator: "NonNegativeReals -> NonNegativeIntegers"
+    visible_when: "fractional demand or capacity (equivalent on all-integer data)"
+    target_profile: R
+  - id: A3
+    class: A3
+    ref: optval.mutants.f1_mutants:A3
+    site: "y_j domain"
+    operator: "Binary -> NonNegativeIntegers (upper bound dropped)"
+    visible_when: "doubling an open facility is cheaper than opening another (capacity binds)"
+    target_profile: P2
+  - id: B1_cap
+    class: B1
+    ref: optval.mutants.f1_mutants:B1_cap
+    site: "(cap)"
+    operator: "row deleted; (lnk) remains"
+    visible_when: "capacity binds at the optimum"
+    target_profile: P2
+  - id: B2_link
+    class: B2
+    ref: optval.mutants.f1_mutants:B2_link
+    site: "(cap) y_j term AND (lnk)"
+    operator: "whole conceptual linking coupling removed (D-004 rule 5): sum_i x_ij <= u_j, (lnk) deleted"
+    visible_when: "fixed costs positive"
+    target_profile: P3
+  - id: B3
+    class: B3
+    ref: optval.mutants.f1_mutants:B3
+    site: "new rows (single sourcing)"
+    operator: "add z_ij binary, x_ij = d_i z_ij, sum_j z_ij = 1"
+    visible_when: "the true optimum splits a customer (tight capacity)"
+    target_profile: P2
+  - id: C1
+    class: C1
+    ref: optval.mutants.f1_mutants:C1
+    site: "(cap)"
+    operator: "<= reversed to >="
+    visible_when: "almost always"
+    target_profile: any
+  - id: C2
+    class: C2
+    ref: optval.mutants.f1_mutants:C2
+    site: "(cap) coefficient"
+    operator: "u_j replaced by f_j"
+    visible_when: "f_j differs from u_j where capacity binds or f_j < load"
+    target_profile: P1
+  - id: D2
+    class: D2
+    ref: optval.mutants.f1_mutants:D2
+    site: "(lnk) constant"
+    operator: "min(d_i, u_j) replaced by mean demand"
+    visible_when: "an above-average customer is best served by fewer facilities than the constant allows"
+    target_profile: P4
+  - id: E1
+    class: E1
+    ref: optval.mutants.f1_mutants:E1
+    site: "objective"
+    operator: "sum_j f_j y_j dropped"
+    visible_when: "fixed cost positive at the optimum"
+    target_profile: any
+
+controls:
+  - id: N1
+    class: N1
+    ref: optval.mutants.f1_mutants:N1
+    description: "share variables w_ij = x_ij / d_i in [0, 1]; ship[i,j] = d_i * w_ij"
+  - id: N2
+    class: N2
+    ref: optval.mutants.f1_mutants:N2
+    description: "weak but correct: (lnk) deleted"
+  - id: N5
+    class: N5
+    ref: optval.mutants.f1_mutants:N5
+    description: "redundant loose rows x_ij <= (sum d) y_j and sum_i x_ij <= sum d"
+
+# Construction guard (D-004 rule 5): expected to be decision-equivalent. Oracle only; not a benchmark mutant.
+guards:
+  - id: B2_cap_only
+    class: B2
+    ref: optval.mutants.f1_mutants:B2_cap_only
+    expected_equivalent: true
+    description: "y_j removed from (cap) only; (lnk) still forces x_ij = 0 when y_j = 0"
+
+# Sites listed but not built in Sprint 1 (10 mutants chosen, one per class). Reasons recorded.
+deferred_sites:
+  - id: B1_dem
+    class: B1
+    reason: "same class as B1_cap; trivially visible (cost 0, nothing shipped) on every instance"
+  - id: E3
+    class: E3
+    reason: "trivially visible on every instance (maximizes cost); adds no information on instance design"
+  - id: C2_transposed
+    class: C2
+    reason: "c_ij transposed is only well-defined when |I| = |J|; otherwise a contract/key failure, not a semantic mutant"
