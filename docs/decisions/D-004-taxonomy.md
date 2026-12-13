@@ -1,9 +1,9 @@
 # D-004: Error taxonomy and mutation operators
 
-- **Status:** proposed (depends on D-001, D-003)
-- **Date:** 2026-11-16
-- **Decided by:** Umar (sign-off pending)
-- **Inputs:** Fable 5.2 sessions of 2026-11-16 (aligned with OptArgus and ORSMT after the full read) · red-team: not yet · supervisors consulted: not yet
+- **Status:** accepted (depends on D-001, D-003; correctness notion approved 2026-12-07, Q3; refinements logged 2026-12-13)
+- **Date:** 2026-11-16; accepted 2026-12-13
+- **Decided by:** Umar; supervisors approved decision equivalence, with formulation weakness and speed as quality and not error, on 2026-12-07 (Q3; `docs/meetings/2026-12-07-minutes.md`)
+- **Inputs:** Fable 5.2 sessions of 2026-11-16 (aligned with OptArgus and ORSMT after the full read) · red-team: Gemini RT-2 and RT-7 (see D-001, D-002) applied on 2026-12-13 · GPT-6.3-Astra scope audit of 2026-12-13 · supervisors consulted: yes, 2026-12-07
 
 ## Decision
 The taxonomy has five error groups and one group of negative controls. Each leaf is a mutation operator applied to the model, never to the text. Each leaf states when the error becomes visible on an instance; these conditions drive the instance profiles in D-003.
@@ -18,7 +18,7 @@ The classes are a testable subset of OptArgus's taxonomy (83 types, Table 11 of 
 | A2 | Integrality imposed | Continuous variable made integer | `x_ij` integer / `q_pt` integer | The true optimum is fractional: non-integer demand or capacity | Equivalent on all-integer data in F1 | Overly restrictive | none |
 | A3 | Wrong bounds | Non-negativity or upper bound dropped | `y_j` general integer; `x_ij` free | A doubled facility is cheaper than a second one; negative flows reduce cost | Low | Wrong variable domain | none |
 | B1 | Data constraint omitted | Demand, capacity or balance row deleted | (dem), capacity part of (cap), (bal) | The row binds at the optimum | Equivalent where the row never binds | Missing constraint | M2 |
-| B2 | Linking constraint omitted | Indicator no longer controls the activity | (cap) without `y_j`; (set) deleted | Fixed or setup costs are positive | None | Missing constraint | none (outside the slot vocabulary) |
+| B2 | Linking constraint omitted | Indicator no longer controls the activity | F1: `y_j` removed from (cap) **and** (lnk) deleted together; F2: (set) deleted (guard: rule 5) | Fixed or setup costs are positive | None for the whole-coupling mutant; **equivalent** in F1 if only `y_j` is removed from (cap), because (lnk) stays active | Missing constraint | none (outside the slot vocabulary) |
 | B3 | Spurious active constraint | Requirement added that the text does not state | Single sourcing forced in F1-base; `Σ_j y_j >= 2` | The true optimum violates the added rule | Low | Overly restrictive; unintended assumption | M9 covers inactive rows only |
 | C1 | Direction reversed | `<=` and `>=` swapped | (cap), minimum throughput, cardinality | Almost always; often infeasible or unbounded | None | Wrong inequality direction | M1 |
 | C2 | Parameter misbinding | Wrong parameter in a coefficient or right-hand side | (cap) uses `d` or `f` instead of `u`; cost matrix transposed | The swapped data differ | Equivalent on symmetric data | Wrong coefficient | M3, M6 |
@@ -86,6 +86,8 @@ Missing constraints (B1, B2) · incorrect indexation (C3) · wrong variable doma
 2. Each mutant is a named variant of the family's model builder, with the class ID and the changed constraint recorded in metadata.
 3. A mutant enters the benchmark only after the oracle pool of D-003 separates it from the reference or it is documented as equivalent. Expect many mutants to be equivalent on a single instance: in ORSMT's edit study 15.2% of 12,831 edits, and 35.6% of the integrality relaxations, leave the model unchanged on the instance at hand (Table 43). A mutant is equivalent in this benchmark only if no instance of the pool separates it.
 4. Operators are applied to every site where they make sense. Sites are listed in `benchmark/<family>/mutants.yaml` before running validators.
+5. **Construction guard for F1's B2 (added 2026-12-13).** B2 mutates the *whole conceptual linking coupling*, not one row. In F1, removing `y_j` from (cap) alone leaves (lnk), `x_ij <= min(d_i, u_j) y_j`, active; (lnk) still forces `x_ij = 0` when `y_j = 0`, so that mutant is **equivalent** (it only weakens the LP relaxation, which is the control N2 of D-003, not an error). The B2 mutant for F1 therefore removes `y_j` from (cap) **and** deletes (lnk) together. The oracle pool must separate it from the reference (rule 3); a variant that does not is documented as equivalent. The analogous check for F2 is that deleting (set) removes the only row coupling `q_pt` to `z_pt`.
+6. **Secondary error tags (added 2026-12-13, RT-7).** Mutants carry exactly one error (rule 1). Naturally occurring LLM-generated models may contain several: the label file gives one primary class and any number of secondary class tags (D-003). Detection per class uses the primary class; the count of multi-error candidates is reported.
 
 ## Open point
 The instance conditions above are stated informally. Each needs a short written argument in the thesis. This is the next Fable task: a formal specification of F1 with its mutant catalogue.
@@ -93,4 +95,6 @@ The instance conditions above are stated informally. Each needs a short written 
 ## Red-team findings and resolution
 | Point raised (by) | Accepted / rejected | Reason |
 |---|---|---|
-| | | |
+| **RT-2** (Gemini, via D-001): N3 and region-only flags | **accepted** (2026-12-13) | N3 stays a correct model under decision equivalence. Flags by S or W on N3 are region-only discrepancies in a separate column; N1–N5 false alarms are reported individually (D-005) |
+| **RT-7** (Gemini, via D-002): multi-error natural outputs, V0 filter | **accepted** (2026-12-13) | Rule 6 (secondary tags); contract failures reported separately |
+| Construction check of B2 in F1 (GPT-6.3-Astra audit, 13 Dec) | **accepted** (2026-12-13) | Rule 5: mutate (cap) and (lnk) together, otherwise the mutant is equivalent |

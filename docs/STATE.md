@@ -1,62 +1,57 @@
-# STATE (updated 2026-12-06: K1 closed, PDF verifications, Gemini red-team logged, brief updated)
+# STATE (updated 2026-12-13: supervisor sign-off recorded, D-001–D-004, D-006, D-007 accepted, MUST-only mode active)
 
-**Phase:** 1, positioning and scoping, ending. D-001 to D-006 are drafted (all proposed); the build starts on 8 Dec after gate K4.
-**Fixed dates:** supervisor meetings **Mon 7 Dec 2026** (gate K4) and **Mon 11 Jan 2027** (results snapshot); **hard submission Sun 31 Jan 2027**. Literature freeze Tue 15 Dec. Gates G1–G4 on 14 Dec, 21 Dec, 28 Dec, 4 Jan; experiment freeze Fri 15 Jan (D-006).
-**Weekly thesis hours:** TODO (plan assumes 20; 22 Dec – 1 Jan at half capacity). At 20 hours the build-and-run window 8 Dec – 4 Jan has about 60 hours against about 80 planned on 16 Nov: about 27 hours per week, or MUST-only mode.
+**Phase:** 2, build. The 7 Dec meeting passed gate K4 and the supervisors signed off Q1–Q7 (`docs/meetings/2026-12-07-minutes.md`). **MUST-only mode is active since 13 Dec** (D-006).
+**Fixed dates:** meeting **Mon 11 Jan 2027** (snapshot); **hard experiment freeze Fri 15 Jan**; full draft Sun 24 Jan; **hard submission Sun 31 Jan 2027**. Literature freeze Tue 15 Dec.
+**Milestones (D-006):** G1 14–16 Dec (F1-base) · G2 21–22 Dec (F1/F2, X/S/W) · G3 Mon 28 Dec (pilot, `protocol-v1`) · **first labels of the 20% repeat sample by Fri 1 Jan** · G4 Mon 4 Jan (reproducible full run) · 15 Jan repeat labeling complete + freeze.
+**Capacity (assumes 20 h/week, half in 22 Dec – 1 Jan; weekly hours still TODO to confirm):** about 47 h to G4, about 79 h to the freeze.
 **Repository:** no implementation yet (`src/` and `tests/` are empty).
+**Supervisor reporting (Q6):** email results and draft chapters as soon as each piece exists (F1-base table after G1, etc.); log each send here. Sent so far: none.
 
 ## Decisions
 
-| ID | Decision | Status | Blocked by |
-|---|---|---|---|
-| D-001 | Contribution: class-wise detectability study on parameterized MILP models, error-targeted test instances as the method. **K1 CLOSED 6 Dec, not fired** (OptArgus, ORSMT, ORGEval, FLARE, ReLoop NeurIPS 2026, SemOPT, all full read) | proposed | K4 on 7 Dec; red-team RT-1, RT-2, RT-3, RT-5 pending |
-| D-002 | Main research question, SQ1–SQ5, hypotheses | proposed | D-001; red-team RT-4, RT-6, RT-7 pending |
-| D-003 | Families F1 and F2 (F3 SHOULD, gated by G2 and G3); interface; ground truth | proposed | K4 on 7 Dec |
-| D-004 | 16 error classes and 5 negative controls, mapped to OptArgus and ORSMT | proposed | K4 on 7 Dec |
-| D-005 | Validators, probes, comparators, metrics, statistics | proposed; freeze as `protocol-v1` by 28 Dec | pilot |
-| D-006 | Plan to submission on 31 Jan; gates, MUST-only mode, cut-lines, risks (re-baselined 5 Dec) | proposed | weekly hours |
-| D-007 | Industry anchoring | open; proposed to close on 7 Dec (brief, Q7) | supervisors |
+| ID | Decision | Status |
+|---|---|---|
+| D-001 | Contribution: class-wise detectability study on parameterized MILP; error-targeted instances and instance budget (1–25) as the method; RT-1, 2, 3, 5 resolved | **accepted** 13 Dec |
+| D-002 | Research question, SQ1–SQ5, hypotheses; RT-4, 6, 7 resolved; SQ4 comparator is V5 | **accepted** 13 Dec |
+| D-003 | F1 + F2 MUST (F3 dropped); strengthened profile R; dev/oracle/eval pools by seed and hash; 128 candidates | **accepted** 13 Dec |
+| D-004 | 16 error classes, N1–N5; B2 guard in F1 (mutate `cap` and `lnk` together); secondary tags | **accepted** 13 Dec |
+| D-005 | Validators, solver outcomes, reporting columns, V5 vs. V6, replay | **proposed** until `protocol-v1` (pilot, by 28 Dec) |
+| D-006 | Plan, MUST-only mode, revised milestones and capacity | **accepted** 13 Dec |
+| D-007 | Industry anchoring: public and synthetic data only | **accepted** (closed 7 Dec) |
 
-## Now (5–7 Dec)
-- [x] K1 **closed, not fired** (6 Dec): FLARE, ReLoop (NeurIPS 2026), SemOPT read in full and verified in Gemini Notebook; closing addendum in the K1 note
-- [x] Re-baseline D-001 to D-006 and STATE to the fixed dates; align with `WORKFLOW.md` v3 §7 (5 Dec)
-- [x] ORGEval read in full; positioning map, matrix row and note reconciled (5 Dec)
-- [x] Meeting brief: **`docs/meetings/2026-12-07-positioning-note.md`** (5 Dec)
-- [ ] Slides from the brief in ChatGPT. Attach the brief: `dist/CONTEXT_PACK.md` does not include `docs/meetings/`
-- [x] Gemini red-team of D-001 and D-002 (6 Dec): RT-1 to RT-7 logged as *pending* in D-001 and D-002
-- [ ] GPT red-team of D-001 and D-002 (GPT-6 Sol Extra High; `docs/prompts/cross-model/redteam.md`)
-- [x] Pre-slide verification in Gemini Notebook (6 Dec): ORGEval, OptArgus, ORSMT claims; brief updated
-- [ ] Review this session's diff, commit, push, Sync
-- [ ] Mon 7 Dec: record the answers to Q1–Q7 in `docs/meetings/` and in D-001, D-003 and D-007
-
-## Next (8–14 Dec, gate G1 on Mon 14 Dec)
-- [x] ~~Close K1~~ done early on 6 Dec
-- [ ] Fable or Opus: adjudicate the red-team, Gemini RT-1 to RT-7 plus GPT findings (`A_adjudicate_redteam`); accept or revise D-001 and D-002
+## Now (13–16 Dec)
+- [x] Supervisor answers Q1–Q7 recorded; D-001–D-004, D-006, D-007 accepted; D-005 revised (13 Dec)
+- [x] Positioning map §7 and matrix: 8 provisional competitors, Bench4Opt, SemOPT venue and OptArgus corrected (13 Dec)
+- [ ] Review this diff, commit, push, sync `dist/CONTEXT_PACK.md`
+- [ ] **Read Opt-Judger in full before 15 Dec** (very high overlap; K1 reopens if it meets the condition). Then ReplenishVerifier (F2) and Luo et al. (X/W context); abstract-check the other provisional papers
 - [ ] Fable: `S_family_spec` for F1
-- [ ] Inspect FormulationBench and RetailOpt-190 F6 (2 hours each). Bench4Opt: not publicly released (checked 6 Dec)
-- [ ] F1-base: reference model, interface, profiles R and P1–P4, 10 mutants, V0–V2, oracle pool; `pytest` green; one command prints the detection table; early K2 signal
+- [ ] F1-base for G1: reference model, interface, strengthened R and P1–P4, mutants (B2 per D-004 rule 5), V0–V2, oracle pool; `pytest` green; one command prints the detection table; then email the table (Q6)
+- [ ] Inspect FormulationBench and RetailOpt-190 F6 (2 h each) only if time allows (Bench4Opt: no time allocated)
+
+## Next
+- 15 Dec literature freeze · 21–22 Dec G2 · 28 Dec G3, lock V6 rubric in `protocol-v1`, choose the two generators · 1 Jan first labels of the repeat sample · 4 Jan G4
 
 ## Open questions
-- Supervisor answers to Q1–Q7 of the brief: K4, families, correctness notion, reference balance, fallback, content of 11 Jan, D-007.
-- Has OptArgus released its benchmark? Check before the literature freeze on 15 Dec. (Bench4Opt: not public, 6 Dec.)
-- Which generator models (frontier, mid-tier, small open-weight)? Decide at the pilot.
+- Weekly thesis hours (plan assumes 20).
+- Which two generators? Decide at the pilot.
+- Bench4Opt: record the repository URL and verify the CC BY 4.0 license text (reverses the 6 Dec "not public" check, per the 13 Dec audit).
+- Has the ICLR 2027 version of OptArgus released its benchmark? SemOPT's EMNLP Findings 2026 proceedings entry: check.
+- GPT red-team of D-001/D-002 (`docs/prompts/cross-model/redteam.md`) was never run; optional now that the Gemini points are adjudicated.
+- Written feedback on the full draft around 20–24 Jan: not covered in the 7 Dec minutes; ask.
 
-## Unverified claims to check in Gemini Notebook
-- **ReLoop App. I:** exact detection rate on the 76 structural-tier mutants (aging linkage, initial condition), reported separately from the 240 omission knockouts.
-- **FLARE:** NeurIPS 2026 camera-ready vs. arXiv counts (116 vs. 109 formulations; 96.9% and 99.3% vs. 100% and 100%).
-- **TriVAL, VeriSimpl, EquivaMap:** abstract or summary only.
-- **D-004:** the count of 29 of 67 OptArgus symbolic types covered is ours, not the paper's.
-- Verified 6 Dec (full PDF or verbatim check): FLARE, ReLoop NeurIPS 2026, SemOPT, ORGEval (§3.1, Table 2, venue, Bench4Opt release), OptArgus (App. F p. 72, App. D.4), ORSMT (§2 p. 2, App. E.1). Spot-checked 5 Dec: OptArgus Tables 1–4, §5, App. B.3.1; ORSMT Tables 1, 3, 4, 40–43; Li & Hai §7.2, EC.3.
+## Unverified (do not cite without checking)
+- **All Oct–Dec 2026 competitors** (Opt-Judger, Constraint Coverage Guided Hidden Errors Exposure, SilentOR, TreasuryOpt, Neuro-Symbolic Verification and Refinement, ReplenishVerifier, Understanding Failure Patterns, VERAS) and the ICLR 2027 version of OptArgus: *provisional (abstract/reviews only; full PDF not verified)*. No IDs or URLs recorded.
+- The 13 Dec audit's corrections (Bench4Opt public, SemOPT venue) come from the audit, not from a source checked in this repo.
+- ReLoop App. I: detection on the 76 structural-tier mutants. TriVAL, VeriSimpl, EquivaMap: abstract only. D-004: the count of 29 of 67 OptArgus types is ours.
 
-## Risks (full register in D-006)
-- Capacity: the build window shrank to about four weeks, two at half capacity (risk 7)
-- Supervisors want a different scope (risk 2, decided on 7 Dec)
-- A competitor paper covers the same slice (risk 1; K1 closed 6 Dec, alerts until the literature freeze on 15 Dec)
+## Risks (register in D-006)
+- Capacity: MUST-only mode is already active (risk 7)
+- A competitor covers the same slice, notably Opt-Judger (risks 1 and 10)
 - Frontier models make too few errors (risk 3, pilot by 28 Dec)
+- Feedback of 11 Jan arrives late (risk 9; mitigated by incremental emails)
 
 ## Last sessions
-- 2026-12-06 (Gemini + Gemini Notebook; repo update by Opus 5.5): full PDF checks of FLARE, ReLoop (NeurIPS 2026) and SemOPT closed K1 (not fired); pre-slide claims on ORGEval, OptArgus and ORSMT verified; Gemini red-team RT-1 to RT-7 logged as pending; D-001 to D-006, positioning map, matrix, K1 note and 7 Dec brief updated; context pack rebuilt.
-- 2026-12-05 (Opus 5.5): re-baselined the plan to the 31 Jan submission (D-006; dates in D-001, D-003, D-005; Fable opener and D5 prompt); read ORGEval in full from the PDF text and reconciled the positioning map, matrix and note; spot-checked OptArgus, ORSMT and Li & Hai against the PDF text; wrote the 7 Dec brief; removed the duplicated second copy of `WORKFLOW.md`.
-- 2026-11-16 evening (Fable 5.2): read OptArgus and ORSMT in full; assisted reads of FLARE and ReLoop v1; K1 not fired; D-001 to D-006 revised (claim 1 reworded, H2c, probes S and W, V4-R, V6r, taxonomy mapping).
-- 2026-11-16 (Fable 5.2): read Li & Hai, Zadorojniy et al., Opt-Verifier, OPT-Engine in full; searched for work since August; wrote the positioning map, D-001 to D-006 and the supervisor note.
-- 2026-11-16 (Opus 5.5): set up the workflow and context kit.
+- 2026-12-13 (GPT-6.3-Astra audit; repo lock by Claude Sonnet 5.5 in Claude Code): recorded the 7 Dec sign-off; accepted D-001–D-004, D-006, D-007; revised D-005; activated MUST-only mode; resolved RT-1 to RT-7; literature fixes and provisional competitors; context pack rebuilt. Not committed.
+- 2026-12-06 (Gemini + Gemini Notebook; Opus 5.5): K1 closed, not fired; PDF verifications; Gemini red-team logged.
+- 2026-12-05 (Opus 5.5): re-baselined the plan to 31 Jan; ORGEval read in full; 7 Dec brief.
+- 2026-11-16 (Fable 5.2, Opus 5.5): decisions D-001–D-006, positioning map, K1 check, workflow setup.

@@ -1,14 +1,14 @@
 # D-005: Validators, baselines, metrics and statistics
 
-- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec)
-- **Date:** 2026-11-16
-- **Decided by:** Umar (sign-off pending)
-- **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised after the K1 check: probes S and W, validators V4-R and V6r, miss attribution) · red-team: not yet · supervisors consulted: not yet
+- **Status:** proposed; to be frozen after the pilot, by Mon 28 Dec (tag `protocol-v1`; re-baselined 2026-12-05, was 7 Dec). **Stays `proposed` until the pilot freezes `protocol-v1`.** Revised 2026-12-13 for the MUST-only population, solver outcomes, reporting columns and the pre-selected V6 comparator; the supervisors approved equal weight on reference-based and reference-free validators (Q4, 2026-12-07)
+- **Date:** 2026-11-16; revised 2026-12-13
+- **Decided by:** Umar (sign-off pending until `protocol-v1`)
+- **Inputs:** Fable 5.2 sessions of 2026-11-16 (revised after the K1 check: probes S and W, validators V4-R and V6r, miss attribution) · red-team: Gemini RT-1 to RT-7 adjudicated 2026-12-13 (D-001, D-002) · GPT-6.3-Astra scope audit of 2026-12-13 · supervisors consulted: yes, 2026-12-07
 
 ## Populations under test
 1. **Mutants** of the reference models, one error each, labeled by class (D-004).
 2. **Negative controls**: reference models and correct reformulations N1–N5 (D-004).
-3. **LLM-generated candidates**: 8 specifications × 3 generators × 5 samples, labeled as in D-003.
+3. **LLM-generated candidates**: MUST-only fallback population (D-006): **8 specifications × 2 generators × 8 samples = 128 candidates**, labeled as in D-003. (Before 2026-12-13: 8 × 3 × 5 = 120.) Only V0-passing candidates enter the class frequencies of SQ1; V0 failures are counted and reported separately.
 
 ## Validators
 
@@ -21,17 +21,19 @@
 | X | Cross-injection (add-on to V2, V3) | Reference model, decision expressions | The reference optimum must be feasible in the candidate at the same objective, and the candidate optimum feasible in the reference at the same objective | MUST |
 | S | Separation probe (add-on to V2, V3) | The specification's requirements as linear rows over the decision names (the V5 checker in symbolic form) | For each requirement group, maximize its violation over the candidate's feasible set; for each binary decision, maximize its distance from 0 and 1. A positive optimum is a decision the candidate admits and the specification forbids | MUST |
 | W | Witnesses (add-on to V2, V3) | Reference model, decision expressions | Reference optima under 5 random objective vectors are fixed in the candidate; it must stay feasible and return the same cost. Finds decisions the specification allows and the candidate forbids | MUST |
-| V4 | Metamorphic relations | Roles of the data fields only | Relabeling invariance; uniform cost scaling; monotonicity in capacities and costs; LP relaxation bound; zero-demand value; adding or removing a dominated option | MUST |
-| V4-R | Presence test by extreme scaling | Roles of the data fields only | ReLoop's rule (NeurIPS 2026 version, §3.3.2, App. E; confirmed 2026-12-06): scale one parameter by an extreme factor (capacity × 0.001, demand × 100, cost × 0.001, revenue × 100, other × 0.01); an objective change below 5% is a WARNING, 5–30% INFO, above 30% PASS; infeasibility after scaling counts as PASS for constraint-type (CPT) parameters and is skipped for objective-type (OPT) parameters; when \|z*\| < eps the absolute change is used. Flag on WARNING. Reported separately from V4 | SHOULD |
-| V5 | Solution audit | Hand-written procedural checker per specification | On targeted instances the candidate optimum satisfies every stated requirement and its objective equals the recomputed cost | MUST |
-| V6 | LLM critic | Specification text and candidate code | Verdict "faithful / not faithful" and the suspected component; majority of 5 samples | MUST |
-| V6r | LLM critic with reference | Specification text, candidate code and the reference formulation | Verdict "valid reformulation of the reference / not"; majority of 5 samples. Exploratory | SHOULD |
+| V4 | Metamorphic relations (black-box or specification-light reference-free) | Roles of the data fields only | Relabeling invariance; uniform cost scaling; monotonicity in capacities and costs; LP relaxation bound; zero-demand value; adding or removing a dominated option | MUST |
+| V4-R | Presence test by extreme scaling (**dropped in MUST-only mode**, D-006) | Roles of the data fields only | ReLoop's rule (NeurIPS 2026 version, §3.3.2, App. E; confirmed 2026-12-06): scale one parameter by an extreme factor (capacity × 0.001, demand × 100, cost × 0.001, revenue × 100, other × 0.01); an objective change below 5% is a WARNING, 5–30% INFO, above 30% PASS; infeasibility after scaling counts as PASS for constraint-type (CPT) parameters and is skipped for objective-type (OPT) parameters; when \|z*\| < eps the absolute change is used. Flag on WARNING. Reported separately from V4 | SHOULD; cut |
+| V5 | Solution audit (reference-MILP-free, specification-grounded) | Hand-written procedural checker per specification; no reference linearization or big-M modeling | On targeted instances the candidate optimum satisfies every stated requirement and its objective equals the recomputed cost | MUST; **pre-registered comparator for V6** |
+| V6 | LLM critic | Specification text and candidate code | Verdict "faithful / not faithful" and the suspected component; majority of 5 samples. System prompt and rubric locked in `protocol-v1` (see below) | MUST |
+| V6r | LLM critic with reference | Specification text, candidate code and the reference formulation | Verdict "valid reformulation of the reference / not"; majority of 5 samples. Exploratory | SHOULD; **out of MUST-only mode**, the first stretch item, built only if ahead of gate G4 (D-006; RT-5) |
 
 COULD: an LLM-written checker for V5; ReLoop's public tool instead of the reimplemented rule; a critic that also sees a solved small instance; witnesses from a constructive heuristic instead of the reference; ORSMT's public checker on LP exports of a subset, as an exact per-instance comparison (half a day to try; drop if it does not run on F1-base).
 
 *Not built (added 2026-12-05):* a structural comparison in the style of ORGEval. Its equivalence allows only renaming and permutation (§3.1), so by definition it flags every control N1–N5. ORSMT's structural criterion accepts 36.6% of equivalence-preserving pairs (Table 42). The thesis cites both rather than re-measuring a result that follows from the definition.
 
 *Published prior for V4-R false alarms (added 2026-12-06):* in ReLoop's injected-defect study the rule flags 26.7% of intact code (64/240; 4.8% for CPT, 38.2% for OPT parameters), stable across shrink multipliers 10^-4 to 10^-2, at 99.2% recall on omission knockouts (App. I, Table 25). Omissions are the only defects tested there.
+
+**Two reference-free categories (RT-3, accepted 2026-12-13).** V4 is *black-box or specification-light*: it needs only the roles of the data fields. V5 (and the rows of S) are *reference-MILP-free and specification-grounded*: they need a hand-written encoding of the requirements, but no linearization or big-M modeling. The thesis reports them as two categories and states the authoring cost of V5 and S per specification.
 
 V4 follows the idea of Li & Hai's sound relations, V4-R the perturbation rule of ReLoop, V6 the idea of Opt-Verifier and OptArgus, and V6r the natural-language variant of FLARE. S and W answer the two inclusion questions that ORSMT decides with an SMT solver; here S uses the MILP solver and W uses sampling. All of these are **simplified stand-ins, not reproductions**, and the thesis must say so wherever results are compared.
 
@@ -49,8 +51,33 @@ A relation is run on a specification variant only if a written validity argument
 
 Any relation that flags a reference model on the oracle pool is removed and the removal is reported.
 
+## Solver outcomes and recorded quantities (added 2026-12-13)
+Every solve ends in exactly one of five outcomes, stored per `(candidate, instance_id)`:
+
+| Outcome | Meaning |
+|---|---|
+| `CONTRACT_FAIL` | V0 failure: the candidate does not build, crashes, returns decision expressions with wrong index sets, or exceeds the sandbox limit. Counted and reported separately; excluded from class frequencies (SQ1, RT-7) |
+| `PROVEN_INFEASIBLE` | The solver proves infeasibility |
+| `OPTIMAL` | Optimal within the stated MIP gap and tolerances |
+| `TIMEOUT` | Time limit reached without a proof |
+| `NUMERICAL_UNCERTAIN` | Solver reports numerical trouble, or status and bounds are inconsistent within tolerance |
+
+For every solve the log keeps the HiGHS dual bound, primal bound and incumbent, MIP gap, the time limit and the feasibility, integrality and gap tolerances. **The objective cost is recomputed independently** from the returned decisions with the reference cost function; the value reported by the candidate's own objective is stored but never used as the comparison value. For the control N4 and for LLM candidates that rescale the objective, the declared unit factor (recorded in the control's metadata) is used to normalize the reported value, so that decision equivalence is tested on cost in reference units and a unit change alone is not a difference (N4 is still reported on its own row).
+
+`TIMEOUT` and `NUMERICAL_UNCERTAIN` are **unresolved**: they are never counted as a detection, as a pass or as a false alarm. They are reported as their own column, and detection rates are shown for resolved solves with the unresolved share stated next to them.
+
+### Reporting columns (RT-2, accepted 2026-12-13)
+Every results table keeps these apart, and never merges them:
+1. **Raw alerts**: every flag raised by a validator.
+2. **Confirmed decision errors**: alerts on candidates labeled faulty by the oracle pool (decision equivalence, D-003).
+3. **Region-only discrepancies**: alerts by S or W on candidates separated only in feasible region, for example N3 (D-003). Neither detections nor false alarms.
+4. **Formulation-quality metrics**: LP relaxation gap and node counts on N1 and N2. Not errors.
+5. **Unresolved results**: `TIMEOUT`, `NUMERICAL_UNCERTAIN`.
+
+False alarms on **N1, N2, N3, N4 and N5 are reported individually** (counts k/n), not as one pooled rate.
+
 ## Metrics
-- **Detection rate** `DR(v, c, N)`: share of faulty candidates of class `c` flagged by validator `v` with `N` instances, for `N ∈ {1, 5, 10, 25}`.
+- **Detection rate** `DR(v, c, N)`: share of faulty candidates of class `c` flagged by validator `v` with `N` instances, for `N ∈ {1, 5, 10, 25}`. Targeted suites of size `N` are drawn round-robin from P1–P7 with a **rotated starting profile** (a fixed rotation per candidate or seed, not always P1), so that `N = 1` does not always mean P1 (RT-1). Instances come from the eval pool only; dev and oracle pools are separate by seed and hash (D-003).
 - **Blind share**: share of faulty candidates that pass V0 and V1.
 - **Miss attribution**: for each faulty candidate and instance where the value comparison passes, the miss is *exposed but value-blind* if X, S or W flags a difference, and *masked by the instance* otherwise. Because W is a sample, the masked share is an upper bound.
 - **False alarms**: number of negative controls flagged, per validator and control type, reported as counts.
@@ -60,20 +87,21 @@ Any relation that flags a reference model on the oracle pool is removed and the 
 
 ## Statistics
 - Unit of analysis: one candidate model. Results are stratified by family and variant. No claim is pooled beyond the families tested.
+- **Inference scope (RT-4, accepted 2026-12-13).** Inferential tests run only on **pooled, pre-registered subsets**. Per-class cells (about 6–7 mutants per class; sparse LLM counts) report **exact counts k/n and descriptive rates with Wilson intervals, no p-values**; LLM counts are pooled to groups A–E (D-004) when n < 5. Mutants of one specification share the specification, template and reference, so they are **not independent**: every McNemar result is reported together with this dependence statement, and conclusions are limited to this benchmark.
 - Wilson 95% intervals for rates.
 - Exact McNemar tests for paired comparisons on the same candidates.
-- Pre-registered comparisons, Holm-corrected: (1) V3 vs. V2 at `N = 10` on candidates that pass V1; (2) V5 vs. V4 on classes B2 and D1–D4; (3) V6 vs. the best solver-grounded reference-free validator on detection; (4) the same pair on false alarms; (5) value comparison with X, S and W vs. value comparison alone at `N = 10` on candidates that pass V1. V4-R and V6r are reported descriptively.
+- Pre-registered comparisons, Holm-corrected: (1) V3 vs. V2 at `N = 10` on candidates that pass V1; (2) V5 vs. V4 on classes B2 and D1–D4; (3) **V6 vs. V5**, pre-selected here as the comparator (it replaces the earlier post-hoc "best solver-grounded reference-free validator", which would depend on the results), on detection; (4) the same pair on false alarms (per control N1–N5); (5) value comparison with X, S and W vs. value comparison alone at `N = 10` on candidates that pass V1. V4-R and V6r, if built, are reported descriptively. **H2c** is framed as three quantities: incremental detection of X, S and W over value comparison alone, the additional false alarms they raise (per control, with region-only flags in their own column), and their added solver cost.
 - Seeds fixed; instance sets generated once, hashed and versioned; every run starts from a config file.
 
 ## Generators and critic
-- Three generators: one frontier model, one mid-tier model, one small open-weight model. Exact model names and versions are logged at run time, because the line-up changes monthly.
-- Temperature 0.7, five samples per specification, one prompt template, no worked example of the same family in the prompt.
-- The critic comes from a different vendor than the frontier generator where possible. A frontier critic is run on a subset as a sensitivity check.
+- **Two generators in MUST-only mode** (D-006): which two (frontier, mid-tier or small open-weight) is decided at the pilot, by Mon 28 Dec. The third generator is cut. Exact model names and versions are logged at run time, because the line-up changes monthly.
+- Temperature 0.7, **eight samples per specification and generator** (was five with three generators; 128 candidates in total), one prompt template, no worked example of the same family in the prompt.
+- The critic comes from a different vendor than the frontier generator where possible. The frontier-critic sensitivity check is cut in MUST-only mode.
+- **V6 prompt rubric (RT-6, accepted 2026-12-13).** The exact system prompt and rubric are written, pre-registered in `protocol-v1` and locked before the full run; any later change is a new protocol version. The rubric defines a semantic error as a mismatch between the candidate and the stated requirements that changes the set of correct decisions or their cost, and states explicitly that **formulation weakness (N2) and objective rescaling or unit change (N4) are not semantic errors**. A V6 flag on N2 or N4 is a false alarm and is counted per control.
 
 ## Ablations (only those that answer a sub-question)
-- Leave one profile out of the targeted suite: which profile reveals which class (SQ2).
-- V2 and V3 with value comparison only, with X, and with X, S and W (SQ2).
-- Critic with 1 vs. 5 samples (SQ4).
+- **Kept in MUST-only mode:** V2 and V3 with value comparison only, with X, and with X, S and W (SQ2; it carries pre-registered comparison 5 and H2c).
+- **Cut in MUST-only mode (non-essential; the classification is a 2026-12-13 judgment, revisit if ahead of G4):** leave one profile out of the targeted suite (SQ2); critic with 1 vs. 5 samples (SQ4).
 
 ## Threats to validity
 
@@ -92,18 +120,32 @@ Any relation that flags a reference model on the oracle pool is removed and the 
 
 ## Budget
 - Solver: about 30,000 validator solves and 50,000 oracle solves of under one second each, plus about 70,000 small solves for S and W, which run at budgets up to 10 instances; a few hours on a laptop.
-- Added effort from the K1 check: S about 1 day, W and V4-R about half a day each, V6r about half a day.
-- LLM: generation of 120 candidates and about 1,300 critic calls, twice that with V6r; estimated below 80 EUR.
+- Added effort from the K1 check: S about 1 day, W about half a day; V4-R and V6r (about half a day each) are cut in MUST-only mode.
+- LLM: generation of 128 candidates (2 generators × 8 samples × 8 specifications) and the V6 critic calls; the earlier estimate of about 1,300 critic calls and below 80 EUR was made for 120 candidates and a V6r run; **re-estimate at the pilot** (TODO).
 - LLM-generated code runs in a subprocess with a time limit and without network access.
 
 ## Cut order if behind schedule
-F3 → V6r → V4-R → third generator → critic sensitivity check → ablations. V0–V4, X, S, W, the V5 checker and V6 on F1 and F2 are not cut.
+F3 → V6r → V4-R → third generator → critic sensitivity check → non-essential ablations. **All of these are already cut since 2026-12-13 (D-006, MUST-only mode active).** V0–V4, X, S, W, the V5 checker and V6 on F1 and F2 are not cut.
+
+## Reproducibility and caching (added 2026-12-13)
+- **Reference solutions are cached per `(spec, instance_id)`** (with solver version, tolerances and instance hash in the key), so a reference is solved once and reused by every validator and candidate.
+- **Raw outputs are structured JSONL**: one record per solve (candidate, instance, outcome, bounds, incumbent, MIP gap, tolerances, recomputed cost, time) and one per LLM call (model name and version, prompt, full response, parameters, seed, token counts, timestamp).
+- **Configs are versioned YAML** (instance generation, pools and seeds, solver settings, validators, generators, V6 prompt rubric); every run starts from a config and writes its config hash into its outputs.
+- With these, every table and figure regenerates by **deterministic offline replay** from the cached references and the JSONL, with no solver and no LLM call (gate G4, D-006).
 
 ## Kill criteria
 - If V4 produces false alarms on reference models that cannot be traced to an invalid relation by Mon 28 Dec (was 7 Dec), restrict V4 to relabeling, cost scaling and the relaxation bound.
 - If executing LLM-generated candidates fails for more than half of them for interface reasons, simplify the interface prompt before changing anything else.
 
 ## Red-team findings and resolution
-| Point raised (by) | Accepted / rejected | Reason |
+Gemini RT-1 to RT-7 were adjudicated on 2026-12-13 in D-001 and D-002. Their protocol consequences, which take effect when `protocol-v1` is frozen:
+
+| Point | Accepted / rejected | Where it lands in this file |
 |---|---|---|
-| | | |
+| RT-1 circularity, weak R | **accepted** | Rotated starting profile (Metrics); eval pool separate from dev and oracle pools (D-003) |
+| RT-2 N3 and region-only flags | **accepted** | Five reporting columns; N1–N5 individually |
+| RT-3 two reference-free categories | **accepted** | V4 vs. V5 rows |
+| RT-4 power and dependence | **accepted** | Inference scope (Statistics) |
+| RT-5 FLARE-NL | **accepted** | V6r out of MUST-only mode |
+| RT-6 prompt sensitivity | **accepted** | V6 prompt rubric locked in `protocol-v1` |
+| RT-7 V0 filter | **accepted** | `CONTRACT_FAIL` outcome; SQ1 scoped to V0-passing models |
