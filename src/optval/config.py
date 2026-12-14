@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +27,11 @@ class SandboxConfig:
     grace_s: float = 2.0
     startup_timeout_s: float = 60.0
     probe_max_solves: float = 60.0  # hard deadline of one probe request = build + this many solver time limits + grace
+    memory_limit_mb: float = 2048.0  # MiB, applied to each worker before loading a candidate
+
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.memory_limit_mb) or self.memory_limit_mb <= 0:
+            raise ValueError("sandbox.memory_limit_mb must be finite and positive")
 
 
 @dataclass(frozen=True)
@@ -163,6 +169,7 @@ class MultiConfig:
     summary_md: Path
     summary_json: Path
     families: dict[str, list[str]]  # family id -> spec ids
+    ground_truth_summary: Path | None = None
 
 
 def is_multi_config(path: str | Path) -> bool:
@@ -216,6 +223,7 @@ def load_multi_config(path: str | Path) -> MultiConfig:
     ex = raw.get("execution", {})
     jobs = int(ex.get("jobs", 0)) or (os.cpu_count() or 1)
 
+    reference_cache_file = output_dir / out.get("reference_cache", "reference_cache.json")
     specs: dict[str, Config] = {}
     fam_specs: dict[str, list[str]] = {}
     for entry in raw["specs"]:
@@ -244,7 +252,7 @@ def load_multi_config(path: str | Path) -> MultiConfig:
             path=path, root=root, config_hash=chash, spec_id=sid, family_module=fam["family_module"],
             solver=solver, tolerances=tolerances, sandbox=sandbox, generator=dict(fam["generator"]), pools=pools,
             eval=eval_cfg, mutants_file=root / fam["mutants_file"], output_dir=output_dir,
-            runs_file=output_dir / out["runs_file"], reference_cache_file=output_dir / out["reference_cache"],
+            runs_file=output_dir / out["runs_file"], reference_cache_file=reference_cache_file,
             summary_md=output_dir / out.get("summary_md", "summary.md"),
             summary_json=output_dir / out.get("summary_json", "summary.json"),
             generator_module=fam["generator_module"], probes=probes,
@@ -253,9 +261,10 @@ def load_multi_config(path: str | Path) -> MultiConfig:
         path=path, root=root, config_hash=chash, specs=specs, jobs=jobs, sandbox=bool(ex.get("sandbox", True)),
         reference_cpu_limit_s=float(ex.get("reference_cpu_limit_s", 1.0)),
         output_dir=output_dir, runs_file=output_dir / out["runs_file"],
-        reference_cache_file=output_dir / out["reference_cache"],
+        reference_cache_file=reference_cache_file,
         summary_md=output_dir / out.get("summary_md", "summary.md"),
         summary_json=output_dir / out.get("summary_json", "summary.json"), families=fam_specs,
+        ground_truth_summary=root / raw["ground_truth_summary"] if "ground_truth_summary" in raw else None,
     )
 
 

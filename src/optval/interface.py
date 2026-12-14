@@ -7,15 +7,14 @@ A candidate is Python/Pyomo code exposing two functions:
 
 The harness reads a solution only through ``decision_expressions``, so a candidate may use any internal variables.
 
-Execution is split in two steps so that untrusted code never touches the verdict:
+Execution is split into two steps:
 1. ``execute_candidate`` (runs in-process for trusted code, or inside a sandbox worker) builds, solves and evaluates the
-   decision expressions. It returns a plain, picklable dict.
+   decision expressions. It returns a plain dict.
 2. ``finalize`` (always in the parent) enforces the contract strictly: exact decision names, exact index sets, finite
    values; then recomputes the cost with the family's independent cost function.
 
-``SandboxExecutor`` runs step 1 in a persistent spawned subprocess with a hard wall-clock deadline. On a timeout or a
-crash the worker is killed and restarted, and the solve is recorded as ``CONTRACT_FAIL`` ("exceeds the sandbox limit").
-Limitations (TODO before LLM candidates are executed): no network isolation and no memory limit are enforced yet.
+``SandboxExecutor`` runs step 1 in a persistent subprocess with source checks, process guards and a wall-clock
+deadline. On a timeout or crash the worker is killed and the request is recorded as ``CONTRACT_FAIL`` (D-005).
 """
 
 from __future__ import annotations
@@ -23,11 +22,12 @@ from __future__ import annotations
 import copy
 import importlib
 import importlib.util
-import multiprocessing as mp
+import logging
+import socket
+import subprocess
 import sys
 import time
-import traceback
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Hashable, Mapping, Protocol
 
@@ -35,7 +35,8 @@ import pyomo.environ as pyo
 
 from optval.config import SandboxConfig
 from optval.probe_exec import execute_probe
-from optval.solver import polish_integer_solution, solve_model
+from optval.sandbox import compile_candidate, decode_result, read_message, send_message, worker_environment, worker_rss_bytes
+from optval.solver import polish_integer_solution, relax_integrality, solve_model
 from optval.types import (
     CandidateResult,
     Decisions,
@@ -46,6 +47,9 @@ from optval.types import (
     Tolerances,
     is_finite_number,
 )
+
+_LOG = logging.getLogger(__name__)
+_REPORTED_MEMORY_WARNINGS: set[str] = set()
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Loading candidates
@@ -65,7 +69,7 @@ class _HasContract(Protocol):
     decision_expressions: Callable[[Any], dict]
 
 
-def load_candidate(ref: str) -> _HasContract:
+def load_candidate(ref: str, *, precheck_source: bool = False) -> _HasContract:
     """Resolve ``"pkg.module:attr"``, ``"pkg.module"``, ``"path/to/file.py"`` or ``"path/to/file.py:attr"``."""
     target, _, attr = ref.rpartition(":") if ":" in ref and not ref.endswith(".py") else (ref, "", "")
     if target.endswith(".py"):
@@ -76,7 +80,10 @@ def load_candidate(ref: str) -> _HasContract:
             raise ImportError(f"cannot load candidate file {path}")
         module = importlib.util.module_from_spec(spec)
         sys.modules[name] = module
-        spec.loader.exec_module(module)
+        if precheck_source:
+            exec(compile_candidate(path), module.__dict__)
+        else:
+            spec.loader.exec_module(module)
     else:
         module = importlib.import_module(target)
     obj: Any = getattr(module, attr) if attr else module
@@ -103,31 +110,39 @@ def _items(obj: Any) -> list[tuple[Hashable, Any]]:
     raise TypeError(f"decision entry of type {type(obj).__name__} is not a mapping from index to expression")
 
 
-def execute_candidate(cand: _HasContract, data: dict, settings: SolverSettings, build_timeout_s: float) -> dict:
+def execute_candidate(cand: _HasContract, data: dict, settings: SolverSettings, build_timeout_s: float, *,
+                      read_decisions: bool = True, relax: bool = False) -> dict:
     """Build, solve and read the decisions of one candidate on one instance. Never raises."""
     t0 = time.perf_counter()
     try:
         model = cand.build_model(copy.deepcopy(data))
-        exprs = cand.decision_expressions(model)
-        if not isinstance(exprs, Mapping):
-            raise TypeError("decision_expressions() must return a dict")
-        collected = {str(name): _items(entry) for name, entry in exprs.items()}
+        if not isinstance(model, pyo.ConcreteModel):
+            raise TypeError(f"build_model returned {type(model).__name__}, expected ConcreteModel")
+        objectives = list(model.component_data_objects(pyo.Objective, active=True))
+        if len(objectives) != 1:
+            raise ValueError(f"model has {len(objectives)} active objectives, expected 1")
+        sense = "minimize" if objectives[0].is_minimizing() else "maximize"
+        collected = {}
+        if read_decisions:
+            exprs = cand.decision_expressions(model)
+            if not isinstance(exprs, Mapping):
+                raise TypeError("decision_expressions() must return a dict")
+            collected = {str(name): _items(entry) for name, entry in exprs.items()}
+        if relax:
+            model = relax_integrality(model)
     except Exception as exc:
         return _contract_fail(f"build failed: {type(exc).__name__}: {exc}", settings, time.perf_counter() - t0)
     build_time = time.perf_counter() - t0
     if build_time > build_timeout_s:
         return _contract_fail(f"build exceeded sandbox limit ({build_time:.2f}s > {build_timeout_s}s)", settings,
                               build_time)
-    if not isinstance(model, pyo.ConcreteModel):
-        return _contract_fail(f"build_model returned {type(model).__name__}, not ConcreteModel", settings, build_time)
-    n_obj = sum(1 for _ in model.component_data_objects(pyo.Objective, active=True))
-    if n_obj != 1:
-        return _contract_fail(f"model has {n_obj} active objectives, expected 1", settings, build_time)
-
     rec, loaded = solve_model(model, settings)
-    if settings.polish_integers and rec.status == Outcome.OPTIMAL and loaded:
+    rec.objective_sense = sense
+    if read_decisions and settings.polish_integers and rec.status == Outcome.OPTIMAL and loaded:
         polish_integer_solution(model, settings, rec)
     rec.build_time_s = build_time
+    if not read_decisions:
+        return {"record": rec.to_dict(), "indices": None, "values": None}
     indices = {name: [idx for idx, _ in items] for name, items in collected.items()}
     values: dict[str, dict[Hashable, float | None]] | None = None
     if rec.status == Outcome.OPTIMAL and loaded:
@@ -208,6 +223,8 @@ class Executor(Protocol):
 
     def run_probe(self, data: dict, request: dict) -> dict: ...
 
+    def run_value(self, data: dict, *, relax: bool = False) -> SolveRecord: ...
+
     def close(self) -> None: ...
 
 
@@ -225,128 +242,135 @@ class InProcessExecutor:
     def run_probe(self, data: dict, request: dict) -> dict:
         return execute_probe(self.cand, data, request, self.settings, self.build_timeout_s)
 
+    def run_value(self, data: dict, *, relax: bool = False) -> SolveRecord:
+        raw = execute_candidate(self.cand, data, self.settings, self.build_timeout_s, read_decisions=False, relax=relax)
+        return SolveRecord.from_dict(raw["record"])
+
     def close(self) -> None:
         pass
 
 
-def _worker_main(conn: Any, ref: str, settings: SolverSettings, build_timeout_s: float) -> None:  # pragma: no cover
-    """Sandbox worker loop (runs in a spawned subprocess)."""
-    try:
-        cand = load_candidate(ref)
-    except BaseException as exc:
-        conn.send(("ready", f"load failed: {type(exc).__name__}: {exc}"))
-        conn.close()
-        return
-    conn.send(("ready", None))
-    while True:
-        try:
-            msg = conn.recv()
-        except EOFError:
-            break
-        if msg is None:
-            break
-        try:
-            if isinstance(msg, tuple) and msg and msg[0] == "probe":
-                conn.send(execute_probe(cand, msg[1], msg[2], settings, build_timeout_s))
-            else:
-                conn.send(execute_candidate(cand, msg, settings, build_timeout_s))
-        except BaseException:
-            if isinstance(msg, tuple):
-                conn.send({"error": "worker error: " + traceback.format_exc(limit=3), "solver_calls": 0,
-                           "wall_time_s": 0.0})
-            else:
-                conn.send(_contract_fail("worker error: " + traceback.format_exc(limit=3), settings))
-    conn.close()
-
-
 class SandboxExecutor:
-    """Runs a candidate in a persistent spawned subprocess with a hard deadline per call."""
+    """Run a candidate in a persistent subprocess with a hard deadline per call."""
 
     def __init__(self, ref: str, settings: SolverSettings, sandbox: SandboxConfig) -> None:
         self.ref = ref
         self.settings = settings
         self.sandbox = sandbox
-        self._ctx = mp.get_context("spawn")
-        self._proc: Any = None
-        self._conn: Any = None
+        self._proc: subprocess.Popen | None = None
+        self._conn: socket.socket | None = None
         self._load_error: str | None = None
+        self._watch_rss = sys.platform == "darwin"
+        self._next_rss_check = 0.0
         self.restarts = 0
 
     @property
     def deadline_s(self) -> float:
-        # build + up to two solver runs (infeasible-or-unbounded is re-solved once without presolve) + grace
-        return self.sandbox.build_timeout_s + 2 * self.settings.time_limit_s + self.sandbox.grace_s
+        # A disambiguating re-solve and the integer-polishing LP can follow the MIP solve.
+        solves = 3 if self.settings.polish_integers else 2
+        return self.sandbox.build_timeout_s + solves * self.settings.time_limit_s + self.sandbox.grace_s
 
     def _start(self) -> None:
-        parent, child = self._ctx.Pipe()
-        proc = self._ctx.Process(
-            target=_worker_main, args=(child, self.ref, self.settings, self.sandbox.build_timeout_s), daemon=True
-        )
-        proc.start()
-        child.close()
-        self._proc, self._conn = proc, parent
-        if not parent.poll(self.sandbox.startup_timeout_s):
-            self._kill()
-            self._load_error = "sandbox worker did not start in time"
-            return
+        deadline = time.monotonic() + self.sandbox.startup_timeout_s
+        parent, child = socket.socketpair()
+        self._conn = parent
         try:
-            _, err = parent.recv()
-        except EOFError:
-            err = "sandbox worker died during startup"
-        if err:
-            self._load_error = err
+            with child:
+                self._proc = subprocess.Popen(
+                    [sys.executable, "-I", "-B", "-m", "optval.sandbox", str(child.fileno())],
+                    pass_fds=(child.fileno(),), env=worker_environment(), stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+            send_message(parent, {"ref": self.ref, "settings": self.settings.to_dict(),
+                                  "sandbox": asdict(self.sandbox)}, deadline)
+            self._next_rss_check = 0.0
+            ready = read_message(parent, deadline, self._check_memory if self._watch_rss else None)
+            self._load_error = ready["error"]
+            for warning in ready["warnings"]:
+                self._watch_rss = True
+                if warning not in _REPORTED_MEMORY_WARNINGS:
+                    _LOG.warning("Sandbox memory guard: %s and a worker RSS watchdog", warning)
+                    _REPORTED_MEMORY_WARNINGS.add(warning)
+        except TimeoutError:
+            self._load_error = "sandbox worker did not start in time"
+        except (EOFError, OSError, ValueError, KeyError, MemoryError) as exc:
+            self._load_error = f"sandbox worker failed during startup: {type(exc).__name__}: {exc}"
+        if self._load_error:
             self._kill()
+
+    def _check_memory(self) -> None:
+        now = time.monotonic()
+        if self._proc is not None and now >= self._next_rss_check:
+            self._next_rss_check = now + 0.5
+            rss = worker_rss_bytes(self._proc.pid)
+            if rss is not None and rss > self.sandbox.memory_limit_mb * 1024**2:
+                raise MemoryError(f"worker exceeded {self.sandbox.memory_limit_mb:g} MiB resident memory")
 
     def _kill(self) -> None:
-        if self._proc is not None:
-            if self._proc.is_alive():
-                self._proc.kill()
-            self._proc.join(timeout=5)
         if self._conn is not None:
             self._conn.close()
+        if self._proc is not None:
+            if self._proc.poll() is None:
+                self._proc.kill()
+            self._proc.wait()
         self._proc, self._conn = None, None
 
-    def _call(self, msg: Any, deadline_s: float) -> tuple[Any, str | None]:
+    def _call(self, message: dict, deadline_s: float) -> tuple[dict | None, str | None]:
         if self._load_error is None and self._proc is None:
             self._start()
         if self._load_error is not None:
             return None, self._load_error
+        assert self._conn is not None
+        deadline = time.monotonic() + deadline_s
         try:
-            self._conn.send(msg)
-            if self._conn.poll(deadline_s):
-                return self._conn.recv(), None
+            send_message(self._conn, message, deadline)
+            result = read_message(self._conn, deadline, self._check_memory if self._watch_rss else None)
+            if message["op"] != "probe":
+                result = decode_result(result)
+            return result, None
+        except TimeoutError:
             detail = f"exceeds the sandbox limit ({deadline_s:.1f}s wall clock); worker killed"
-        except (EOFError, OSError, BrokenPipeError) as exc:
-            detail = f"sandbox worker crashed: {type(exc).__name__}"
+        except (EOFError, OSError, ValueError, TypeError, KeyError, RecursionError, MemoryError) as exc:
+            detail = f"sandbox worker failed: {type(exc).__name__}: {exc}"
         self._kill()
         self.restarts += 1
         return None, detail
 
-    def run(self, data: dict) -> dict:
+    def _solve(self, data: dict, op: str, deadline: float) -> dict:
         t0 = time.perf_counter()
-        out, err = self._call(data, self.deadline_s)
-        if err is None:
+        out, err = self._call({"op": op, "data": data}, deadline)
+        if out is not None:
             return out
-        out = _contract_fail(err, self.settings)
-        out["record"]["wall_time_s"] = time.perf_counter() - t0
-        return out
+        failure = _contract_fail(err or "missing sandbox result", self.settings)
+        failure["record"]["wall_time_s"] = time.perf_counter() - t0
+        return failure
+
+    def run(self, data: dict) -> dict:
+        return self._solve(data, "solve", self.deadline_s)
+
+    def run_value(self, data: dict, *, relax: bool = False) -> SolveRecord:
+        deadline = self.sandbox.build_timeout_s + 2 * self.settings.time_limit_s + self.sandbox.grace_s
+        raw = self._solve(data, "lp" if relax else "value", deadline)
+        return SolveRecord.from_dict(raw["record"])
 
     def run_probe(self, data: dict, request: dict) -> dict:
-        """Probe request (``optval.probe_exec``). Deadline: build plus ``probe_max_solves`` solver time limits."""
-        deadline = self.sandbox.build_timeout_s + self.sandbox.probe_max_solves * self.settings.time_limit_s + self.sandbox.grace_s
-        out, err = self._call(("probe", data, request), deadline)
-        if err is None:
+        """Run a candidate-side probe under the configured multi-solve deadline."""
+        solves = 2 if request.get("objective_bound") is not None else self.sandbox.probe_max_solves
+        deadline = self.sandbox.build_timeout_s + solves * self.settings.time_limit_s + self.sandbox.grace_s
+        t0 = time.perf_counter()
+        out, err = self._call({"op": "probe", "data": data, "request": request}, deadline)
+        if out is not None:
             return out
-        return {"error": err, "solver_calls": 0, "wall_time_s": 0.0}
+        return {"error": err, "solver_calls": 0, "wall_time_s": time.perf_counter() - t0}
 
     def close(self) -> None:
         if self._conn is not None:
             try:
-                self._conn.send(None)
-            except (OSError, BrokenPipeError):
+                send_message(self._conn, {"op": "close"}, time.monotonic() + 1)
+                assert self._proc is not None
+                self._proc.wait(timeout=1)
+            except (OSError, subprocess.TimeoutExpired):
                 pass
-        if self._proc is not None:
-            self._proc.join(timeout=5)
         self._kill()
 
     def __enter__(self) -> "SandboxExecutor":

@@ -34,6 +34,14 @@ class Outcome(str, Enum):
         return self in (Outcome.TIMEOUT, Outcome.NUMERICAL_UNCERTAIN)
 
 
+class CheckStatus(str, Enum):
+    PASS = "pass"
+    FLAG = "flag"
+    SKIP = "skip"
+    UNRESOLVED = "unresolved"
+    CONTRACT_FAIL = "contract_fail"
+
+
 class AlertType(str, Enum):
     """What kind of discrepancy a validator claims (D-005 reporting columns)."""
 
@@ -89,8 +97,11 @@ class Tolerances:
     integrality_tol: float = 1e-6  # injected value of a binary/integer reference decision must lie this close to an integer
     finite_max_abs: float = 1e12
 
+    def objective_margin(self, a: float, b: float) -> float:
+        return max(self.objective_abs, self.objective_rel * max(abs(a), abs(b), 1.0))
+
     def objectives_match(self, a: float, b: float) -> bool:
-        return abs(a - b) <= max(self.objective_abs, self.objective_rel * max(abs(a), abs(b), 1.0))
+        return abs(a - b) <= self.objective_margin(a, b)
 
 
 @dataclass
@@ -111,10 +122,13 @@ class SolveRecord:
     termination: str = ""  # raw solver termination condition
     detail: str = ""  # contract failure reason, error text, etc.
     settings: dict[str, Any] = field(default_factory=dict)
+    objective_sense: str | None = None  # active Pyomo objective sense, read by the trusted worker
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["status"] = self.status.value
+        if self.objective_sense is None:
+            d.pop("objective_sense")
         return d
 
     @classmethod

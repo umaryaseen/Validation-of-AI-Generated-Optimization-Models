@@ -120,7 +120,7 @@ def _check_keys(collected: Mapping[Key, Any], keys: list[Key]) -> None:
 
 def _inject(model: pyo.ConcreteModel, collected: dict[Key, Any], obj: Any, request: dict,
             settings: SolverSettings, solver: Any) -> dict:
-    keys: list[Key] = [tuple(k) for k in request["keys"]]  # type: ignore[misc]
+    keys: list[Key] = [(name, _hashable(idx)) for name, idx in request["keys"]]
     _check_keys(collected, keys)
     tol = float(request["tol"])
     int_tol = float(request["int_tol"])
@@ -133,6 +133,13 @@ def _inject(model: pyo.ConcreteModel, collected: dict[Key, Any], obj: Any, reque
     b.s = pyo.Param(K, mutable=True, initialize=1.0)
     b.up = pyo.Constraint(K, rule=lambda b, k: collected[keys[k]] - b.v[k] <= b.s[k] * b.t)
     b.lo = pyo.Constraint(K, rule=lambda b, k: b.v[k] - collected[keys[k]] <= b.s[k] * b.t)
+    objective_bound = request.get("objective_bound")
+    if objective_bound is not None:
+        # MR2 checks for a decision witness within the scaled model's optimal objective band.
+        b.objective_band = pyo.Constraint(expr=pyo.inequality(
+            None if obj.is_minimizing() else objective_bound, obj.expr,
+            objective_bound if obj.is_minimizing() else None,
+        ))
     b.obj = pyo.Objective(expr=b.t, sense=pyo.minimize)
     calls = 0
     results: list[dict[str, Any]] = []
@@ -154,6 +161,8 @@ def _inject(model: pyo.ConcreteModel, collected: dict[Key, Any], obj: Any, reque
         rec, _ = solve_model(model, settings, solver)
         calls += rec.solver_calls
         res["status"] = rec.status.value
+        if objective_bound is not None:
+            res["record"] = rec.to_dict()
         if rec.status == Outcome.OPTIMAL and rec.primal_bound is not None and rec.primal_bound <= tol:
             res.update(feasible=True, distance=rec.primal_bound)
         elif rec.status == Outcome.OPTIMAL and rec.dual_bound is not None and rec.dual_bound > tol:
