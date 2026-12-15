@@ -247,3 +247,5 @@ Gemini RT-1 to RT-7 were adjudicated on 2026-12-13 in D-001 and D-002. Their pro
 | RT-5 FLARE-NL | **accepted** | V6r out of MUST-only mode |
 | RT-6 prompt sensitivity | **accepted** | V6 prompt rubric locked in `protocol-v1` |
 | RT-7 V0 filter | **accepted** | `CONTRACT_FAIL` outcome; SQ1 scoped to V0-passing models |
+
+*Post-freeze erratum, 2026-12-15 (no protocol change; `protocol-v1` and its results stand):* item 5(a) of the G2 amendments says expression decisions keep the thin band in the X/W cost stage. The executed code (`src/optval/probe_exec.py:173-193`) fixes every unfixed variable in any decision expression at its stage-1 value and drops all band rows, so no thin band remains; Chapter 4 of the thesis describes the code.
