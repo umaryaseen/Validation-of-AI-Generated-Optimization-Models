@@ -23,7 +23,7 @@ Keep these correctness levels separate: syntactic, solver-compatible, mathematic
 
 ## 3. Decision status
 - A decision is confirmed only if it exists in `docs/decisions/` with `Status: accepted`. Treat everything else as PROVISIONAL.
-- Accepted (13 Dec 2026, after supervisor sign-off of 7 Dec): D-001–D-004, D-006, D-007. **D-005 stays proposed until `protocol-v1` is frozen (pilot, by 28 Dec).** Open items are listed in `docs/STATE.md`.
+- Accepted (13 Dec 2026, after supervisor sign-off of 7 Dec): D-001–D-004, D-006, D-007. **D-005 was accepted and frozen on 14 Dec 2026 as `protocol-v1`.** See `docs/STATE.md` for current status.
 - **MUST-only mode is active (D-006):** F1 and F2 only; no F3, V6r, V4-R, third generator, critic sensitivity check or non-essential ablations. Hard experiment freeze Fri 15 Jan 2027.
 
 ## 4. Prior work you must account for (positioning risk)

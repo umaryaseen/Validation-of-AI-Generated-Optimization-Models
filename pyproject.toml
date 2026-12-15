@@ -14,6 +14,8 @@ dependencies = [
     "numpy>=1.26",
     "pyyaml>=6.0",
     "hypothesis>=6.100",
+    "anthropic",
+    "google-genai",
 ]
 
 [project.optional-dependencies]
@@ -25,3 +27,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["slow: G2 process-pool sweep over all oracle pools (about 10 min on 8 CPUs); deselect with -m 'not slow'"]

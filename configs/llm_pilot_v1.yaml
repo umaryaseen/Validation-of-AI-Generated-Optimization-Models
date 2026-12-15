@@ -1,0 +1,31 @@
+# Sprint 3B. Run from the repository root.
+split: pilot
+prompt_version: v1
+samples_per_spec: 1
+reference_config: configs/f1_f2_mutants.yaml
+specs: [F1-base, F1-a, F1-b, F1-c, F2-base, F2-a, F2-b, F2-c]
+jobs: 4
+generators:
+  - provider: anthropic
+    model: claude-sonnet-5-5
+    temperature: 0.7
+    # Sonnet 5.5 rejects explicit sampling parameters.
+    supports_temperature: false
+    prices_per_million: {input: 2.00, output: 10.00}
+  - provider: gemini
+    model: gemini-3.5-flash-lite
+    temperature: 0.7
+    min_delay_s: 4.5  # use 13.0 for a 5 RPM quota
+    prices_per_million: {input: 0.30, output: 2.50}
+
+candidate_dir: results/llm_candidates
+output_dir: results/llm_pilot
+
+# Illustrative paid Batch budget for the January V6 run. The critic decision is pending.
+critic_projection:
+  model: gemini-3.5-flash-lite
+  calls: 1375
+  input_tokens_per_call: 3000
+  output_tokens_per_call: 1000  # includes thinking
+  input_usd_per_million: 0.15
+  output_usd_per_million: 1.25

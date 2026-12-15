@@ -23,3 +23,4 @@ results/raw/
 results/**/*.jsonl
 results/**/*cache*.json
 results/**/cache/
+results/llm_candidates/

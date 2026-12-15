@@ -67,7 +67,7 @@ Who has done what on validating LLM-generated optimization models, and how deepl
 Source: the scope and industry audit of 13 Dec (GPT-6.3-Astra, see `docs/ai-use-log.md`), applied by Claude Code. **Nothing in the table or the promoted item below was read in full; none of it is verified by a PDF.** No URL, arXiv ID, author list or number is given for a paper unless it was verified; missing items are TODO.
 
 **Corrections to earlier statements**
-1. **ORGEval / Bench4Opt:** publicly available (official repository and 394-row CC BY 4.0 dataset). The 6 Dec statement "not publicly released" (§5 item 5, §6 item 5, the ORGEval row, D-001, D-003) is superseded. No integration is planned; the thesis cites the benchmark for literature accuracy only. TODO: record the repository URL and verify the license text.
+1. **ORGEval / Bench4Opt:** publicly available (official repository and 394-row CC BY 4.0 dataset). The 6 Dec statement "not publicly released" (§5 item 5, §6 item 5, the ORGEval row, D-001, D-003) is superseded. No integration is planned; the thesis cites the benchmark for literature accuracy only. Dataset URL and license metadata verified in §8.
 2. **SemOPT:** venue is EMNLP Findings 2026 (the earlier "preprint" label is replaced; arXiv 2609.37361 stays as the identifier). TODO: check the proceedings entry.
 3. **OptArgus:** v1 (arXiv 2605.11738, preprint) is the version read in full: its benchmark is not released (§5) and its results are quoted from v1. A later ICLR 2027 submission version is *provisional (abstract/reviews only; full PDF not verified)*; it reportedly expands the artifacts and adds an equivalence stress test. No document of the repo may state that OptArgus never tested reformulations. K1 is not reopened on this basis, but the ICLR 2027 version must be read if it becomes available before the 15 Dec freeze.
 
@@ -86,5 +86,11 @@ Source: the scope and industry audit of 13 Dec (GPT-6.3-Astra, see `docs/ai-use-
 
 **Promoted from unread:** `luo2026constraintinjection` ("Beyond objective equivalence: Constraint injection for LLM-based optimization modeling on vehicle routing problems"; EMNLP Findings 2026 per the audit; the matrix lists arXiv:2606.04816 as a preprint) is relevant context for the cross-injection (X) and witness (W) probes. Our reading of the title only: it argues that agreeing objective values are not sufficient. It is still unread; read before the freeze.
 
-Matrix rows for all of the above are in `matrix.csv` with status `provisional (abstract/reviews only; full PDF not verified)` or, for Luo et al., `unread`.
+The [literature matrix](matrix.csv) records provisional status for these entries and unread status for Luo et al.
 
+## 8. Literature freeze for 2026-12-15
+
+1. The Bench4Opt dataset card records 394 rows and a CC BY 4.0 license. [Bench4Opt dataset card](https://huggingface.co/datasets/ZiweiZhu0513/bench4opt)
+2. The matrix records ORGEval's ICML 2026 workshop PDF URL. The indexed workshop record identifies the paper. Direct OpenReview retrieval returned a verification challenge on 2026-12-14. [ORGEval workshop PDF route](https://openreview.net/pdf?id=jEudMU2Ppd)
+3. Opt-Judger, Constraint Coverage Guided Hidden Errors Exposure, Right Answer, Wrong Model (SILENTOR), and TreasuryOpt have listed OpenReview PDF routes. Direct retrieval returned verification challenges on 2026-12-14. Their provisional status reflects the abstract and reviewer evidence and the unverified full texts. [Opt-Judger](https://openreview.net/pdf?id=s3I4Ei4dq2) · [Constraint Coverage](https://openreview.net/pdf?id=wP4S5y5o0N) · [SILENTOR](https://openreview.net/pdf?id=0aRm5pbhuZ) · [TreasuryOpt](https://openreview.net/pdf?id=yjzKM6Odut)
+4. The ICLR OptArgus version, Neuro-Symbolic Verification and Refinement, ReplenishVerifier, Understanding Failure Patterns, and VERAS remain provisional. Their exact primary records or full-text availability remain unverified. The evidence check was completed on 2026-12-14 for the designated 2026-12-15 freeze. Later findings belong in a dated addendum.

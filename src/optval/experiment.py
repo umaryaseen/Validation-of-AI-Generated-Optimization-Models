@@ -297,11 +297,13 @@ def _probe_result(name: str, spec: CandidateSpec, insts: list[Instance], outs: l
 
 
 def evaluate_spec_candidate(config_path: str, spec_id: str, spec: CandidateSpec, run_validators: bool,
-                            sandbox: bool, with_probes: bool) -> dict[str, Any]:
+                            sandbox: bool, with_probes: bool,
+                            oracle_pool: list[Instance] | None = None,
+                            directional_x: bool = False) -> dict[str, Any]:
     """Sprint 2 path: oracle verdict, then V0, V1, V2, V3 over budgets and replicates and, if enabled, the probes
     X, S, W on the first ``probes.max_budget`` instances of the R and V3 suites with combined columns
     V2+X, V2+XSW, V3+X, V3+XSW."""
-    from optval.validators.probes import PROBES, Prober
+    from optval.validators.probes import PROBES, ProbeOutcome, Prober
 
     t0 = time.perf_counter()
     cfg = spec_config(config_path, spec_id)
@@ -323,7 +325,7 @@ def evaluate_spec_candidate(config_path: str, spec_id: str, spec: CandidateSpec,
             return {p: ProbeOutcome(p, inst.instance_id, na=True, details=["value_flagged"]) for p in PROBES}
         return prober.run_all(spec, inst)
     try:
-        verdict, comps = oracle_check(harness, spec, pools["oracle"])
+        verdict, comps = oracle_check(harness, spec, pools["oracle"] if oracle_pool is None else oracle_pool)
         out: dict[str, Any] = {
             "spec_id": spec_id,
             "candidate_id": spec.candidate_id,
@@ -356,8 +358,29 @@ def evaluate_spec_candidate(config_path: str, spec_id: str, spec: CandidateSpec,
                                                     [run_probes(i)[p] for i in insts[:n]], rep, n)
                                    for p in PROBES}
                             vr += list(res.values())
+                            if directional_x:
+                                x_outs = [run_probes(i)["X"] for i in insts[:n]]
+                                for direction, prefixes in (("X_c2r", ("c2r_",)),
+                                                            ("X_r2c", ("r2c_",))):
+                                    directional_outs = []
+                                    for original in x_outs:
+                                        projected = ProbeOutcome(direction, original.instance_id,
+                                                                 unresolved=(original.unresolved and
+                                                                             (original.na or original.directional_unresolved.get(
+                                                                                 direction[2:].lower(), False))),
+                                                                 na=original.na,
+                                                                 details=original.details,
+                                                                 sub={k: v for k, v in original.sub.items()
+                                                                      if k.startswith(prefixes)})
+                                        directional_outs.append(projected.finish())
+                                    res[direction] = _probe_result(f"{direction}@{sname}", spec, insts[:n],
+                                                                   directional_outs, rep, n)
+                                    vr.append(res[direction])
+                            # Preserve the original aggregate X solver/time accounting and raw flag;
+                            # directional rows are reporting projections, not extra probe executions.
                             vr.append(_combine(f"{vname}+X", value[(sname, n)], [res["X"]]))
-                            vr.append(_combine(f"{vname}+XSW", value[(sname, n)], list(res.values())))
+                            combo_probes = [res["X"], res["S"], res["W"]]
+                            vr.append(_combine(f"{vname}+XSW", value[(sname, n)], combo_probes))
                 seen.update({i.hash: i for i in rs + ts + [suite.nominal]})
             out["validator_results"] = [r.to_dict() for r in vr]
             recs = []

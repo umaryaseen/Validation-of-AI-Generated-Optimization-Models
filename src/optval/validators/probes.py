@@ -53,6 +53,7 @@ class ProbeOutcome:
     unresolved: bool = False
     na: bool = False  # not applicable (contract failure, reference not optimal)
     sub: dict[str, bool] = field(default_factory=dict)
+    directional_unresolved: dict[str, bool] = field(default_factory=dict)
     details: list[str] = field(default_factory=list)
     solver_calls: int = 0
     wall_time_s: float = 0.0
@@ -62,9 +63,12 @@ class ProbeOutcome:
         return self
 
     def to_dict(self) -> dict[str, Any]:
-        return {"probe": self.probe, "flagged": self.flagged, "unresolved": self.unresolved, "na": self.na,
+        result = {"probe": self.probe, "flagged": self.flagged, "unresolved": self.unresolved, "na": self.na,
                 "sub": {k: v for k, v in self.sub.items() if v}, "details": self.details[:5],
                 "solver_calls": self.solver_calls, "wall_time_s": round(self.wall_time_s, 4)}
+        if self.directional_unresolved:
+            result["directional_unresolved"] = dict(self.directional_unresolved)
+        return result
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -207,6 +211,10 @@ class Prober:
         cs = cand.record.status
         if cs.unresolved:
             o.unresolved = True
+            o.directional_unresolved["c2r"] = True
+            o.directional_unresolved["r2c"] = True  # legacy X exits here before either injection direction runs
+            o.details.append("c2r unresolved: candidate optimum unavailable")
+            o.details.append("r2c unresolved: skipped because candidate optimum is unavailable")
             return o
         # candidate optimum -> reference
         if cs == Outcome.OPTIMAL:
@@ -216,6 +224,8 @@ class Prober:
             inj = self.h.inject(inst, cand.decisions)
             if inj.feasible is None:
                 o.unresolved = True
+                o.directional_unresolved["c2r"] = True
+                o.details.append("c2r unresolved: injected point feasibility unavailable")
             o.sub["c2r_infeasible"] = inj.feasible is False
             if inj.feasible is False:
                 o.details.append("c2r: " + ("; ".join(inj.integrality_violations[:2]) or f"distance {inj.distance:.3g}"))
@@ -223,10 +233,14 @@ class Prober:
         pt = self.reference_point(inst)
         if pt.decisions is None:
             o.unresolved = True
+            o.directional_unresolved["r2c"] = True
+            o.details.append("r2c unresolved: reference optimum unavailable")
             return o
         resp = self.h.probe(spec, inst, self._inject_request(inst, [pt.decisions]))
         if "error" in resp:
             o.unresolved = True
+            o.directional_unresolved["r2c"] = True
+            o.details.append("r2c unresolved: " + resp["error"][:200])
             o.details.append("r2c probe error: " + resp["error"][:200])
             return o
         r = resp["results"][0]
@@ -237,11 +251,15 @@ class Prober:
             mis, det = self._cost_mismatch(spec, r, self.family.recompute_cost(inst.data, pt.decisions))
             if mis is None:
                 o.unresolved = True
+                o.directional_unresolved["r2c"] = True
+                o.details.append("r2c unresolved: objective comparison unavailable")
             o.sub["r2c_cost"] = bool(mis)
             if mis:
                 o.details.append("r2c cost: " + det)
         else:
             o.unresolved = True
+            o.directional_unresolved["r2c"] = True
+            o.details.append("r2c unresolved: injected feasibility unavailable")
         return o
 
     # -- W ------------------------------------------------------------------------------------------------------------
