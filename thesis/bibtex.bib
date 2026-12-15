@@ -1,0 +1,368 @@
+% Bibliography for the thesis "Empirical Detectability of Semantic Errors in
+% LLM-Generated Parameterized MILP Models".
+%
+% Provenance rule: every field below is taken from docs/literature/matrix.csv,
+% docs/literature/positioning_map.md or docs/literature/notes/. Where those files
+% give only initials, only initials are given here. Nothing was added from memory
+% except the standard expansion of venue acronyms (ICML, NeurIPS, EMNLP, IEEE TSE).
+% Exception: the two textbook entries (wolsey2020integer, pochet2006production)
+% were supplied by Umar; see the comment above them.
+% Open checks are recorded as TODO comments ABOVE the entry they concern
+% (text outside entries is ignored by biber).
+%
+% Read depth (positioning map): F = full text, S = abstract or summary only,
+% P = provisional (abstract/reviews only, full text not verified at the
+% literature freeze of 15 Dec 2026).
+
+% ==================================================================
+% Validation and verification of generated models (read in full: F)
+% ==================================================================
+
+% F. Read 2026-11-16 (Fable). Version 2 of 22 Aug 2026.
+@misc{li2026falsification,
+  author     = {Li, Haifeng and Hai, Mo},
+  title      = {Falsification-Based Verification of {LLM}-Generated Optimization Models: Sound Test Batteries and Their Detection Limits},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2607.16646},
+  version    = {2},
+  note       = {Preprint},
+}
+
+% F. NeurIPS 2026 camera-ready read in full 2026-12-06; v1 (17 Feb 2026) superseded.
+% TODO: add volume and pages once the NeurIPS 2026 proceedings entry is published.
+@inproceedings{lian2026reloop,
+  author     = {Lian, J. J. and Sun, Y. and Chen, H. and Zhang, C. and Qin, H. and Teo, C. P.},
+  title      = {{ReLoop}: Structured Modeling and Behavioral Verification for Reliable {LLM}-Based Optimization},
+  booktitle  = {Conference on Neural Information Processing Systems (NeurIPS 2026)},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2602.15983},
+}
+
+% F. Read 2026-11-16. First posted Nov 2025; the version read is v2 of 5 Apr 2026.
+@misc{zadorojniy2025agent,
+  author     = {Zadorojniy, Alexander and Wasserkrug, Segev and Farchi, Eitan},
+  title      = {An Agent-Based Framework for the Automatic Validation of Mathematical Optimization Models},
+  year       = {2025},
+  eprinttype = {arxiv},
+  eprint     = {2511.16383},
+  version    = {2},
+  note       = {Preprint},
+}
+
+% F. Read 2026-11-16 (arXiv v1 used for results).
+@inproceedings{liu2026optverifier,
+  author     = {Liu, Haoyang and Wang, J. and Niu, B. and Han, X. and others},
+  title      = {{Opt-Verifier}: Unleashing the Power of {LLMs} for Optimization Modeling via Dual-Side Verification},
+  booktitle  = {International Conference on Machine Learning (ICML 2026)},
+  series     = {Proceedings of Machine Learning Research},
+  volume     = {306},
+  pages      = {78808--78849},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2605.29556},
+}
+
+% F (v1 only). All numbers in the thesis are from v1 of 12 May 2026.
+% A later ICLR 2027 submission version is provisional (P): abstract/reviews only,
+% exact record not verified; it is described in the text, not cited separately.
+@misc{li2026optargus,
+  author     = {Li, Zhong and Guo, Z. and Lu, X. and Wang, J. and Song, J. and Shen, C. and Wu, J. and Sun, M.},
+  title      = {{OptArgus}: A Multi-Agent System to Detect Hallucinations in {LLM}-based Optimization Modeling},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2605.11738},
+  version    = {1},
+  note       = {Preprint},
+}
+
+% F. Read 2026-12-06 (full PDF verified).
+% TODO: venue is EMNLP Findings 2026 per the 13 Dec audit; check the ACL Anthology
+% entry and add pages.
+@inproceedings{zhou2026semopt,
+  author     = {Zhou, Z. and Zhang, W. and Wang, J. and Yang, Y. and Wang, Z. and Hu, S.},
+  title      = {{SemOPT}: Fixing Semantic Errors in {LLM}-based Optimization Modeling via Reward-Guided Search},
+  booktitle  = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2609.37361},
+}
+
+% F. Read 2026-11-16 (Fable). Version 1 of 21 Oct 2026. Title as in
+% docs/literature/notes/12_zhang_2026_orsmt.md (the matrix row says "to confirm").
+@misc{orsmt2026,
+  author     = {Zhang, Rui and Zhou, Chenyu and Lin, Jianghao and Wu, Yaoxin and Ge, Dongdong and Song, Wen},
+  title      = {{ORSMT}: Unleashing the Potential of Satisfiability Modulo Theories for Semantic Verification and Repair in {LLM}-Based Optimization},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2610.29145},
+  version    = {1},
+  note       = {Preprint},
+}
+
+% F. Read 2026-12-06 (full PDF verified). The thesis quotes the arXiv numbers;
+% the NeurIPS 2026 poster numbers (116 formulations) are kept apart.
+@misc{robbins2026flare,
+  author     = {Robbins, H. and Lawless, C. and Udell, M. and Vitercik, E.},
+  title      = {{FLARE}: Verifying {MILP} Reformulations with {LLM}-Based Theorem Proving},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2608.25220},
+  note       = {Preprint; NeurIPS 2026 poster},
+}
+
+% F. Read 2026-12-05 (PDF text, figures not inspected). Version 1 of 31 Oct 2025.
+% The matrix records the workshop entry as: ICML 2026 workshop poster
+% ("Certified Evaluation for LLMs in Optimization Modeling"); it is unclear from the
+% record whether the quoted string is the workshop or the poster title, so it is
+% not printed. Workshop PDF route: openreview.net/pdf?id=jEudMU2Ppd
+@misc{wang2025orgeval,
+  author     = {Wang, Zhuohan and Zhu, Z. and Li, Z. and Chen, C. and Han, Y. and Lin, Y. and Lin, Z. and Gu, A. and Hu, X. and Sun, R. and Ding, T.},
+  title      = {{ORGEval}: Graph-Theoretic Evaluation of {LLMs} in Optimization Modeling},
+  year       = {2025},
+  eprinttype = {arxiv},
+  eprint     = {2510.27610},
+  version    = {1},
+  note       = {Preprint; ICML 2026 workshop poster},
+}
+
+% F. Read 2026-11-16 (arXiv v2 used for results).
+@inproceedings{chen2026optengine,
+  author     = {Chen, Yitian and Cheng, Cheng and Sun, Yinan and Ling, Zi and Ge, Dongdong},
+  title      = {{OPT-Engine}: Benchmarking the Limits of {LLMs} in Optimization Modeling via Complexity Scaling},
+  booktitle  = {International Conference on Machine Learning (ICML 2026)},
+  series     = {Proceedings of Machine Learning Research},
+  volume     = {306},
+  pages      = {13807--13834},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2601.19924},
+}
+
+% ==================================================================
+% Validation and verification of generated models (abstract or summary: S)
+% ==================================================================
+
+% S. Abstract and summary only. TODO: read before citing details.
+@inproceedings{abdulrahman2026verisimpl,
+  author     = {{Abdul Rahman}, S. and {Andrade Cuellar}, S. A. and Raissov, G. and Raza, M.},
+  title      = {{VeriSimpl}: Robust Optimization Modeling from Natural Language using Simplification-based Verification},
+  booktitle  = {International Conference on Machine Learning (ICML 2026)},
+  series     = {Proceedings of Machine Learning Research},
+  volume     = {306},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2607.20474},
+}
+
+% S. Abstract only.
+@misc{fang2026trival,
+  author     = {Fang, Z. and Wang, J. and Zhong, J. and Ong, Y. S.},
+  title      = {{TriVAL}: A Tri-Validation Framework for Faithful Automatic Optimization Modeling},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2605.23966},
+  note       = {Preprint},
+}
+
+% S. Abstract only. arXiv 2025; venue ICML 2026 per the conference page.
+% TODO: verify the ICML 2026 proceedings entry and switch to inproceedings.
+@misc{zhang2025sacopt,
+  author     = {Zhang, Y. and Kang, Q. and Chen, Y. and Wang, Y. and Han, X. and Zhong, T. and Yuan, M. and Ma, C.},
+  title      = {{SAC-Opt}: Semantic Anchors for Iterative Correction in Optimization Modeling},
+  year       = {2025},
+  eprinttype = {arxiv},
+  eprint     = {2510.05115},
+  note       = {ICML 2026},
+}
+
+% S. Abstract only.
+@inproceedings{zhai2025equivamap,
+  author     = {Zhai, H. and Lawless, C. and Vitercik, E. and Leqi, L.},
+  title      = {{EquivaMap}: Leveraging {LLMs} for Automatic Equivalence Checking of Optimization Formulations},
+  booktitle  = {International Conference on Machine Learning (ICML 2025)},
+  series     = {Proceedings of Machine Learning Research},
+  volume     = {267},
+  year       = {2025},
+  eprinttype = {arxiv},
+  eprint     = {2502.14760},
+}
+
+% S. Summary only; peripheral (instance-level reformulation certificates).
+@misc{bai2026rpx,
+  author     = {Bai, H. and Zhu, W. and Hu, Q. and Chen, C.},
+  title      = {{RPX}: Certifying Agent-Generated {MILP} Reformulations at Scale},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2611.15035},
+  note       = {Preprint},
+}
+
+% Unread at the freeze (promoted 2026-12-13 as context for probes X and W).
+% TODO: venue is EMNLP Findings 2026 per the 13 Dec audit; verify, then read.
+@misc{luo2026constraintinjection,
+  author     = {Luo, X. and He, C. and Geng, D. and Shi, C. and others},
+  title      = {Beyond Objective Equivalence: Constraint Injection for {LLM}-Based Optimization Modeling on Vehicle Routing Problems},
+  year       = {2026},
+  eprinttype = {arxiv},
+  eprint     = {2606.04816},
+  note       = {Preprint},
+}
+
+% ==================================================================
+% Generation, surveys and position papers (project notes exist)
+% ==================================================================
+
+% Note 05. IJCAI 2025 Survey Track; project PDF arXiv 2508.10047v1.
+@inproceedings{xiao2025survey,
+  author     = {Xiao, Ziyang and Xie, J. and Xu, L. and others},
+  title      = {A Survey of Optimization Modeling Meets {LLMs}: Progress and Future Directions},
+  booktitle  = {International Joint Conference on Artificial Intelligence (IJCAI 2025), Survey Track},
+  pages      = {10742--10750},
+  year       = {2025},
+  doi        = {10.24963/ijcai.2025/1192},
+  eprinttype = {arxiv},
+  eprint     = {2508.10047},
+}
+
+% Note 04. Version 1.
+@misc{wasserkrug2024docp,
+  author     = {Wasserkrug, Segev and Boussioux, L. and {den Hertog}, D. and others},
+  title      = {From Large Language Models and Optimization to Decision Optimization {CoPilot}: A Research Manifesto},
+  year       = {2024},
+  eprinttype = {arxiv},
+  eprint     = {2402.16269},
+  version    = {1},
+  note       = {Preprint},
+}
+
+% Note 02. Preprint v2; the ICML 2024 paper has its own title and evaluation.
+@misc{ahmaditeshnizi2023optimus,
+  author     = {AhmadiTeshnizi, Ali and Gao, Wenzhi and Udell, Madeleine},
+  title      = {{OptiMUS}: Optimization Modeling Using {MIP} Solvers and Large Language Models},
+  year       = {2023},
+  eprinttype = {arxiv},
+  eprint     = {2310.06116},
+  version    = {2},
+  note       = {Preprint},
+}
+
+% Note 03. Results in the note are from arXiv 2403.01342v1.
+@article{ahmed2024lm4opt,
+  author     = {Ahmed, Tasnim and Choudhury, Salimur},
+  title      = {{LM4OPT}: Unveiling the Potential of Large Language Models in Formulating Mathematical Optimization Problems},
+  journal    = {INFOR},
+  volume     = {62},
+  number     = {4},
+  pages      = {559--572},
+  year       = {2024},
+  doi        = {10.1080/03155986.2024.2388452},
+}
+
+% Note 01.
+@inproceedings{ramamonjison2022augmenting,
+  author     = {Ramamonjison, Rindra and Li, H. and Yu, T. and others},
+  title      = {Augmenting Operations Research with Auto-Formulation of Optimization Models From Problem Descriptions},
+  booktitle  = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  pages      = {29--62},
+  year       = {2022},
+}
+
+% ==================================================================
+% Integer programming and lot-sizing textbooks
+% Provenance: author, title, edition, publisher and year were supplied by
+% Umar on 15 Dec 2026 (not in matrix.csv). Cited for standard textbook
+% material only (CFLP formulation, formulation strength, setup big-M);
+% no chapter or page pinpoints are given.
+% TODO: confirm the publisher's city/ISBN if the chair's citation style
+% requires it, and add chapter pinpoints after checking the books.
+% ==================================================================
+
+@book{wolsey2020integer,
+  author     = {Wolsey, Laurence A.},
+  title      = {Integer Programming},
+  edition    = {2},
+  publisher  = {Wiley},
+  year       = {2020},
+}
+
+@book{pochet2006production,
+  author     = {Pochet, Yves and Wolsey, Laurence A.},
+  title      = {Production Planning by Mixed Integer Programming},
+  publisher  = {Springer},
+  year       = {2006},
+}
+
+% ==================================================================
+% Software-testing background (matrix status: to-fetch, NOT read)
+% Cited only for the standard definitions of mutation and metamorphic testing.
+% TODO: read the cited sections and add section references before submission.
+% ==================================================================
+
+@article{jia2011mutation,
+  author     = {Jia, Y. and Harman, M.},
+  title      = {An Analysis and Survey of the Development of Mutation Testing},
+  journal    = {IEEE Transactions on Software Engineering},
+  volume     = {37},
+  number     = {5},
+  pages      = {649--678},
+  year       = {2011},
+}
+
+% TODO: check author diacritics against the publisher record (matrix spelling kept).
+@article{segura2016metamorphic,
+  author     = {Segura, S. and Fraser, G. and Sanchez, A. B. and Ruiz-Cortes, A.},
+  title      = {A Survey on Metamorphic Testing},
+  journal    = {IEEE Transactions on Software Engineering},
+  volume     = {42},
+  number     = {9},
+  pages      = {805--824},
+  year       = {2016},
+}
+
+% ==================================================================
+% Provisional (P): ICLR 2027 submissions under review. Abstract/reviews only;
+% full texts not verified at the literature freeze of 15 Dec 2026.
+% Authors are not recorded (UNVERIFIED), so no author field is given; the
+% citation label comes from shorttitle. Do not quote numbers from these works.
+% Works without a verified primary record (Neuro-Symbolic Verification and
+% Refinement, ReplenishVerifier, Understanding Failure Patterns, VERAS, and the
+% ICLR 2027 version of OptArgus) have no entry and are named in the text only.
+% ==================================================================
+
+@misc{optjudger2026,
+  title        = {{Opt-Judger}: Fine-Grained Evaluation of {LLM}-Based Optimization Modeling via Feasibility Verification},
+  shorttitle   = {{Opt-Judger}},
+  howpublished = {Submission to ICLR 2027, under review},
+  year         = {2026},
+  eprinttype   = {OpenReview},
+  eprint       = {s3I4Ei4dq2},
+}
+
+@misc{constraintcoverage2026,
+  title        = {Constraint Coverage Guided Hidden Errors Exposure},
+  shorttitle   = {Constraint Coverage},
+  howpublished = {Submission to ICLR 2027, under review},
+  year         = {2026},
+  eprinttype   = {OpenReview},
+  eprint       = {wP4S5y5o0N},
+}
+
+@misc{silentor2026,
+  title        = {Right Answer, Wrong Model: Verifying {LLM}-Generated Optimization Models},
+  shorttitle   = {{SilentOR}},
+  howpublished = {Submission to ICLR 2027, under review},
+  year         = {2026},
+  eprinttype   = {OpenReview},
+  eprint       = {0aRm5pbhuZ},
+}
+
+@misc{treasuryopt2026,
+  title        = {{TreasuryOpt}: Benchmarking {LLMs} on Generating Reliable Optimization Programs},
+  shorttitle   = {{TreasuryOpt}},
+  howpublished = {Submission to ICLR 2027, under review},
+  year         = {2026},
+  eprinttype   = {OpenReview},
+  eprint       = {yjzKM6Odut},
+}

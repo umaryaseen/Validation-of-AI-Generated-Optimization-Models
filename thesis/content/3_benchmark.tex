@@ -1,0 +1,296 @@
+\chapter{Benchmark: Problem Families, Error Classes and Instances\markboth{Benchmark}{}}\label{chap:benchmark}
+% Sources: accepted decisions D-003 (families, interface, generators, pools,
+% ground truth) and D-004 (taxonomy, mutants, controls); code in
+% src/optval/{interface.py, pools.py, families/, mutants/, generators/};
+% registries experiments/benchmark/{f1,f2}/mutants.yaml; pool sizes, oracle
+% separation shares and CPU times from results/mutants/summary.md (G2 run
+% 20261213T231257Z-a7f7676d, 134/134 checks) and results/f1_base/summary.md
+% (G1 pool of 240 instances); LLM oracle extension from D-005 (protocol-v1).
+% TODO (D-004 open point): appendix with a short written argument for the
+% instance condition of every class, and the full catalogue of 106 mutants.
+
+This chapter describes the benchmark: eight specifications from two parameterized \ac{MILP} families (\Cref{sec:bench_families}), 106 faulty mutants in 16 semantic error classes (\Cref{sec:bench_taxonomy}), 33 valid reformulations as negative controls (\Cref{sec:bench_controls}), and seeded instance generators with nine data profiles and three disjoint pools (\Cref{sec:bench_generators}). \Cref{sec:bench_contract} first fixes the interface between a candidate and the test harness. The \ac{LLM}-generated candidates are described with the protocol in \Cref{chap:method}.
+
+% ======================================================================
+\section{Candidate Contract and Benchmark Design Principles}\label{sec:bench_contract}
+% ======================================================================
+
+A \emph{specification} consists of three parts: a natural-language statement of the problem for arbitrary data; a data schema, whose keys such as \texttt{d[i]} and \texttt{c[i][j]} name the index sets and parameters of a \ac{JSON}-compatible dictionary; and fixed decision names such as $\textsf{open}[j]$ and $\textsf{ship}[i,j]$. A \emph{candidate} is Python code that builds a Pyomo model, solved with HiGHS, and exposes two functions \TODO{add software references for Pyomo, HiGHS, NumPy and Hypothesis}:
+\begin{itemize}
+  \item \texttt{build\_model(data: dict) -> pyomo.environ.ConcreteModel} builds the instance $\theta$ described by \texttt{data};
+  \item \texttt{decision\_expressions(model) -> dict} maps each decision name to a dictionary from the indices of that decision to Pyomo expressions over the model's variables.
+\end{itemize}
+
+The harness reads a solution only through the second function. After a solve, it evaluates the expressions to obtain the decision vector $\pi_M^\theta(x)$ of \Cref{def:param_milp}, and it constrains the same expressions to test a given decision vector. A candidate may therefore use any internal variables. \Cref{lst:contract}, for example, reports $\textsf{ship}[i,j]$ as $d_i w_{ij}$. All expressions in the benchmark are affine, so every model built from them stays a \ac{MILP}.
+
+\begin{lstlisting}[language=Python, float=tbp, caption={Abridged candidate for F1-base that models demand shares (control N1). The harness reads and constrains the specified decisions only through \texttt{decision\_expressions}.}, label=lst:contract]
+def build_model(data: dict) -> pyo.ConcreteModel:
+    m = pyo.ConcreteModel()
+    m.I = pyo.Set(initialize=data["I"])
+    m.J = pyo.Set(initialize=data["J"])
+    m.y = pyo.Var(m.J, domain=pyo.Binary)
+    m.w = pyo.Var(m.I, m.J, bounds=(0, 1))  # share of d_i served by j
+    ...                                     # rows and objective in w
+    m.d_param = dict(data["d"])
+    return m
+
+def decision_expressions(m) -> dict:
+    return {"open": {j: m.y[j] for j in m.J},
+            "ship": {(i, j): m.d_param[i] * m.w[i, j]
+                     for i in m.I for j in m.J}}
+\end{lstlisting}
+
+The decision map makes decision equivalence (\Cref{def:decision_eq}) testable across structurally different models. Condition~(iii) is tested by \emph{injection}. After checking that every binary or integer decision lies within $10^{-6}$ of an integer, the harness minimizes $t\ge 0$ subject to the reference constraints and $\lvert e_k-v_k\rvert\le t\max\{1,\lvert v_k\rvert\}$ for every reference decision expression $e_k$ and candidate value $v_k$. It accepts the decisions as reference-feasible if $t^*\le 10^{-6}$. Because the cost of these decisions has already been matched with the reference optimum, feasibility implies optimality. A comparison of variables by name would fail on the controls N1, which change the variables, and a structural comparison rejects all five kinds of control (\Cref{sec:bg_structural}).
+
+The harness requires exactly the specified decision names and index sets, with finite values. It recomputes the cost of the returned decisions with a plain-Python function of the specification, for example $\sum_j f_j\,\textsf{open}[j]+\sum_{i,j}c_{ij}\,\textsf{ship}[i,j]$ in F1-base. The value comparison uses this cost and the candidate's own objective divided by its declared unit factor (\Cref{chap:method}). Candidates run in a separate process with a time limit and without network access. Build failures, contract violations and timeouts are recorded as contract failures, apart from semantic errors. Data enter only through the schema, so data-binding errors such as hard-coded parameters are out of scope.
+
+Four design principles follow from \Cref{chap:background}:
+\begin{enumerate}[label=(\alph*)]
+  \item Models are parameterized, and the specifications are our own, because word-problem collections state one instance per problem and contain label noise (\Cref{sec:bg_benchmarks}).
+  \item Instances are feasible by construction (\Cref{sec:bg_objective}).
+  \item Instances are small, so that a test can afford many.
+  \item Mutation sites, controls and profiles were fixed before any validator ran.
+\end{enumerate}
+One person wrote specifications, mutants and validators, so the \ac{LLM}-generated candidates form a second population whose errors nobody designed.
+
+% ======================================================================
+\section{Problem Families and Formal Formulations}\label{sec:bench_families}
+% ======================================================================
+
+Both families contain the structures in which semantic errors are hard to see: fixed charges, linking and big-$M$ constraints, time indices and logical side constraints. Each has a base specification and three variants that add one side constraint each, since a few side constraints already lower the accuracy of generated models \parencite[\S\,5]{chen2026optengine}. Every constraint family carries the name used in the code and the mutant registry, set in sans-serif; \textsf{dem}, \textsf{cap} and \textsf{lnk} of F1-base are the rows (dem), (cap) and (lnk) of \Cref{sec:bg_linking}.
+
+\subsection{Family F1: Capacitated Facility Location}\label{sec:bench_f1}
+
+F1-base is the \ac{CFLP} of \Cref{sec:bg_linking} \parencite{wolsey2020integer}. The sets are customers $I$ and candidate facilities $J$. The parameters are demand $d_i>0$, capacity $u_j>0$, fixed opening cost $f_j\ge0$ and unit shipping cost $c_{ij}\ge0$ from facility $j$ to customer $i$. The variables are $y_j\in\{0,1\}$, equal to one if facility $j$ is open, and continuous shipments $x_{ij}\ge0$ from $j$ to $i$:
+\begin{align}
+  \min\quad & \sum_{j\in J} f_j\,y_j + \sum_{i\in I}\sum_{j\in J} c_{ij}\,x_{ij} \label{eq:f1_obj}\\
+  \text{s.t.}\quad & \sum_{j\in J} x_{ij} = d_i && \forall\, i\in I && \textsf{dem} \label{eq:f1_dem}\\
+  & \sum_{i\in I} x_{ij} \le u_j\,y_j && \forall\, j\in J && \textsf{cap} \label{eq:f1_cap}\\
+  & x_{ij} \le \min\{d_i,u_j\}\,y_j && \forall\, i\in I,\ j\in J && \textsf{lnk} \label{eq:f1_lnk}\\
+  & x_{ij}\ge 0,\quad y_j\in\{0,1\} && \forall\, i\in I,\ j\in J. \notag
+\end{align}
+The problem has a single period and a single product, and a customer's demand may be split across facilities. Total capacity covers total demand, $\sum_j u_j\ge\sum_i d_i$, so opening every facility is feasible. Row \eqref{eq:f1_lnk} is implied by \eqref{eq:f1_dem} and \eqref{eq:f1_cap} for binary $y$ and tightens the \ac{LP} relaxation. The decisions are $\textsf{open}[j]=y_j$ and $\textsf{ship}[i,j]=x_{ij}$.
+
+\emph{F1-a} adds dependencies between facilities. For each pair $(a,b)$ in a list $P$ of ordered pairs of distinct facilities, $a$ may be opened only if $b$ is opened, while $b$ may be open without $a$:
+\begin{align}
+  & y_a \le y_b && \forall\, (a,b)\in P. && \textsf{impl} \label{eq:f1_impl}
+\end{align}
+\emph{F1-b} adds an integer limit $K\in\{1,\dots,\lvert J\rvert\}$ on the number of open facilities and a minimum shipment $m_j\ge0$ for every open facility:
+\begin{align}
+  & \sum_{j\in J} y_j \le K, && && \textsf{card} \label{eq:f1_card}\\
+  & \sum_{i\in I} x_{ij} \ge m_j\,y_j && \forall\, j\in J. && \textsf{min} \label{eq:f1_min}
+\end{align}
+\emph{F1-c} requires single sourcing: each customer is served entirely by one open facility. Binary assignments $z_{ij}$ replace the shipments, and serving customer $i$ from facility $j$ costs $c_{ij}d_i$:
+\begin{align}
+  \min\quad & \sum_{j\in J} f_j\,y_j + \sum_{i\in I}\sum_{j\in J} c_{ij}\,d_i\,z_{ij} \label{eq:f1c_obj}\\
+  \text{s.t.}\quad & \sum_{j\in J} z_{ij} = 1 && \forall\, i\in I && \textsf{asg} \label{eq:f1c_asg}\\
+  & \sum_{i\in I} d_i\,z_{ij} \le u_j\,y_j && \forall\, j\in J && \textsf{cap} \label{eq:f1c_cap}\\
+  & z_{ij} \le y_j && \forall\, i\in I,\ j\in J && \textsf{lnk} \label{eq:f1c_lnk}\\
+  & y_j\in\{0,1\},\quad z_{ij}\in\{0,1\} && \forall\, i\in I,\ j\in J. \notag
+\end{align}
+As in F1-base, \eqref{eq:f1c_lnk} is implied by \eqref{eq:f1c_asg} and \eqref{eq:f1c_cap} for $d_i>0$ and tightens the relaxation. The decisions of F1-c are $\textsf{open}[j]=y_j$ and $\textsf{assign}[i,j]=z_{ij}$.
+
+\subsection{Family F2: Multi-Item Capacitated Lot Sizing with Setups}\label{sec:bench_f2}
+
+F2-base is a multi-item \ac{CLSP} on one shared resource \parencite{pochet2006production}. The sets are items $P$ and periods $T=\{1,\dots,n\}$ in time order. The parameters are demand $d_{pt}\ge0$, holding cost $h_p\ge0$ per unit and period, setup cost $s_p\ge0$, capacity use $a_p>0$ per unit, period capacity $C_t>0$ and initial inventory $I_{p0}\ge0$. The variables are continuous production $q_{pt}\ge0$, continuous end-of-period inventory $I_{pt}\ge0$, unrelated to the customer set $I$ of F1, and setups $z_{pt}\in\{0,1\}$:
+\begin{align}
+  \min\quad & \sum_{p\in P}\sum_{t\in T} \bigl(s_p\,z_{pt} + h_p\,I_{pt}\bigr) \label{eq:f2_obj}\\
+  \text{s.t.}\quad & I_{p,t-1} + q_{pt} - d_{pt} = I_{pt} && \forall\, p\in P,\ t\in T && \textsf{bal} \label{eq:f2_bal}\\
+  & \sum_{p\in P} a_p\,q_{pt} \le C_t && \forall\, t\in T && \textsf{cap} \label{eq:f2_cap}\\
+  & q_{pt} \le \frac{C_t}{a_p}\,z_{pt} && \forall\, p\in P,\ t\in T && \textsf{set} \label{eq:f2_set}\\
+  & q_{pt}\ge0,\quad I_{pt}\ge0,\quad z_{pt}\in\{0,1\} && \forall\, p\in P,\ t\in T, \notag
+\end{align}
+where $I_{p0}$ in \eqref{eq:f2_bal} for $t=1$ is the given initial inventory. There is no production cost, no backlogging and no setup carry-over, and stock cannot be discarded because \eqref{eq:f2_bal} is an equality. The constant $C_t/a_p$ in \eqref{eq:f2_set} is implied by \eqref{eq:f2_cap} and therefore valid on every instance. The decisions are $\textsf{prod}[p,t]=q_{pt}$, $\textsf{inv}[p,t]=I_{pt}$ and $\textsf{setup}[p,t]=z_{pt}$.
+
+The variants add one rule each. \emph{F2-a} imposes a minimum lot size $L_p\ge0$ whenever item $p$ is produced, \emph{F2-b} forbids setting up both items of a pair $(p,r)$ in a list $Q$ of incompatible pairs in the same period, and \emph{F2-c} allows at most $S\in\{1,\dots,\lvert P\rvert\}$ setups per period:
+\begin{align}
+  & q_{pt} \ge L_p\,z_{pt} && \forall\, p\in P,\ t\in T && \textsf{lot} \label{eq:f2_lot}\\
+  & z_{pt} + z_{rt} \le 1 && \forall\, (p,r)\in Q,\ t\in T && \textsf{inc} \label{eq:f2_inc}\\
+  & \sum_{p\in P} z_{pt} \le S && \forall\, t\in T. && \textsf{card} \label{eq:f2_card}
+\end{align}
+
+% ======================================================================
+\section{Semantic Error Taxonomy and Controlled Mutants}\label{sec:bench_taxonomy}
+% ======================================================================
+
+The taxonomy has 16 error classes in five groups (\Cref{tab:taxonomy}): variable domains (A), omitted or spurious constraints (B), directions, coefficients and indices (C), logical conditions and their linearization (D), and the objective (E). It is a testable subset of the 83 error types of OptArgus \parencite[Table~11]{li2026optargus}, not a new taxonomy. By our count, the 16 classes cover 29 of the 67 OptArgus types that concern the symbolic model rather than its implementation. Per class, the taxonomy adds a mutation operator on a parameterized model and a condition on the instance under which the error becomes visible. The conditions are informal and guided the profile design (\Cref{sec:bench_generators}); ground truth comes from the oracle pool alone (\Cref{sec:bench_pools}).
+
+The classes cover the semantic errors named in the thesis brief: missing constraints (B1, B2), incorrect indexing (C3), wrong variable domains (A1, A3), invalid logical implications (D1, D4), incorrect linearizations (D2, D3), wrong objective terms (E1--E3), and infeasible or overly restrictive formulations (A2, B3, D2). Weak but correct formulations are controls (N2). Unlike OptArgus, the taxonomy does not count formulation quality, such as redundancy or a too loose big-$M$, as an error (\Cref{sec:bg_strength}). A candidate is executable code only, so an implementation error counts as the class with the same effect on the model.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{0.55cm}L{2.0cm}L{4.1cm}L{3.3cm}L{1.9cm}C{0.5cm}C{0.5cm}C{0.55cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Class} & \textbf{Example operator: F1; F2} & \textbf{Visible on an instance when} & \textbf{OptArgus types} & \textbf{F1} & \textbf{F2} & \textbf{All} \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textit{A: Variable domains}} \\
+    A1 & Integrality dropped & $y_j\in[0,1]$; $z_{pt}\in[0,1]$ & the relaxed optimum is fractional and cheaper & 2.2.1 & 4 & 4 & 8 \\
+    A2 & Integrality imposed & $x_{ij}\in\mathbb{Z}_{\ge0}$; $q_{pt}\in\mathbb{Z}_{\ge0}$ & the true optimum is fractional & 2.2.2 & 2 & 2 & 4 \\
+    A3 & Wrong bounds & $y_j\in\mathbb{Z}_{\ge0}$; $I_{pt}$ free & doubling a facility or backlogging saves cost & 2.2.3, 2.2.4 & 4 & 3 & 7 \\
+    \multicolumn{8}{@{}l}{\textit{B: Omitted or spurious constraints}} \\
+    B1 & Data constraint omitted & \textsf{cap}, \textsf{dem}, \textsf{impl}, \textsf{card} or \textsf{min} deleted; \textsf{cap}, \textsf{lot}, \textsf{inc} or \textsf{card} deleted & the row binds at the optimum & 3.2.1, 3.2.3 & 6 & 4 & 10 \\
+    B2 & Linking constraint omitted & $y_j$ removed from \textsf{cap} and \textsf{lnk} deleted; \textsf{set} deleted & fixed or setup costs are positive & 2.4.3, 2.4.1, 3.5.3 & 4 & 4 & 8 \\
+    B3 & Spurious active constraint & single sourcing imposed, $\sum_j y_j\ge2$; $I_{pt}\le d_{p,t+1}$ & the true optimum violates the added rule & 3.8.2 & 2 & 1 & 3 \\
+    \multicolumn{8}{@{}l}{\textit{C: Directions, coefficients and indices}} \\
+    C1 & Direction reversed & $\le$ and $\ge$ swapped in \textsf{cap}, \textsf{card} or \textsf{min}; in \textsf{cap}, \textsf{lot} or \textsf{card} & almost always & 3.7.1, 3.7.2 & 4 & 4 & 8 \\
+    C2 & Parameter misbinding & $u_j$ replaced by $f_j$ or $u_{j+1}$ in \textsf{cap}; $a_{p+1}$ in \textsf{cap} & the swapped data differ where the row binds & 3.7.4 & 4 & 3 & 7 \\
+    C3 & Index or aggregation error & one \textsf{cap} row summed over $J$; $q_{p,t-1}$ in \textsf{bal}, $I_{p0}$ dropped & one row binds alone; demand varies; $I_{p0}>0$ & 3.6.1--3.6.4, 3.2.4, 3.7.3 & 4 & 7 & 11 \\
+    \multicolumn{8}{@{}l}{\textit{D: Logical conditions and linearization}} \\
+    D1 & Implication reversed or two-way & $y_b\le y_a$ or $y_a=y_b$; none\textsuperscript{c} & the optimum wants exactly one of the pair & 3.1.1\textsuperscript{a} & 2 & 0 & 2 \\
+    D2 & Big-$M$ too small & mean demand in \textsf{lnk}; $d_{pt}$ in \textsf{set} & the optimal activity exceeds the constant & 3.5.2\textsuperscript{b} & 3 & 4 & 7 \\
+    D3 & Link mis-encoded & $x_{ij}\le \min\{d_i,u_j\}(1-y_j)$; $q_{pt}\le (C_t/a_p)(1-z_{pt})$ & almost always & 3.5.1 & 2 & 3 & 5 \\
+    D4 & Wrong logical operator & $\sum_j y_j=K$; $z_{pt}+z_{rt}=1$ & the limit does not bind at the optimum & 3.4.1, 3.1.2, 3.8.1 & 2 & 2 & 4 \\
+    \multicolumn{8}{@{}l}{\textit{E: Objective}} \\
+    E1 & Objective term missing & $\sum_j f_j y_j$ dropped; setup or holding term dropped & the term is positive at the optimum & 1.2.1 & 4 & 4 & 8 \\
+    E2 & Objective misbinding & $c_{i,j+1}$ for $x_{ij}$; $h_p$ applied to $q_{pt}$ & the data are heterogeneous & 1.3.1, 1.3.4 & 3 & 3 & 6 \\
+    E3 & Sense flipped & minimize replaced by maximize & always & 1.1.1 & 4 & 4 & 8 \\
+    \midrule
+    \multicolumn{5}{@{}l}{Total: 16 classes, 29 OptArgus types} & 54 & 52 & 106 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Semantic error classes, example mutation operators and numbers of mutants. ``Visible on an instance when'' states the informal condition under which an error separates the mutant from its reference. OptArgus types refer to Table~11 of \textcite{li2026optargus}, version~1; the mapping is ours. Indices $j+1$ and $p+1$ are cyclic. Every counted mutant is separated from its reference by the oracle pool. \textsuperscript{a}Closest type. \textsuperscript{b}The ``too tight'' half of the type. \textsuperscript{c}F2 has no implication.}
+  \label{tab:taxonomy}
+\end{table}
+
+\subsection{Construction Rules}\label{sec:bench_rules}
+
+Mutants follow five rules:
+\begin{enumerate}[label=(\arabic*)]
+  \item Each mutant carries exactly one error; mutants with two or more errors are out of scope.
+  \item A mutant builds the reference model of its specification and applies one operator, typically by deactivating a row and adding the mutated row. It keeps the reference's variables and decision expressions. The registry records its class, site, operator, instance condition and target profile.
+  \item Operators are applied at every site where they make sense, and all sites were listed before any validator was run. Where a class has no site in a specification, the registry states the reason; for example, F2 has no implication, so D1 occurs only in F1-a.
+  \item A mutant enters the benchmark only if the oracle pool separates it from its reference (\Cref{def:decision_eq}); otherwise it is documented as equivalent and excluded from detection rates.
+  \item A mutant expected to be equivalent is a \emph{construction guard}: it is run on the oracle pool to test the expectation but is not part of the benchmark.
+\end{enumerate}
+The result is 106 mutants, 54 in F1 and 52 in F2, with 12 to 16 per specification. Classes are unevenly represented because they depend on the structure of a specification. C3 has the most sites, eleven, because the time index and initial inventory of F2 add off-by-one and boundary errors. The oracle pool separates all 106 mutants, so none had to be excluded. The median share of separating oracle instances per specification lies between 66\% and 100\%. Some shares are far lower. The omitted minimum shipments of F1-b are exposed by only 5.2\% of the oracle instances, the spurious rule $\sum_j y_j\ge2$ of F1-c by 14.1\%, and the demand-tightened constant of F2-a (\Cref{sec:bench_n3_d2}) by 21.2\%. A random instance rarely separates such a mutant, which is the case that \Cref{eq:budget} describes.
+
+\subsection{Construction Guard for the Linking Class B2}\label{sec:bench_b2_guard}
+
+B2 removes the whole conceptual coupling between an indicator and its activity, not a single row. In F1-base, the coupling is carried twice: by $u_j y_j$ in \eqref{eq:f1_cap} and by \eqref{eq:f1_lnk}. Let $M'$ replace \eqref{eq:f1_cap} by $\sum_i x_{ij}\le u_j$ and keep \eqref{eq:f1_lnk}. For $y_j=0$, \eqref{eq:f1_lnk} still forces $x_{ij}=0$, and for $y_j=1$ both capacity rows coincide. $M'$ therefore has the same mixed-integer feasible set as F1-base and differs only in its weaker \ac{LP} relaxation. It is a weak but correct formulation like N2, not an error.
+
+The registry keeps $M'$ as a guard. The B2 mutant removes $y_j$ from \eqref{eq:f1_cap} \emph{and} deletes \eqref{eq:f1_lnk}, so $y_j$ only carries its fixed cost, and with positive fixed costs the optimum ships from closed facilities. The guard separated none of the 240 instances of an earlier F1-base oracle pool used while the family was built, and none of the 220 instances of the final pool. That final pool separates the B2 mutant on all 220. F1-a, F1-b and F1-c use the same mutant. In F2, \eqref{eq:f2_set} is the only row that couples $q_{pt}$ to $z_{pt}$, so deleting it removes the whole coupling. A second guard relaxes $y_j$ to $[0,1]$ in F1-c. It is decision-equivalent for positive fixed costs, because binary assignments with \eqref{eq:f1c_lnk} keep every used facility at $y_j=1$. It separated none of the 220 F1-c oracle instances.
+
+\subsection{Labels for Naturally Occurring Errors}\label{sec:bench_labels}
+
+Mutants carry one error each, but \ac{LLM}-generated candidates can contain several. A faulty \ac{LLM}-generated candidate therefore receives one \emph{primary} class, the error judged to be the root cause. It also receives a \emph{secondary} tag for each further error found when reading the code. Detection per class uses the primary class only, so each candidate counts once, and the number of candidates with secondary tags is reported. Candidates that no oracle instance separates are read by hand and labeled ``correct, no counterexample found''. One rater labels all candidates and repeats 20\% of the labels after two weeks to estimate consistency.
+
+% ======================================================================
+\section{Valid Reformulations as Negative Controls}\label{sec:bench_controls}
+% ======================================================================
+
+Controls are correct models that a semantic validator must not flag. They implement the five kinds of valid reformulation of \Cref{sec:bg_controls} (\Cref{tab:controls}) in every specification where they apply (\Cref{tab:bench_controls}): N1, N2, N4 and N5 on all eight specifications and N3 on F2-base, 33 controls in total. With the eight references, 41 models must never be flagged. A flag on any of them is a strict false alarm, except for the region-only flags expected on N3, and false alarms are reported per kind of control (\Cref{chap:method}). Every reference and control is equivalent on its oracle pool.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.25}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{2.3cm}L{4.1cm}L{2.6cm}L{4.2cm}C{0.6cm}@{}}
+    \toprule
+    \textbf{Control} & \textbf{F1-base, F1-a, F1-b} & \textbf{F1-c} & \textbf{F2-base, F2-a, F2-b, F2-c} & \textbf{Models} \\
+    \midrule
+    N1 Equivalent reformulation & shares $w_{ij}=x_{ij}/d_i\in[0,1]$, $\textsf{ship}[i,j]=d_i w_{ij}$ & complements $\bar y_j=1-y_j$, $\bar z_{ij}=1-z_{ij}$ & no inventory variables; $I_{p0}+\sum_{\tau\le t}(q_{p\tau}-d_{p\tau})\ge0$ & 8 \\
+    N2 Weak but correct & \textsf{lnk} deleted & \textsf{lnk} deleted & constant $\max_{t'}C_{t'}/a_p$ in \textsf{set} & 8 \\
+    N3 Optimality-preserving tightening & -- & -- & constant $\min\{C_t/a_p,\rho_{pt}\}$ in \textsf{set}, F2-base only & 1 \\
+    N4 Objective in another unit & objective $\times100$, $\kappa=100$ & objective $\times100$, $\kappa=100$ & objective $\times100$, $\kappa=100$ & 8 \\
+    N5 Redundant rows & $x_{ij}\le D\,y_j$, $\sum_i x_{ij}\le D$; $y_a\le1$ (F1-a), $\sum_j y_j\le\lvert J\rvert$ (F1-b) & $\sum_i z_{ij}\le\lvert I\rvert\,y_j$, $\sum_j y_j\ge1$ & $\sum_t q_{pt}\le\sum_t C_t/a_p$, $I_{pt}\le I_{p0}+\sum_{\tau\le t}C_\tau/a_p$ & 8 \\
+    \midrule
+    \multicolumn{4}{@{}l}{Controls} & 33 \\
+    \multicolumn{4}{@{}l}{References and controls, none of which may be flagged} & 41 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Negative controls per specification, with $D=\sum_{i\in I}d_i$ and remaining demand $\rho_{pt}=\sum_{\tau=t}^{n}d_{p\tau}$. In N1, the side rows of the variants are rewritten in the new variables; $\kappa$ is the declared unit factor of \Cref{def:decision_eq}.}
+  \label{tab:bench_controls}
+\end{table}
+
+N1 changes the variables (\Cref{lst:contract}), and its decision expressions recover the specified decisions, for example $\textsf{open}[j]=1-\bar y_j$ or $\textsf{inv}[p,t]=I_{p0}+\sum_{\tau\le t}(q_{p\tau}-d_{p\tau})$. These maps are affine bijections, so the feasible region and the \ac{LP} relaxation in the space of the decisions are those of the reference. N2 weakens the relaxation without changing the feasible decisions. N4 states costs in cents and declares the unit factor. N5 adds rows implied by the others. Formulation quality is reported for N1 and N2 and never counts as an error. It is measured by the relaxation gap \eqref{eq:gap}, the number of branch-and-bound nodes and the solve time, each relative to the reference.
+
+\subsection{Optimality-Preserving Tightening versus a Big-\texorpdfstring{$M$}{M} Error}\label{sec:bench_n3_d2}
+
+Control N3 and the D2 mutant of F2-a are built by the same operator. With the remaining demand $\rho_{pt}=\sum_{\tau=t}^{n}d_{p\tau}$, it replaces \eqref{eq:f2_set} by
+\begin{equation}
+  q_{pt} \le \min\Bigl\{\frac{C_t}{a_p},\ \rho_{pt}\Bigr\}\,z_{pt} \qquad \forall\, p\in P,\ t\in T. \label{eq:f2_set_tight}
+\end{equation}
+
+\begin{proposition}\label{prop:n3}
+Let $N_3$ be F2-base with \eqref{eq:f2_set} replaced by \eqref{eq:f2_set_tight}. On every instance of F2-base, $N_3$ is decision-equivalent to F2-base. Every plan feasible for F2-base with $q_{pt}>\rho_{pt}$ for some $p$ and $t$ is infeasible for $N_3$, so the two are not region-equivalent on instances that admit such a plan.
+\end{proposition}
+
+\begin{proof}
+Since the constant in \eqref{eq:f2_set_tight} is at most $C_t/a_p$, every plan feasible for $N_3$ is feasible for F2-base, with the same objective. Let $(q,I,z)$ be optimal for F2-base with $q_{pt}>\rho_{pt}$, and let $\delta=q_{pt}-\rho_{pt}$. For every $\tau\ge t$,
+\[
+  I_{p\tau} = I_{p,t-1}+\sum_{\sigma=t}^{\tau}\bigl(q_{p\sigma}-d_{p\sigma}\bigr) \;\ge\; q_{pt}-\sum_{\sigma=t}^{\tau}d_{p\sigma} \;\ge\; q_{pt}-\rho_{pt}=\delta,
+\]
+since $I_{p,t-1}\ge0$ and $q\ge0$. Lowering $q_{pt}$ by $\delta$ keeps all inventories non-negative and \eqref{eq:f2_cap} and \eqref{eq:f2_set} satisfied. It changes the cost by $-h_p\,\delta\,(n-t+1)\le0$, so the plan stays optimal. Repeating this for every violated pair yields an optimal plan of F2-base that is feasible for $N_3$. Hence $N_3$ is feasible exactly when F2-base is, and both are bounded below by zero. Their optimal values coincide, and every optimal plan of $N_3$ is optimal for F2-base. These are conditions~(i)--(iii) of \Cref{def:decision_eq} with $\kappa=1$. Finally, a plan feasible for F2-base with $q_{pt}>\rho_{pt}\ge0$ has $z_{pt}=1$ by \eqref{eq:f2_set} and violates \eqref{eq:f2_set_tight}.
+\end{proof}
+
+The proof lowers production without touching the setups. It therefore carries over to F2-b and F2-c, whose side constraints restrict setups only; N3 is nevertheless instantiated once, on F2-base, as fixed in advance. A validator that searches for reference-feasible decisions rejected by the candidate flags $N_3$ wherever overproduction is feasible. Such flags are recorded as region-only discrepancies (\Cref{sec:bg_controls}).
+
+With the minimum lot \eqref{eq:f2_lot} of F2-a, the proof fails. Rows \eqref{eq:f2_lot} and \eqref{eq:f2_set_tight} give $L_p z_{pt}\le q_{pt}\le\min\{C_t/a_p,\rho_{pt}\}\,z_{pt}$, so a setup in period $t$ requires $L_p\le\rho_{pt}$. The specification, in contrast, allows a lot of $L_p$ above the remaining demand and keeps the surplus as end stock. Take one item and one period with $I_{p0}=0$, $d_{p1}=5$, $L_p=10$ and $C_1/a_p\ge10$. The reference produces ten units and holds five. Under \eqref{eq:f2_set_tight}, $z_{p1}=q_{p1}=0$ and the demand cannot be met, so the instance separates the model by condition~(i). Where an earlier setup can cover the demand, the model stays feasible, but its optimal value may rise, which violates condition~(ii). In F2-a the operator is therefore a big-$M$ that is too small. This is the mutant D2, separated on 21.2\% of the 250 F2-a oracle instances. The same constant is a valid control in one specification and an error in another. Whether a big-$M$ constant is valid is a property of the model over all admissible instances (\Cref{sec:bg_linking}).
+
+% ======================================================================
+\section{Error-Targeted and Baseline Instance Generators}\label{sec:bench_generators}
+% ======================================================================
+
+Each generator is a deterministic function of profile, seed, instance sizes and specification. Seeds initialize NumPy's default random generator. Except in F1-base, the seed is combined with a fixed code of the specification, so that the specifications of a family draw different data from the same seed. For property-based tests, the generators are wrapped as Hypothesis strategies over seeds, so shrinking acts on the seed rather than on the data. Instances have 3--6 facilities and 4--10 customers in F1, and 2--3 items and 4--8 periods in F2.
+
+The nine profiles form three groups (\Cref{tab:profiles}). The \emph{nominal} profile produces round, homogeneous data in the style of textbook examples and serves only the single-instance check V1. The baseline \emph{R} draws broad random data without class-specific design, including fractional, heterogeneous and tight instances. It is a fair random baseline, not a round-number strawman. The \emph{targeted} profiles P1--P7 each stress one condition under which certain classes become visible. A profile applies only where its condition exists. P5 needs a time index and is undefined for F1. P6 needs an implication, incompatibility or cardinality row and applies to F1-a, F1-b, F2-b and F2-c only. Each specification therefore has five to seven targeted profiles. The last column of \Cref{tab:profiles} counts the mutants whose registry entry names the profile meant to expose them. The other 24 mutants are expected to be visible on almost every instance.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{1.25cm}L{4.3cm}L{4.3cm}L{2.5cm}C{1.0cm}@{}}
+    \toprule
+    \textbf{Profile} & \textbf{F1 data} & \textbf{F2 data} & \textbf{Classes targeted in the registry} & \textbf{Mutants} \\
+    \midrule
+    nominal (V1) & integer demands $5k\in[10,100]$; capacities in multiples of 10 at 1.3--1.6$\times$ total demand; integer grid-distance costs & integer demands $5k\in[10,100]$; $a_p=1$; $h_p\in\{1,2,3\}$; flat capacity in multiples of 10 at 1.3--1.6$\times$ mean load; $I_{p0}=0$ & -- & -- \\
+    R (V2) & magnitudes over two to three decades; mixed integer and decimal values; capacity ratio log-uniform in $[1.05,4.0]$ & demand levels over two decades; zero-demand periods with probability 0.1; capacity ratio log-uniform in $[1.05,3.0]$; $I_{p0}=0$ for 60\% of items & none by design & -- \\
+    \midrule
+    P1 & $\lvert I\rvert\neq\lvert J\rvert$; costs from customer and facility factors with noise; dispersed $d_i$, $u_j$, $f_j$ & dispersed $a_p$, $h_p$, $s_p$ and demand levels & C2, C3, E2 & 13 \\
+    P2 & $\sum_j u_j\in[1.05,1.20]\cdot\sum_i d_i$ & flat capacity at 1.05--1.20$\times$ mean load & A1, A3, B1, B3, C3 & 11 \\
+    P3 & fixed costs 10--100$\times$ the reference scale (R: 0.1--10$\times$); capacity 2--4$\times$ total demand & setup-to-holding ratio for 20--100 periods between orders; capacity 2--4$\times$ mean load & A1, A3, B2, B3, C1, D4, E1 & 23 \\
+    P4 & one customer with 40--70\% of total demand & one peak period per item with 40--70\% of its demand; flat capacity 1.2--2.0$\times$ mean load & D2 & 6 \\
+    P5 & not applicable & trend and seasonality; $I_{p0}>0$ for every item & B1, C3, D2 & 7 \\
+    P6 & F1-a: cost asymmetry within pairs; F1-b: $K$ minimal or $K=\lvert J\rvert$ & F2-b: setup-cost ratio 5--20 within pairs; F2-c: $S=1$ or $S=\lvert P\rvert$ & A1, A3, B1, C1, C3, D1, D3, D4, E2 & 17 \\
+    P7 & zero fixed costs; demands of 0.01--0.5; zero shipping costs; no integer demands & zero-demand periods; zero setup and zero holding cost for one item each; decimal data & A2, B1 & 5 \\
+    \midrule
+    none & \multicolumn{2}{l}{expected to be visible on almost every instance} & B1, C1, D3, D4, E1, E3 & 24 \\
+    \midrule
+    \multicolumn{4}{@{}l}{Total} & 106 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Instance profiles. Mean load is the average over periods of $\sum_p a_p d_{pt}$. The reference scale for F1 fixed costs is the cost of shipping one facility's share of total demand at the mean unit cost. Ranges are those of the random draws before rounding and repair. The targeted profiles P1--P7 serve V3 (\Cref{chap:method}). The fourth column lists the classes of the mutants whose registry entry names the profile meant to expose them, and the last column counts these mutants.}
+  \label{tab:profiles}
+\end{table}
+
+\subsection{Feasibility by Construction and Solve Time}\label{sec:bench_feasibility}
+
+Every generated instance satisfies its schema and is feasible for the reference. Generators repair the data until a certificate holds, and a validation function per specification checks it again:
+\begin{itemize}
+  \item \emph{F1-base and F1-a.} $\sum_j u_j\ge\sum_i d_i$, so opening every facility is feasible and satisfies every implication; capacities are rounded up after demands have been rounded.
+  \item \emph{F1-b.} The $K$ facilities of largest capacity form a set $S$ with $\sum_{j\in S}m_j\le\sum_i d_i\le\sum_{j\in S}u_j$, and $m_j\le u_j$ for all $j$, so opening $S$ is feasible.
+  \item \emph{F1-c.} A worst-fit-decreasing assignment, which serves customers by decreasing demand from the facility with the largest remaining capacity, respects every capacity.
+  \item \emph{F2-base.} Cumulative capacity covers the cumulative net requirement: $\sum_{\tau\le t}C_\tau\ge\sum_p a_p\max\{0,\sum_{\tau\le t}d_{p\tau}-I_{p0}\}$ for all $t$. The condition is exact for one shared resource whose setups use no capacity.
+  \item \emph{F2-a, F2-b and F2-c.} A witness plan cycles over groups of items that may be set up together: the colour classes of a greedy colouring of $Q$ in F2-b, groups of at most $S$ items in F2-c, and all items in F2-a. In each allowed period, an item produces what it needs until its next allowed period, at least $L_p$ in F2-a. Initial inventories and capacities are raised where the plan needs them.
+\end{itemize}
+The test suite applies the validation function to 40 seeds of every profile and specification and to every oracle and evaluation instance. It also checks documented profile properties after repair, such as the capacity ratio of P2 in F1.
+
+The design target is a \ac{CPU} time below one second for every reference solve run alone, which a test checks on three seeds per profile and specification. With eight parallel workers in the evaluation, the slowest reference solve took 1.039\,s of \ac{CPU} time. It was an F2-a development instance that needs 0.63--0.68\,s alone, so the runner accepts up to 1.5\,s under parallel load. All solves use HiGHS through Pyomo with a time limit of 5\,s and a relative optimality gap of $10^{-6}$.
+
+\subsection{Pools, Hashes and Ground Truth}\label{sec:bench_pools}
+
+Each specification has three strictly separate pools. The \emph{development} pool serves building and debugging, the \emph{oracle} pool provides ground truth, and the \emph{evaluation} pool supplies the test suites of the reported runs. Seed ranges start at $10^6$, $2\cdot10^6$ and $3\cdot10^6$. Within a pool, each profile is offset by $10^5$ times its position in a fixed order, so no seed occurs twice. Each instance is stored with its pool, profile, seed and the SHA-256 hash of its canonical \ac{JSON} serialization. A check rejects any hash or seed that occurs twice within or across pools, which also catches different seeds that produce identical data. All eight specifications pass the check.
+
+The oracle pool of a specification contains 40 R instances and 30 instances of every other profile that a validator sees for it, including nominal. This gives 220 instances for F1-base and F1-c, 250 for F1-a, F1-b, F2-base and F2-a, and 280 for F2-b and F2-c, 2,000 in total. For the \ac{LLM}-generated candidates, the oracle pools of F1-base and F1-c were extended by 20 further R instances, disjoint from all other pools, so that every oracle pool in that evaluation has 240 to 280 instances. The development pools have 80 to 100 instances and the evaluation pools 204 to 224 instances per specification.
+
+Ground truth is decision equivalence (\Cref{def:decision_eq}) on the oracle pool. A candidate is \emph{faulty} if some oracle instance separates it from the reference in one of three ways:
+\begin{itemize}
+  \item by solver status;
+  \item by optimal value, where both the candidate's own objective and the recomputed cost of its decisions must match the reference optimum within a relative tolerance of $10^{-5}$;
+  \item by optimal decisions that the injection of \Cref{sec:bench_contract} finds infeasible in the reference.
+\end{itemize}
+Otherwise the candidate is \emph{equivalent on the pool}. The verdict is one-sided: a separating instance proves a fault, whereas equivalence on 220 to 280 instances is evidence, not proof. For the benchmark this asymmetry is harmless, since all 106 mutants are separated and the guards, references and controls are equivalent on their pools as designed. Surviving \ac{LLM}-generated candidates are read by hand (\Cref{sec:bench_labels}).
+
+\Cref{chap:method} describes the validators tested on this benchmark and the protocol that draws suites of one to 25 instances from the evaluation pools.

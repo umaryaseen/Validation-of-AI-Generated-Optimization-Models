@@ -1,0 +1,260 @@
+\chapter{Validation Framework and Experimental Protocol\markboth{Validation Framework and Experimental Protocol}{}}\label{chap:method}
+% Sources: D-005 (protocol-v1, frozen 14 Dec 2026, incl. the G2, 3A and 3B
+% amendments), docs/validators/v4_relations.md, D-003 (labels), D-006 (dates);
+% code in src/optval/{types.py, solver.py, sandbox.py, interface.py,
+% probe_exec.py, experiment.py, pools.py, ref_free_experiment.py, stats_h2c.py,
+% validators/, llm/}, experiments/{run_llm_eval.py, run_v6_critic.py,
+% inspect_faulty_llm.py, run_stats.py}; configs/{f1_f2_mutants.yaml,
+% f1_f2_ref_free.yaml, llm_full.yaml, v6_critic.yaml}. Solver version from
+% results/mutants/summary.md (highs-1.16.1). Big-M of the polishing case
+% recomputed from F2-base/oracle/P1/029 (C_t5/a_p1 = 9,091). Cache counts
+% (0 misses, 122,584 hits) from results/llm_full/runs.jsonl. Evaluation results
+% belong in Chapter 5; only pilot outcomes that shaped the protocol appear here.
+
+This chapter specifies how candidates are judged and how the validators of \Cref{tab:validators} are run and compared: the ground-truth oracle and its solver engineering (\Cref{sec:method_oracle}), the reference-based validators and probes (\Cref{sec:method_refbased}), the reference-free validators (\Cref{sec:method_reffree}), the generation and labeling of \ac{LLM}-generated candidates (\Cref{sec:method_llm}), and the statistical and reproducibility protocol (\Cref{sec:method_stats}). All settings belong to \emph{protocol-v1}, frozen on 14~December~2026 before the held-out candidates were generated.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{0.75cm}L{3.3cm}L{3.5cm}L{6.0cm}@{}}
+    \toprule
+    \textbf{ID} & \textbf{Validator} & \textbf{Requires} & \textbf{Checks} \\
+    \midrule
+    V0 & Execution and contract & nothing & builds, honors the contract, solves to optimality \\
+    V1 & Nominal objective & reference optimum & status and value on one nominal instance \\
+    V2 & Random differential & reference model & status and value on $N$ instances of profile R \\
+    V3 & Targeted differential & reference model & status and value on $N$ instances, round-robin over P1--P7 \\
+    X & Cross-injection & reference, decision map & optimum of each model feasible and equally costly in the other \\
+    S & Separation probe & requirement rows & largest violation of each requirement over the candidate's feasible set \\
+    W & Witnesses & reference, decision map & five reference optima under random objectives feasible and equally costly in the candidate \\
+    \midrule
+    V4 & Metamorphic relations & roles of the data fields & seven relations between the candidate's own solves \\
+    V5 & Solution audit & procedural checker & candidate optimum against every stated requirement and its cost \\
+    V6 & \ac{LLM} critic & specification text & majority of five structured verdicts on the code \\
+    \bottomrule
+  \end{tabular}
+  \caption{Validators and probes. V1--V3 and the probes X, S and W, add-ons to V2 and V3, are reference-based; V4--V6 are reference-free. Budgets are $N\in\{1,5,10,25\}$ for V2--V5 and $N\le10$ for the probes.}
+  \label{tab:validators}
+\end{table}
+
+% ======================================================================
+\section{Decision-Equivalence Oracle and Solver Engineering}\label{sec:method_oracle}
+% ======================================================================
+
+\subsection{Solver Configuration and Outcomes}\label{sec:method_solver}
+
+All models are solved by HiGHS~1.16.1 through Pyomo's APPSI interface, single-threaded with random seed~0 for deterministic solves, with a time limit of 5\,s, a relative optimality gap of $10^{-6}$, an absolute gap of $10^{-9}$, a primal feasibility tolerance of $10^{-7}$ and an integrality tolerance of $10^{-6}$. A truncated SHA-256 hash of these settings and the solver version, the \emph{fingerprint}, enters every cache key and output record. Each solve ends in exactly one of six outcomes (\Cref{tab:outcomes}). The unresolved outcomes \texttt{TIMEOUT} and \texttt{NUMERICAL\_UNCERTAIN} never count as a detection, a pass or a false alarm, and their share is stated next to every rate. Each solve record also stores the cost $\gamma(\theta,v)$ of the returned decisions $v$, recomputed by the plain-Python cost function of the specification (\Cref{sec:bench_contract}).
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{3.6cm}L{8.0cm}L{2.0cm}@{}}
+    \toprule
+    \textbf{Outcome} & \textbf{Assigned when} & \textbf{Counted as} \\
+    \midrule
+    \texttt{OPTIMAL} & optimality reported, solution loaded, and primal and dual bounds within $1.5\max\{10^{-9},10^{-6}\max\{\lvert p\rvert,1\}\}+10^{-9}$ of each other & resolved \\
+    \texttt{PROVEN\_INFEASIBLE} & infeasibility proven & resolved \\
+    \texttt{PROVEN\_UNBOUNDED} & unboundedness proven, after one re-solve without presolve if HiGHS reports ``infeasible or unbounded'' & resolved \\
+    \texttt{TIMEOUT} & time limit reached without proof & unresolved \\
+    \texttt{NUMERICAL\_UNCERTAIN} & inconsistent bounds, unloadable solution, solver error or other termination & unresolved \\
+    \texttt{CONTRACT\_FAIL} & build error, crash, wrong decision names or index sets, non-finite values, or a sandbox limit exceeded & V0 failure \\
+    \bottomrule
+  \end{tabular}
+  \caption{Solve outcomes; $p$ is the primal bound. Contract failures are reported in their own column and excluded from class frequencies.}
+  \label{tab:outcomes}
+\end{table}
+
+\subsection{The Oracle Decision Procedure}\label{sec:method_procedure}
+
+On an instance $\theta$, let $o_M$ and $o_R$ be the outcomes of candidate $M$ and reference $R$, $\hat z_M$ the candidate's own optimal value, $\kappa_M$ its declared unit factor, $v$ and $v_R$ the decisions read through the two decision maps, and $z_R$ the reference optimum. Values are compared by
+\begin{equation}
+  a\approx b \;:\Longleftrightarrow\; \lvert a-b\rvert\le\max\bigl\{10^{-6},\,10^{-5}\max\{\lvert a\rvert,\lvert b\rvert,1\}\bigr\}, \label{eq:tol}
+\end{equation}
+and the feasibility of decisions $v$ in the reference by the distance program
+\begin{equation}
+  t^*_R(\theta,v) = \min\bigl\{\, t\ge0 \;:\; x\in X_R(\theta),\ \lvert e_k(x)-v_k\rvert\le t\max\{1,\lvert v_k\rvert\}\ \text{for every decision } k \,\bigr\}, \label{eq:distance}
+\end{equation}
+with the reference's decision expressions $e_k$; $t^*_M$ is defined alike over the candidate's feasible set $X_M(\theta)$.
+
+\begin{definition}[Instance comparison and oracle]\label{def:oracle}
+The comparison $\mathrm{cmp}(M,\theta)$ takes the value of the first rule that applies:
+\begin{enumerate}[label=(\alph*)]
+  \item \textsf{cf} if $o_M$ is \texttt{CONTRACT\_FAIL};
+  \item \textsf{unres} if $o_M$ or $o_R$ is \texttt{TIMEOUT} or \texttt{NUMERICAL\_UNCERTAIN};
+  \item \textsf{sep} if $o_M\neq o_R$, and \textsf{pass} if both are the same proven non-optimal status;
+  \item \textsf{sep} if $\hat z_M/\kappa_M\not\approx z_R$ or $\gamma(\theta,v)\not\approx\gamma(\theta,v_R)$;
+  \item \textsf{sep} if a decision that is an integer variable of $R$ lies farther than $10^{-6}$ from every integer within its bounds;
+  \item \textsf{sep} if the dual bound of \eqref{eq:distance} proves $t^*_R(\theta,v)>10^{-6}$, \textsf{pass} if its primal bound is at most $10^{-6}$, and \textsf{unres} otherwise.
+\end{enumerate}
+Rules (e) and (f) form the \emph{injection}. The oracle labels $M$ \emph{faulty} if some instance of the oracle pool gives \textsf{sep}. The value comparison of V1--V3 applies rules (a)--(d) only.
+\end{definition}
+
+Rules (c), (d) and the injection implement conditions (i), (ii) and (iii) of \Cref{def:decision_eq}, the last for the optimum the solver returns; the injection runs only when (a)--(d) pass. The oracle pools hold 220 to 280 instances per specification for the benchmark and 240 to 280 for the \ac{LLM}-generated candidates (\Cref{sec:bench_pools}), at least eight times the largest validator budget. A held-out candidate is \emph{oracle-faulty} if some instance separates it, otherwise \emph{unresolved} if some comparison was unresolved or a contract failure, and otherwise \emph{oracle-equivalent}, a provisional label pending manual review (\Cref{sec:method_labels}).
+
+\subsection{Numerical Safeguards}\label{sec:method_safeguards}
+
+Three safeguards were added during the build, each after a false verdict traced to solver tolerances rather than to a model; none changes a model.
+
+\emph{Integer polishing.} After an optimal solve of a candidate or a reference, all free integer variables are fixed at their rounded values and the remaining \ac{LP} is re-solved. The polished point is adopted if this \ac{LP} is optimal and its objective agrees with the \ac{MILP} objective within the gap tolerance of \Cref{tab:outcomes}; otherwise the solver's point is kept and a rejected polish is recorded. The trigger was control N1 of F2-base on oracle instance P1/029: HiGHS returned $\textsf{setup}[p_1,t_5]=5.4\cdot10^{-7}$, inside its integrality tolerance, which with $C_{t_5}/a_{p_1}\approx9{,}091$ let row \eqref{eq:f2_set} admit production up to $0.0049$. The solve returned $\textsf{prod}[p_1,t_5]=0.0027$, the injection rightly rejected this point, and a correct control looked faulty. Polished, it returns $\textsf{setup}=\textsf{prod}=0$ at the reference optimum.
+
+\emph{Two values.} Until 13~December~2026, the candidate's own objective was stored but not compared. Rule~(d) now compares both, since each catches errors the other misses: on the 240 F1-base oracle instances, the E1 mutant that drops the fixed costs attains the reference's optimal cost on 37 and is separated there only by its own objective, while the recomputed cost exposes decisions that are optimal only under a wrong objective, independently of the unit factor.
+
+\emph{Injection without thin bands.} The injection checks integrality itself, independently of HiGHS's tolerance, before it solves \eqref{eq:distance}. An earlier version fixed each decision within a band of width $10^{-6}$, which HiGHS presolve declared infeasible on degenerate solutions with binding capacities, including the reference's own optimum on F1-base oracle instance R/039. Problem \eqref{eq:distance} is feasible whenever the reference is. The cost stage of the probes X and W (\Cref{sec:method_probes}) had the same weakness, a band $t\le t^*+10^{-6}$ that produced a strict false alarm and several unresolved outcomes on two reference evaluation instances. It now fixes every candidate variable in a decision expression at its value from the distance solve, re-solves once without presolve if the result is infeasible or numerically uncertain, and treats a second failure as unresolved, never as a flag.
+
+\subsection{Reference Cache}\label{sec:method_cache}
+
+Reference optima, their polished points and the witnesses of probe W are cached per specification and SHA-256 instance hash under the solver fingerprint, and all are solved before any candidate is evaluated. For the \ac{LLM}-generated candidates, a preflight check confirms every required entry before the first paid generation request, and a cache miss during evaluation raises an error. The held-out run recorded 122,584 cache hits and no miss, so no reference was re-solved and every validator compared with the same reference optimum.
+
+% ======================================================================
+\section{Reference-Based Validators and Diagnostic Probes}\label{sec:method_refbased}
+% ======================================================================
+
+\subsection{Execution, Nominal, Random and Targeted Instances}\label{sec:method_v0v3}
+
+The evaluation pool of each specification provides four disjoint replicates $r=0,\dots,3$, each with a nominal instance $\nu_r$, a random suite $S^{\mathrm R}_r$ of 25 R instances and a targeted suite $S^{\mathrm T}_r$ of 25 instances. $S^{\mathrm T}_r$ visits the $k$ applicable profiles of P1--P7 in round-robin order, starting at position $r\bmod k$, so that $N=1$ does not always mean P1. A budget $N$ takes the first $N$ instances, so suites are nested. V0 flags a contract failure or a proven non-optimal status. V1 applies the value comparison, rules (a)--(d), to $\nu_r$; it is the single-instance ``execution accuracy'' of the field, here on round, homogeneous data. V2 and V3 apply it to the first $N$ instances of $S^{\mathrm R}_r$ and $S^{\mathrm T}_r$, with R the strengthened random baseline of \Cref{sec:bench_generators}. A suite is \emph{flagged} if an instance is separated or fails the contract, \emph{unresolved} if none is flagged and one is unresolved, and \emph{passes} otherwise.
+
+\subsection{Diagnostic Probes}\label{sec:method_probes}
+
+A value comparison sees an error only if the error moves the status or the optimal value. In ORSMT's edit study, value comparison detects 55.7\% of changed pairs where four sampled separating points detect 76.0\% \parencite[Table~42]{orsmt2026}, and a check in one inclusion direction misses every tightened right-hand side (Table~43). Three probes therefore examine the feasible region in both directions, answering ORSMT's two inclusion questions with the \ac{MILP} solver (S) and by sampling (W) instead of an \ac{SMT} solver; they are simplified stand-ins, not reproductions. They run on the first ten instances of each suite and only where the value comparison passes, so probe-only columns count detections beyond it.
+
+\emph{Cross-injection X.} \texttt{X\_c2r} injects the candidate optimum $v$ into the reference by rules (e) and (f) and repeats the recomputed-cost check. \texttt{X\_r2c} injects the polished reference optimum $v_R$ into the candidate. It raises \texttt{r2c\_infeasible} if an integer decision variable of the candidate is not integral within $10^{-6}$ or if $t^*_M(\theta,v_R)>10^{-6}$. Otherwise, its cost stage raises \texttt{r2c\_cost} if the candidate's objective at that point, divided by $\kappa_M$, differs from $\gamma(\theta,v_R)$ or is unbounded.
+
+\emph{Separation probe S.} Requirement rows $a_r^\top v\le b_r$ over the decision names are written from the specification text, not from the reference, and grouped by requirement, such as capacity or setup linking. For each group $g$, S computes
+\begin{equation}
+  \phi_g(M,\theta) = \max\Bigl\{\, \max_{r\in g}\frac{a_r^\top\pi_M^\theta(x)-b_r}{s_r} \;:\; x\in X_M(\theta),\ \bigl\lvert\pi_M^\theta(x)_k\bigr\rvert\le B_k\ \text{for every } k \Bigr\} \label{eq:sep}
+\end{equation}
+with $s_r=\max\{1,\lvert b_r\rvert,\max_k\lvert a_{rk}\rvert\}$ and $B_k=10\max\{1,\bar u_k\}$ for a valid bound $\bar u_k$ of decision $k$, and flags the group if $\phi_g>10^{-5}$. A selector \ac{MILP} picks the most violated row; that row's violation is then maximized exactly at a polished point, and up to two retries exclude rows whose violation polishing removes. Rows implied by a variable bound of the candidate cannot be violated and are skipped. A further group measures the distance of binary decisions from $\{0,1\}$. Since all requirements of F1 and F2 are linear, S is exact for its direction within the box, up to solver tolerance. An S flag on a reference or on N1, N2 or N5 is treated as a defect of the rows and fixed before a run.
+
+\emph{Witnesses W.} Five reference optima under random objectives, with coefficient $U(-1,1)/\max\{1,\bar u_k\}$ per decision entry from a generator seeded by the instance hash and the witness index, are polished, cached and injected into the candidate as in \texttt{X\_r2c}. This gives the sub-checks \texttt{infeasible} and \texttt{cost}. Being a sample, W can miss allowed decisions that the candidate forbids.
+
+\texttt{X\_c2r} and S find decisions the candidate admits and the specification forbids, as left by omitted or weakened rows. \texttt{X\_r2c} and W find decisions the specification allows and the candidate forbids, as caused by over-tight constants, spurious rows or imposed integrality. Objective errors remain with the value comparison and the cost stages. On an oracle-faulty candidate, every probe flag counts toward detection. On an oracle-equivalent candidate, \texttt{X\_r2c} and W \texttt{infeasible} flags are \emph{region-only}, since \Cref{def:decision_eq} lets a correct candidate exclude reference optima. Value, \texttt{X\_c2r}, S and W \texttt{cost} flags there count as strict false alarms, which is conservative for S because a larger feasible region need not change any optimum. Control N3 (\Cref{prop:n3}) is the planned region-only case.
+
+\subsection{Miss Attribution}\label{sec:method_miss}
+
+For a faulty candidate and a probe instance on which the value comparison passes, the miss is \emph{exposed but value-blind} if X, S or W flags the instance, \emph{unresolved} if none flags and some probe is unresolved, and \emph{masked by the instance} otherwise. Because W samples, the measured masked share is an upper bound. \Cref{alg:refbased} summarizes the evaluation of one candidate on one suite.
+
+\begin{algorithm}[tbp]
+  \small
+  \DontPrintSemicolon
+  \KwIn{candidate $M$ with unit factor $\kappa_M$; cached reference results; suite $(\theta_1,\dots,\theta_{25})$ of one replicate and arm; budgets $\mathcal N=\{1,5,10,25\}$; probe cap $N_p=10$}
+  \KwOut{value flags $F[N]$; combined flags $F^{+}[N]$ for $N\le N_p$; miss category $m_i$ of each probed instance}
+  \For{$i\gets1$ \KwTo $25$}{
+    $(o_R,z_R,v_R)\gets$ cached reference result for $\theta_i$\;
+    $(o_M,\hat z_M,v)\gets$ solve $M$ on $\theta_i$ in the sandbox, then polish\;
+    $a_i\gets$ rules (a)--(d) of \Cref{def:oracle} \tcp*{\textsf{sep}, \textsf{pass}, \textsf{unres} or \textsf{cf}}
+    \uIf{$i\le N_p$ \textup{and} $a_i=\textsf{pass}$}{
+      $p^{\mathrm X}_i\gets$ inject $v$ into $R$ (\texttt{X\_c2r}) and $v_R$ into $M$ (\texttt{X\_r2c})\;
+      $p^{\mathrm S}_i\gets$ evaluate $\phi_g(M,\theta_i)$ of \eqref{eq:sep} for every requirement group $g$\;
+      $p^{\mathrm W}_i\gets$ inject the five cached witnesses of $\theta_i$ into $M$\;
+      $m_i\gets$ \textsf{exposed} if a probe flags, else \textsf{unres} if a probe is unresolved, else \textsf{masked}\;
+    }
+    \ElseIf{$i\le N_p$}{
+      $p^{\mathrm X}_i,p^{\mathrm S}_i,p^{\mathrm W}_i\gets$ \textsf{na} \tcp*{value-flagged, not probed}
+    }
+  }
+  \ForEach{$N\in\mathcal N$}{
+    $F[N]\gets$ \textsf{flag} if $a_i\in\{\textsf{sep},\textsf{cf}\}$ for some $i\le N$; else \textsf{unres} if some $a_i=\textsf{unres}$; else \textsf{pass}\;
+    \If{$N\le N_p$}{
+      $F^{+}[N]\gets F[N]$, raised to \textsf{flag} if a probe flags some $\theta_i$ with $i\le N$\;
+    }
+  }
+  \caption{Reference-based evaluation of one candidate on one suite (V2 on R, V3 on T)}
+  \label{alg:refbased}
+\end{algorithm}
+
+% ======================================================================
+\section{Reference-Free Validators}\label{sec:method_reffree}
+% ======================================================================
+
+V4 is \emph{black-box or specification-light}: it needs only the roles of the data fields, such as capacity or cost. V5 is \emph{reference-MILP-free but specification-grounded}: it needs a hand-written checker of the requirements, but no linearization or big-$M$ modeling. \TODO{report the authoring effort of the V5 checker and the S rows per specification, as D-005 requires (RT-3)} Both run on the suites, budgets and replicates of V2 and V3, share each polished base solve, and are paired by model, replicate and instance prefix. V6 needs only the specification and the code.
+
+\subsection{Metamorphic Relations (V4)}\label{sec:method_v4}
+
+Metamorphic testing checks relations between outputs for related inputs when the expected output is unknown \parencite{segura2016metamorphic}. V4 simplifies the sound relations of \textcite[\S\S\,3--4, Table~1]{li2026falsification}: it solves the candidate on $\theta$ and on a transformed instance $T(\theta)$, and each relation in \Cref{tab:relations} predicts how $\hat z'=\hat z_M(T(\theta))/\kappa_M$ relates to $\hat z=\hat z_M(\theta)/\kappa_M$. MR1 and MR2 also require equal proven statuses; MR3, MR4, MR5 and MR7 need a proven base optimum. All relations except MR1 and MR2 flag a non-optimal transformed solve, but an unbounded relaxation in MR5 is skipped as a trivial bound.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{2.4cm}L{6.6cm}L{2.5cm}L{2.2cm}@{}}
+    \toprule
+    \textbf{Relation} & \textbf{Transformation} & \textbf{Prediction} & \textbf{Runs on} \\
+    \midrule
+    MR1 relabel & reverse the labels of customers and facilities (F1) or items (F2), remapping every indexed parameter and both endpoints of every pair & $\hat z'\approx\hat z$ & all eight \\
+    MR2 cost scaling & multiply $f_j$ and $c_{ij}$ (F1) or $s_p$ and $h_p$ (F2) by 2.5 & $\hat z'\approx2.5\,\hat z$; base decisions stay optimal & all eight \\
+    MR3 capacity & multiply all $u_j$ or all $C_t$ by 1.5 & $\hat z'\lesssim\hat z$ & all eight \\
+    MR4 cost increase & add 1 to every cost coefficient & $\hat z'\gtrsim\hat z$ & all eight \\
+    MR5 \ac{LP} bound & relax the integrality of the candidate's own variables & $\hat z'\lesssim\hat z$ & all eight \\
+    MR6 zero demand & set every $d_{pt}=0$ and keep $I_{p0}$ & $\hat z'\approx0$ & F2, if $h_pI_{p0}=0$ for all $p$ \\
+    MR7 dominated option & F1: add a copy of a facility with the same capacity, minimum shipment and prerequisites but higher fixed and shipping costs; F2: add an item without demand or stock, with the capacity use and minimum lot of an existing item and higher setup and holding costs & $\hat z'\lesssim\hat z$ & all eight \\
+    \bottomrule
+  \end{tabular}
+  \caption{Metamorphic relations of V4. $\approx$ is the relation \eqref{eq:tol}, and $\lesssim$ and $\gtrsim$ are inequalities up to the same tolerance. In MR7 the limits $K$ and $S$ and the pair lists stay fixed.}
+  \label{tab:relations}
+\end{table}
+
+A relation runs on a specification only with a written argument that it holds on every admissible instance, since plausible relations can be false: more initial inventory can raise the cost in F2, because stock cannot be discarded, and lower demand can raise it in F1-b, because open facilities must ship a minimum. MR6 is therefore skipped in F1, whose schema requires positive demand, and in F2 whenever an item with positive holding cost starts with stock. A relation that flags a reference on its oracle pool is removed and reported. A model can satisfy every relation and still encode another problem; a candidate that wrongly drops integrality even satisfies MR5 with equality.
+
+\subsection{Procedural Solution Audit (V5)}\label{sec:method_v5}
+
+V5 audits the polished candidate optimum with a checker written in Python from the specification text. It checks decision names and index sets, binary values within $10^{-6}$ of $\{0,1\}$, non-negativity, and each requirement of \Cref{sec:bench_families} in its logical form, so that ``no setup, no production'' is evaluated on the values rather than through a big-$M$ row. It also requires $\hat z_M/\kappa_M\approx\gamma(\theta,v)$ and a minimizing objective, which catches a maximization that reports the true cost of its own solution. Proven infeasibility or unboundedness leaves nothing to audit and is recorded as a skip. V5 does not check optimality, so an over-restrictive candidate passes if its optimum meets every requirement at the correct cost. The checker may share a misreading with the reference and the rows of S and is therefore reviewed line by line against the specification. V5 is the pre-registered comparator of V6.
+
+\subsection{LLM Critic (V6)}\label{sec:method_v6}
+
+V6 is a simplified stand-in for \ac{LLM} auditors such as Opt-Verifier \parencite[\S\,4]{liu2026optverifier} and OptArgus \parencite[\S\S\,3--4]{li2026optargus}. The critic \texttt{claude-sonnet-5-5} is called through the Anthropic Message Batches \ac{API}\footnote{\url{https://platform.claude.com/docs/en/build-with-claude/batch-processing}; structured outputs: \url{https://platform.claude.com/docs/en/build-with-claude/structured-outputs}.} with single-turn requests, provider-default sampling, at most 8,192 output tokens and default adaptive thinking. It differs from both held-out generators (\Cref{sec:method_pilots}), which avoids exact-model self-evaluation, but shares a provider with one.
+
+The pre-registered system prompt, used verbatim, asks whether the code faithfully encodes the specification under decision equivalence. It allows alternative optimal decisions, instructs the critic not to flag the reformulation kinds N1--N5, and lists the classes A1--E3 of \Cref{tab:taxonomy} for the root cause. The user message is a \ac{JSON} object with four fields: specification text, data schema with decision keys, sanitized code and declared unit factor. It carries no candidate identity, reference code, oracle label, instance or solver output. Structured output forces exactly three fields: \texttt{verdict} (\texttt{correct} or \texttt{faulty}), \texttt{primary\_class} (\texttt{none} or a class ID) and \texttt{rationale}. The system prompt is marked for prompt caching.
+
+Each candidate receives five independent requests whose IDs derive from a hash and carry no label. A vote is valid if the response ended normally and parses to the schema, with \texttt{none} exactly for \texttt{correct} and a non-empty rationale. A verdict needs at least three of five valid votes; otherwise the candidate is unresolved, and invalid votes are reported. The localized class is the most frequent class among valid faulty votes, and a tie leaves localization unresolved. Every flag on a reference or control, N3 included, is a false alarm.
+
+Because a mutant built as reference plus edit would reveal its origin, each controlled model is exported as a standalone module of its active formulation, with rows renamed \texttt{row\_0}, \texttt{row\_1} and so on. A sanitizer rewrites every source through its \ac{AST}, removing comments and docstrings, neutralizing hint tokens such as \texttt{mutant}, \texttt{control}, \texttt{wrong} or class IDs in strings, and consistently renaming identifiers that contain them. Tests confirm that all 147 controlled exports, 106 mutants and 41 references and controls, contain no hint token and reproduce the registered models on nominal data; \ac{LLM}-generated sources are checked by SHA-256 hash against the artifacts that passed V0. The cohort comprises these 147 models and the V0-passing held-out candidates, within a budget of 1,375 requests.
+
+% ======================================================================
+\section{Sandboxed LLM Generation Cohort and Labeling Protocol}\label{sec:method_llm}
+% ======================================================================
+
+\subsection{Execution Sandbox}\label{sec:method_sandbox}
+
+All candidates, including mutants and controls, run in a persistent worker process. A generated file first passes a static \ac{AST} check that rejects relative imports, imports outside 18 listed modules such as \texttt{pyomo} and \texttt{numpy}, dynamic code such as \texttt{eval} and \texttt{exec}, and file-writing and process calls. The worker is an isolated Python interpreter with a minimal environment. It caps data and address space at 2,048\,MiB, disables the socket functions, and installs an audit hook that denies process creation, file removal and writing. Some macOS releases reject the memory caps, so the parent also samples the worker's \ac{RSS} every 0.5\,s and kills it above the cap. Results return as length-prefixed \ac{JSON} messages, never as pickled objects. Each request has a wall-clock deadline of the 5\,s build limit plus 5\,s per possible solve plus 2\,s grace, 22\,s for a polished solve. A timeout, crash or memory breach kills the worker and records \texttt{CONTRACT\_FAIL}. These process-level safeguards are not a security boundary, since Python-level policies cannot isolate hostile native code.
+
+\subsection{Pilots and Protocol Freeze}\label{sec:method_pilots}
+
+Two pilots of 16 candidates, one per specification and generator, fixed the generation protocol. Pilot~v1 used prompt~v1, which gives the registered specification text, the applicable data fields, the decision names with index sets and the module requirements, with \texttt{claude-sonnet-5-5} and \texttt{gemini-3.5-flash-lite}. Eleven candidates passed V0; all five failures returned flat instead of nested decision mappings. Prompt~v2 adds a four-line example of the nested return structure that shows the interface only, with no constraint or objective. Pilot~v2 combined it with \texttt{claude-haiku-5-5} at provider-default sampling and \texttt{gemini-3.5-flash-lite} at temperature~0.7, and 15 candidates passed V0. Prompt and generator changed together, so the pilots isolate no prompt effect. Pilot~v2 also introduced the directional reporting of \texttt{X\_c2r} and \texttt{X\_r2c}. Its two confirmed faults project to 16 faults among 128 candidates, below the 25 of kill criterion K3, so the contingency below was frozen with protocol-v1 before the held-out run.
+
+\subsection{Held-Out Cohort}\label{sec:method_cohort}
+
+The held-out cohort has 8 specifications $\times$ 2 generators $\times$ 8 samples $=128$ candidates, generated with prompt~v2 and the pilot~v2 settings in a separate split that names every artifact and cache path. Each request is logged with its parameters and raw response (\Cref{sec:method_repro}), and each extracted module is stored with its SHA-256 hash. V0 runs first, on the nominal instance of replicate~0, and classifies failures as syntax or extraction, contract or index, sandbox, runtime, timeout or non-optimal status. Candidates that pass are swept over their oracle pool, extended by 20 R instances for F1-base and F1-c, and evaluated by V1--V5 and the probes like the mutants. With fewer than 25 oracle-faulty candidates, natural-fault rates are reported only pooled, as counts $k/n$ with Wilson 95\% \acp{CI}, stated denominators and V0 failures and unresolved cases apart; per-class coverage then rests on the 106 mutants. Generators and allocation stay fixed once outcomes are seen.
+
+\subsection{Manual Labels}\label{sec:method_labels}
+
+Every V0-passing oracle-faulty candidate is read by hand and labeled as in \Cref{sec:bench_labels}, with one primary class and secondary tags; oracle labels are not copied into the label file. Oracle-equivalent candidates keep their provisional label until read. One rater labels all candidates. For the consistency check, a seeded uniform draw selected four of the twelve oracle-faulty candidates (\Cref{sec:results_v0}), more than the 20\% planned. Their first labels are due on 1~January~2027 and their blind relabels, without sight of the first labels, by 15~January~2027.
+
+% ======================================================================
+\section{Statistical Analysis and Reproducibility Protocol}\label{sec:method_stats}
+% ======================================================================
+
+\subsection{Metrics and Reporting}\label{sec:method_metrics}
+
+The unit of analysis is a candidate model, with results stratified by specification. The detection rate $\mathrm{DR}(v,c,N)$ is the share of faulty candidates of class $c$ flagged by validator $v$ at budget $N$. Descriptive cells count dependent pairs of faulty candidate and replicate; paired tests use one outcome per model, flagged if any of the four replicates flags. The \emph{blind share} is the share of faulty candidates that V1 does not flag. Tables keep apart raw alerts, confirmed decision errors, region-only discrepancies, formulation quality (relaxation gap and nodes for N1 and N2) and unresolved results, and report false alarms per kind of control as counts $k/n$, never pooled. Further metrics are precision and recall on the \ac{LLM}-generated candidates, localization for V5 and V6, and cost in solver calls, time, tokens and list price.
+
+\subsection{Pre-Registered Comparisons}\label{sec:method_tests}
+
+Inferential tests run only on five comparisons registered in protocol-v1: \TODO{cite McNemar (1947), Holm (1979) and Wilson (1927) once the entries are verified; not yet in bibtex.bib}
+\begin{enumerate}[label=(\arabic*)]
+  \item V3 against V2 at $N=10$, on faulty mutants that V1 does not flag (H2b);
+  \item V5 against V4 on the targeted arm at $N=5$, on the mutants of B2 and D1--D4 (SQ3);
+  \item V6 against V5 on the targeted arm at $N=10$, detection on the 106 mutants (SQ4);
+  \item the same pair for false alarms on the 33 controls N1--N5 (SQ4);
+  \item V3 with X, S and W against V3 alone at $N=10$, on faulty mutants that V1 does not flag (H2c).
+\end{enumerate}
+Each uses the exact two-sided McNemar test on the discordant pairs $b$ and $c$, $p=\min\{1,2\sum_{i=0}^{\min\{b,c\}}\binom{b+c}{i}2^{-(b+c)}\}$, excluding and counting pairs with an unresolved or missing side. The five $p$-values are Holm--Bonferroni adjusted, $\tilde p_{(i)}=\min\{1,\max_{j\le i}(6-j)\,p_{(j)}\}$ for $p_{(1)}\le\dots\le p_{(5)}$. \TODO{protocol-v1 fixes no family-wise level $\alpha$; decide whether adjusted $p$-values are reported without a threshold} Mutants of one specification share text, reference and template and are not independent, so every test carries this statement and its conclusions are limited to the benchmark. Other comparisons, such as V5 against V4 at $N=10$, are exploratory. Per-class cells of about six or seven mutants are reported as $k/n$ with Wilson 95\% \acp{CI} and no $p$-values, and natural-fault counts below five are pooled to the groups A--E.
+
+\subsection{Probe Cost and Cost-Effectiveness}\label{sec:method_h2c}
+
+H2c is measured by three quantities of V3 with X, S and W over V3 alone at $N=10$, paired by specification, candidate and replicate: incremental detection in suites and models; added flags per kind of control, split into strict and region-only; and added solver calls and wall-clock time. For cost-effectiveness, each validator, budget and cascade, such as V3 combined with W or V5 with V6, becomes a row of solver calls, latency, \ac{LLM} cost, recall and false-alarm rate per kind of control. A row lies on the Pareto frontier unless another row of the same cohort and denominator is at least as good on every measure and better on one; rows with incomplete measures are not ranked.
+
+\subsection{Reproducibility}\label{sec:method_repro}
+
+The implementation uses Python with Pyomo, HiGHS, NumPy, Hypothesis and pytest (\Cref{sec:bench_contract}). Seeds are fixed, instance sets are hashed and versioned, and every run starts from a versioned YAML configuration whose truncated SHA-256 hash enters all outputs. Raw outputs are \ac{JSONL} archives with one record per solve and per \ac{LLM} call, including model ID, requested and applied temperature, prompt hash, full response, token counts, latency and list-price cost; archives and caches stay outside version control, compact summaries inside. Every table and figure regenerates by offline replay from the cached references and archives, without solver or \ac{LLM} calls. At gate G4, the replay reproduced the critic and statistical summaries byte for byte.
