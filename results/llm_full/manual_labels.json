@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "instructions": "Fill labels after manual review. Classes must follow D-004. Do not copy oracle labels into this file.",
+  "labels": [
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_03",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_05",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_07",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_08",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-c/sample_04",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-c/sample_06",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_01",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_03",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_04",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_05",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_06",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_07",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    }
+  ]
+}

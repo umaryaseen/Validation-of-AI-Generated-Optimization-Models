@@ -24,3 +24,8 @@ results/**/*.jsonl
 results/**/*cache*.json
 results/**/cache/
 results/llm_candidates/
+results/llm_full/faulty_inspection.md
+results/v6_critic/.batch.lock
+results/v6_critic/batch_state.json
+results/v6_critic/id_manifest.json
+results/v6_critic/smoke/

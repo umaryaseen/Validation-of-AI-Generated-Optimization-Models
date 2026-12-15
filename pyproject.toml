@@ -26,5 +26,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 markers = ["slow: G2 process-pool sweep over all oracle pools (about 10 min on 8 CPUs); deselect with -m 'not slow'"]

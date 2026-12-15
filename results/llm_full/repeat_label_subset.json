@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "seed": 15012027,
+  "selection_rule": "Uniform sample without replacement from 12 candidates",
+  "subset_size": 4,
+  "candidate_ids": [
+    "full/anthropic/F2-a/sample_03",
+    "full/anthropic/F2-a/sample_07",
+    "full/anthropic/F2-a/sample_08",
+    "full/gemini/F2-a/sample_07"
+  ],
+  "repeat_labels": [
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_03",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_07",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/anthropic/F2-a/sample_08",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    },
+    {
+      "candidate_id": "full/gemini/F2-a/sample_07",
+      "primary_class": null,
+      "secondary_classes": [],
+      "review_notes": null
+    }
+  ]
+}

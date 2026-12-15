@@ -1,0 +1,7779 @@
+{
+  "confirmatory_family": "D-005's five pre-registered comparisons",
+  "confirmatory_tests": [
+    {
+      "b": 1,
+      "c": 0,
+      "discordant_pairs": 1,
+      "effect_rate_difference_a_minus_b": 0.07692307692307693,
+      "eligible_n": 13,
+      "exact_p": 1.0,
+      "excluded_unresolved_or_missing": 0,
+      "family": "D005-1",
+      "holm_adjusted_p": 1.0,
+      "n_pairs": 13,
+      "name": "V3@10 vs V2@10, V1-pass faulty mutants",
+      "scope": "controlled mutants",
+      "shared_spec_dependence_note": "Mutants from one specification share specification, template, and reference. Treat paired-test inference as benchmark-specific."
+    },
+    {
+      "b": 13,
+      "c": 2,
+      "discordant_pairs": 15,
+      "effect_rate_difference_a_minus_b": 0.4583333333333333,
+      "eligible_n": 26,
+      "exact_p": 0.00738525390625,
+      "excluded_unresolved_or_missing": 2,
+      "family": "D005-2",
+      "holm_adjusted_p": 0.029541015625,
+      "n_pairs": 24,
+      "name": "V5@T@5 vs V4@T@5, B2 and D1-D4",
+      "scope": "controlled mutants",
+      "shared_spec_dependence_note": "Mutants from one specification share specification, template, and reference. Treat paired-test inference as benchmark-specific."
+    },
+    {
+      "b": 15,
+      "c": 0,
+      "discordant_pairs": 15,
+      "effect_rate_difference_a_minus_b": 0.1485148514851485,
+      "eligible_n": 106,
+      "exact_p": 6.103515625e-05,
+      "excluded_unresolved_or_missing": 5,
+      "family": "D005-3",
+      "holm_adjusted_p": 0.00030517578125,
+      "n_pairs": 101,
+      "name": "V6 vs V5@T@10 detection",
+      "scope": "106 controlled faulty mutants",
+      "shared_spec_dependence_note": "Mutants from one specification share specification, template, and reference. Treat paired-test inference as benchmark-specific."
+    },
+    {
+      "b": 0,
+      "c": 0,
+      "discordant_pairs": 0,
+      "effect_rate_difference_a_minus_b": 0.0,
+      "eligible_n": 33,
+      "exact_p": 1.0,
+      "excluded_unresolved_or_missing": 0,
+      "family": "D005-4",
+      "holm_adjusted_p": 1.0,
+      "n_pairs": 33,
+      "name": "V6 vs V5@T@10 false alarms, pooled N1-N5 controls",
+      "scope": "N1-N5 controls",
+      "shared_spec_dependence_note": "Mutants from one specification share specification, template, and reference. Treat paired-test inference as benchmark-specific."
+    },
+    {
+      "b": 1,
+      "c": 0,
+      "discordant_pairs": 1,
+      "effect_rate_difference_a_minus_b": 0.07692307692307693,
+      "eligible_n": 13,
+      "exact_p": 1.0,
+      "excluded_unresolved_or_missing": 0,
+      "family": "D005-5",
+      "holm_adjusted_p": 1.0,
+      "n_pairs": 13,
+      "name": "V3+XSW@10 vs V3@10, V1-pass faulty mutants",
+      "scope": "controlled mutants",
+      "shared_spec_dependence_note": "Mutants from one specification share specification, template, and reference. Treat paired-test inference as benchmark-specific."
+    }
+  ],
+  "control_false_alarm_comparisons": [
+    {
+      "control": "N1",
+      "effect_rate_difference_v6_minus_v5": 0.0,
+      "n": 8,
+      "v5_only": 0,
+      "v6_only": 0
+    },
+    {
+      "control": "N2",
+      "effect_rate_difference_v6_minus_v5": 0.0,
+      "n": 8,
+      "v5_only": 0,
+      "v6_only": 0
+    },
+    {
+      "control": "N3",
+      "effect_rate_difference_v6_minus_v5": 0.0,
+      "n": 1,
+      "v5_only": 0,
+      "v6_only": 0
+    },
+    {
+      "control": "N4",
+      "effect_rate_difference_v6_minus_v5": 0.0,
+      "n": 8,
+      "v5_only": 0,
+      "v6_only": 0
+    },
+    {
+      "control": "N5",
+      "effect_rate_difference_v6_minus_v5": 0.0,
+      "n": 8,
+      "v5_only": 0,
+      "v6_only": 0
+    }
+  ],
+  "descriptive_control_false_alarm_rates": {
+    "V0@1": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V1@1": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2+X@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2+XSW@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 1,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2@1": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2@25": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V2@5": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3 + W (OR)@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 1,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3+X@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 1,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3+XSW@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 1,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3@1": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3@25": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V3@5": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V4@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V4@5": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V5 + V6 (OR gate)": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V5@10": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V5@5": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "region_only": 0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    },
+    "V6": {
+      "N1": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N2": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N3": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "N4": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "N5": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "REF": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      }
+    }
+  },
+  "exploratory_comparisons": [
+    {
+      "b": 11,
+      "c": 0,
+      "discordant_pairs": 11,
+      "effect_rate_difference_a_minus_b": 0.10377358490566038,
+      "exact_p": 0.0009765625,
+      "family": "exploratory",
+      "n_pairs": 106,
+      "name": "V2@5 vs V1",
+      "scope": "controlled mutants"
+    },
+    {
+      "b": 0,
+      "c": 0,
+      "discordant_pairs": 0,
+      "effect_rate_difference_a_minus_b": 0.0,
+      "exact_p": 1.0,
+      "family": "exploratory",
+      "n_pairs": 106,
+      "name": "V3@5 vs V2@5",
+      "scope": "controlled mutants"
+    },
+    {
+      "b": 0,
+      "c": 0,
+      "effect_rate_difference_a_minus_b": 0.0,
+      "exact_p": null,
+      "excluded_unresolved_or_missing": 0,
+      "family": "descriptive only",
+      "n_pairs": 12,
+      "name": "V3@5 vs V2@5, V0-passing faulty LLM candidates",
+      "note": "No p-value is reported for the sparse natural-fault cohort.",
+      "scope": "natural LLM candidates, sparse cohort"
+    },
+    {
+      "b": 13,
+      "c": 2,
+      "discordant_pairs": 15,
+      "effect_rate_difference_a_minus_b": 0.4583333333333333,
+      "exact_p": 0.00738525390625,
+      "family": "exploratory",
+      "n_pairs": 24,
+      "name": "V5@T@10 vs V4@T@10, B2 and D1-D4",
+      "scope": "controlled mutants"
+    }
+  ],
+  "h2c": {
+    "budget": 10,
+    "control_candidate_flags": {
+      "N1": {
+        "n_candidates": 8,
+        "region_only_flagged_candidates": 0,
+        "strict_false_alarm_candidates": 0
+      },
+      "N2": {
+        "n_candidates": 8,
+        "region_only_flagged_candidates": 0,
+        "strict_false_alarm_candidates": 0
+      },
+      "N3": {
+        "n_candidates": 1,
+        "region_only_flagged_candidates": 1,
+        "strict_false_alarm_candidates": 0
+      },
+      "N4": {
+        "n_candidates": 8,
+        "region_only_flagged_candidates": 0,
+        "strict_false_alarm_candidates": 0
+      },
+      "N5": {
+        "n_candidates": 8,
+        "region_only_flagged_candidates": 0,
+        "strict_false_alarm_candidates": 0
+      },
+      "REF": {
+        "n_candidates": 8,
+        "region_only_flagged_candidates": 0,
+        "strict_false_alarm_candidates": 0
+      }
+    },
+    "control_flags": {
+      "N1": {
+        "n_pairs": 32,
+        "region_only_flags": 0,
+        "strict_false_alarms": 0
+      },
+      "N2": {
+        "n_pairs": 32,
+        "region_only_flags": 0,
+        "strict_false_alarms": 0
+      },
+      "N3": {
+        "n_pairs": 4,
+        "region_only_flags": 4,
+        "strict_false_alarms": 0
+      },
+      "N4": {
+        "n_pairs": 32,
+        "region_only_flags": 0,
+        "strict_false_alarms": 0
+      },
+      "N5": {
+        "n_pairs": 32,
+        "region_only_flags": 0,
+        "strict_false_alarms": 0
+      },
+      "REF": {
+        "n_pairs": 32,
+        "region_only_flags": 0,
+        "strict_false_alarms": 0
+      }
+    },
+    "faulty_detection": {
+      "incremental_detection": 7,
+      "incremental_detection_candidates": 1,
+      "lost_detections": 0,
+      "n_candidates": 106,
+      "n_pairs": 424,
+      "v3_detected": 415,
+      "v3_detected_candidates": 105,
+      "v3_rate": 0.9787735849056604,
+      "v3_xsw_detected": 422,
+      "v3_xsw_detected_candidates": 106,
+      "v3_xsw_rate": 0.9952830188679245
+    },
+    "incremental_flagged_suites": 11,
+    "lost_flagged_suites": 0,
+    "paired_suite_count": 588,
+    "pairing": "(spec_id, candidate_id, replicate)",
+    "solver_overhead": {
+      "added_solver_calls": 39789,
+      "added_wall_seconds": 2785.9498637958313,
+      "mean_added_calls_per_pair": 67.66836734693878,
+      "mean_added_wall_seconds_per_pair": 4.73800997244189,
+      "v3_solver_calls": 11760,
+      "v3_wall_seconds": 1610.7665192701388,
+      "v3_xsw_solver_calls": 51549,
+      "v3_xsw_wall_seconds": 4396.71638306597
+    }
+  },
+  "inference_note": "Exact paired McNemar tests use model-level outcomes aggregated as any detection across registered replicates. Models sharing a specification are dependent, so results are benchmark-specific.",
+  "input_status": {
+    "g2": true,
+    "llm_full": true,
+    "ref_free": true,
+    "v6": true
+  },
+  "natural_llm": {
+    "candidate_level_rates": {
+      "equivalent": {
+        "region:S@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:S@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:S@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:S@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:S@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:S@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V0@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V0@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V0@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V0@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V1@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2+X@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2+X@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2+X@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2+XSW@1": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V2+XSW@10": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V2+XSW@5": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V2@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V2@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V3+X@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V3+X@10": {
+          "eligible_n": 101,
+          "k": 31,
+          "n": 101,
+          "rate": 0.3069306930693069,
+          "unresolved": 0,
+          "wilson95": [
+            0.2254362719999442,
+            0.4025734825504953
+          ]
+        },
+        "region:V3+X@5": {
+          "eligible_n": 101,
+          "k": 29,
+          "n": 101,
+          "rate": 0.2871287128712871,
+          "unresolved": 0,
+          "wilson95": [
+            0.2079764185547036,
+            0.3818804903086015
+          ]
+        },
+        "region:V3+XSW@1": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V3+XSW@10": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V3+XSW@5": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:V3@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V3@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V3@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V3@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@R@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@T@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V4@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@R@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@T@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:V5@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:W@R@1": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:W@R@10": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:W@R@5": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:W@T@1": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:W@T@10": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:W@T@5": {
+          "eligible_n": 101,
+          "k": 37,
+          "n": 101,
+          "rate": 0.36633663366336633,
+          "unresolved": 0,
+          "wilson95": [
+            0.27887869515192887,
+            0.46358959645991393
+          ]
+        },
+        "region:X_c2r@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_c2r@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_c2r@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_c2r@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_c2r@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_c2r@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_r2c@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_r2c@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_r2c@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_r2c@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "region:X_r2c@T@10": {
+          "eligible_n": 101,
+          "k": 31,
+          "n": 101,
+          "rate": 0.3069306930693069,
+          "unresolved": 0,
+          "wilson95": [
+            0.2254362719999442,
+            0.4025734825504953
+          ]
+        },
+        "region:X_r2c@T@5": {
+          "eligible_n": 101,
+          "k": 29,
+          "n": 101,
+          "rate": 0.2871287128712871,
+          "unresolved": 0,
+          "wilson95": [
+            0.2079764185547036,
+            0.3818804903086015
+          ]
+        },
+        "strict:S@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:S@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:S@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:S@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:S@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:S@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V0@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V0@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V0@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V0@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V1@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+X@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+X@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+X@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+XSW@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+XSW@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2+XSW@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V2@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+X@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+X@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+X@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+XSW@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+XSW@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3+XSW@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V3@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@R@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@T@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V4@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@R@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@T@25": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:V5@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:W@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_c2r@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@R@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@R@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@R@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@T@1": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@T@10": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        },
+        "strict:X_r2c@T@5": {
+          "eligible_n": 101,
+          "k": 0,
+          "n": 101,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.03664064639985608
+          ]
+        }
+      },
+      "faulty": {
+        "region:S@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:S@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:S@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:S@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:S@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:S@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V0@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V0@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V0@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V0@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V1@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+X@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+X@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+X@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+XSW@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+XSW@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2+XSW@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V2@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+X@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+X@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+X@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+XSW@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+XSW@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3+XSW@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V3@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@R@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@T@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V4@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "unresolved": 2,
+          "wilson95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "region:V5@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@R@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "unresolved": 2,
+          "wilson95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "region:V5@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@T@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:V5@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:W@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_c2r@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "region:X_r2c@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:S@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V0@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V0@10": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V0@25": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V0@5": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V1@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V2+X@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V2+X@10": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V2+X@5": {
+          "eligible_n": 12,
+          "k": 6,
+          "n": 12,
+          "rate": 0.5,
+          "unresolved": 0,
+          "wilson95": [
+            0.2537815976337061,
+            0.7462184023662939
+          ]
+        },
+        "strict:V2+XSW@1": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V2+XSW@10": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V2+XSW@5": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V2@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V2@10": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V2@25": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V2@5": {
+          "eligible_n": 12,
+          "k": 6,
+          "n": 12,
+          "rate": 0.5,
+          "unresolved": 0,
+          "wilson95": [
+            0.2537815976337061,
+            0.7462184023662939
+          ]
+        },
+        "strict:V3+X@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V3+X@10": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V3+X@5": {
+          "eligible_n": 12,
+          "k": 6,
+          "n": 12,
+          "rate": 0.5,
+          "unresolved": 0,
+          "wilson95": [
+            0.2537815976337061,
+            0.7462184023662939
+          ]
+        },
+        "strict:V3+XSW@1": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V3+XSW@10": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V3+XSW@5": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:V3@1": {
+          "eligible_n": 12,
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666,
+          "unresolved": 0,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "strict:V3@10": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V3@25": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:V3@5": {
+          "eligible_n": 12,
+          "k": 6,
+          "n": 12,
+          "rate": 0.5,
+          "unresolved": 0,
+          "wilson95": [
+            0.2537815976337061,
+            0.7462184023662939
+          ]
+        },
+        "strict:V4@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@R@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@T@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V4@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "unresolved": 2,
+          "wilson95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "strict:V5@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@R@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "unresolved": 2,
+          "wilson95": [
+            0.0,
+            0.2775327998628892
+          ]
+        },
+        "strict:V5@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@T@25": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:V5@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:W@R@1": {
+          "eligible_n": 12,
+          "k": 10,
+          "n": 12,
+          "rate": 0.8333333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "strict:W@R@10": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:W@R@5": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:W@T@1": {
+          "eligible_n": 12,
+          "k": 10,
+          "n": 12,
+          "rate": 0.8333333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "strict:W@T@10": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:W@T@5": {
+          "eligible_n": 12,
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "strict:X_c2r@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_c2r@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_c2r@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_c2r@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_c2r@T@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_c2r@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_r2c@R@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_r2c@R@10": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_r2c@R@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_r2c@T@1": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "strict:X_r2c@T@10": {
+          "eligible_n": 12,
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334,
+          "unresolved": 0,
+          "wilson95": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "strict:X_r2c@T@5": {
+          "eligible_n": 12,
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        }
+      }
+    },
+    "equivalent_v0_passing": 101,
+    "oracle_faulty_v0_passing": 12,
+    "unresolved": 0,
+    "v0_failures": 15
+  },
+  "pareto": [
+    {
+      "budget": 1,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 17,
+      "eligible_n": 106,
+      "latency_s": 44.8622582583921,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.16037735849056603,
+      "solver_calls": 424,
+      "unresolved": 0,
+      "validator": "V0"
+    },
+    {
+      "budget": 1,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 93,
+      "eligible_n": 106,
+      "latency_s": 111.94890860177111,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.8773584905660378,
+      "solver_calls": 848,
+      "unresolved": 0,
+      "validator": "V1"
+    },
+    {
+      "budget": 1,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 101,
+      "eligible_n": 106,
+      "latency_s": 143.88476526970044,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9528301886792453,
+      "solver_calls": 848,
+      "unresolved": 0,
+      "validator": "V2"
+    },
+    {
+      "budget": 5,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 104,
+      "eligible_n": 106,
+      "latency_s": 651.2888110583881,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9811320754716981,
+      "solver_calls": 4240,
+      "unresolved": 0,
+      "validator": "V2"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 104,
+      "eligible_n": 106,
+      "latency_s": 1291.5241027990705,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9811320754716981,
+      "solver_calls": 8480,
+      "unresolved": 0,
+      "validator": "V2"
+    },
+    {
+      "budget": 25,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": 3194.702987063909,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 21200,
+      "unresolved": 0,
+      "validator": "V2"
+    },
+    {
+      "budget": 1,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 99,
+      "eligible_n": 106,
+      "latency_s": 132.02713355253218,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9339622641509434,
+      "solver_calls": 848,
+      "unresolved": 0,
+      "validator": "V3"
+    },
+    {
+      "budget": 5,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 104,
+      "eligible_n": 106,
+      "latency_s": 585.1656085996656,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9811320754716981,
+      "solver_calls": 4240,
+      "unresolved": 0,
+      "validator": "V3"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 105,
+      "eligible_n": 106,
+      "latency_s": 1122.605581347074,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9905660377358491,
+      "solver_calls": 8480,
+      "unresolved": 0,
+      "validator": "V3"
+    },
+    {
+      "budget": 25,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": 2894.863111743529,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 21200,
+      "unresolved": 0,
+      "validator": "V3"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 104,
+      "eligible_n": 106,
+      "latency_s": 1399.3385142099578,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9811320754716981,
+      "solver_calls": 10710,
+      "unresolved": 0,
+      "validator": "V2+X"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": 2176.3722790167085,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 1,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 21299,
+      "unresolved": 0,
+      "validator": "V2+XSW"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": 1223.0878830443835,
+      "n": 106,
+      "pareto_frontier": true,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 1,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 10662,
+      "unresolved": 0,
+      "validator": "V3+X"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": 1925.3848277514335,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 1,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 20899,
+      "unresolved": 0,
+      "validator": "V3+XSW"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 105,
+      "eligible_n": 106,
+      "latency_s": 1531.6904797239695,
+      "n": 106,
+      "note": "W runs on its recorded value-pass instance gate. Model-level outcome is any V3 or W flag.",
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 1,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.9905660377358491,
+      "solver_calls": 15139,
+      "unresolved": 0,
+      "validator": "V3 + W (OR)"
+    },
+    {
+      "budget": 5,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 32,
+      "eligible_n": 106,
+      "latency_s": 706.7994747938355,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.3018867924528302,
+      "solver_calls": 17968,
+      "unresolved": 0,
+      "validator": "V4"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 33,
+      "eligible_n": 106,
+      "latency_s": 1395.1623642117484,
+      "n": 106,
+      "pareto_frontier": false,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.3113207547169811,
+      "solver_calls": 35995,
+      "unresolved": 0,
+      "validator": "V4"
+    },
+    {
+      "budget": 5,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 86,
+      "eligible_n": 106,
+      "latency_s": 127.69795388827333,
+      "n": 100,
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.86,
+      "solver_calls": 3881,
+      "unresolved": 6,
+      "validator": "V5"
+    },
+    {
+      "budget": 10,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.0,
+      "detected": 86,
+      "eligible_n": 106,
+      "latency_s": 252.2822051756084,
+      "n": 101,
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "region_only": 0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 0.8514851485148515,
+      "solver_calls": 7775,
+      "unresolved": 5,
+      "validator": "V5"
+    },
+    {
+      "budget": null,
+      "cohort": "controlled mutants",
+      "cost_usd": 1.4161922,
+      "detected": 106,
+      "eligible_n": 106,
+      "latency_s": null,
+      "n": 106,
+      "note": "Per-model API usage priced at the batch list rates.",
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 0,
+      "unresolved": 0,
+      "v6_api_requests": 530,
+      "validator": "V6"
+    },
+    {
+      "budget": null,
+      "cohort": "controlled mutants",
+      "cost_usd": 0.2195357,
+      "detected": 101,
+      "eligible_n": 106,
+      "latency_s": null,
+      "n": 101,
+      "note": "Routed API cost estimated from the observed V6 usage of V5 passes.",
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {
+        "N1": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N2": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N3": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "N4": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "N5": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        },
+        "REF": {
+          "k": 0,
+          "n": 8,
+          "rate": 0.0,
+          "unresolved": 0,
+          "wilson95": [
+            0.0,
+            0.32440756488388023
+          ]
+        }
+      },
+      "recall": 1.0,
+      "solver_calls": 7775,
+      "unresolved": 5,
+      "v6_api_requests": 75,
+      "validator": "V5 + V6 (OR gate)"
+    },
+    {
+      "budget": null,
+      "cohort": "faulty LLM candidates",
+      "cost_usd": 0.356958,
+      "detected": 12,
+      "eligible_n": 12,
+      "equivalent_false_alarms": {
+        "k": 0,
+        "n": 101,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.03664064639985608
+        ]
+      },
+      "latency_s": null,
+      "n": 12,
+      "note": "Per-model API usage priced at the batch list rates.",
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {},
+      "recall": 1.0,
+      "solver_calls": 0,
+      "unresolved": 0,
+      "v6_api_requests": 60,
+      "validator": "V6"
+    },
+    {
+      "budget": null,
+      "cohort": "faulty LLM candidates",
+      "cost_usd": 0.356958,
+      "detected": 12,
+      "eligible_n": 12,
+      "equivalent_false_alarms": {
+        "k": 0,
+        "n": 101,
+        "rate": 0.0,
+        "unresolved": 0,
+        "wilson95": [
+          0.0,
+          0.03664064639985608
+        ]
+      },
+      "latency_s": null,
+      "n": 12,
+      "note": "Routed API cost estimated from the observed V6 usage of V5 passes.",
+      "pareto_frontier": null,
+      "per_control_false_alarm_rates": {},
+      "recall": 1.0,
+      "solver_calls": 930,
+      "unresolved": 0,
+      "v6_api_requests": 60,
+      "validator": "V5 + V6 (OR gate)"
+    }
+  ],
+  "protocol": "D-005 protocol-v1",
+  "reference_false_alarm_comparison": {
+    "n": 8,
+    "v5_flagged": 0,
+    "v6_flagged": 0
+  },
+  "source_costs": {
+    "mutants": {
+      "F1-a/A1": {
+        "seconds": 57.2,
+        "solver_calls": {
+          "candidate": 454,
+          "injection": 82,
+          "probe_candidate_side": 459,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/A3": {
+        "seconds": 128.8,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 160,
+          "probe_candidate_side": 733,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/B1_impl": {
+        "seconds": 131.4,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 218,
+          "probe_candidate_side": 854,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/B2_link": {
+        "seconds": 42.8,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 10,
+          "probe_candidate_side": 53,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/C3_pair": {
+        "seconds": 91.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 189,
+          "probe_candidate_side": 729,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/D1_rev": {
+        "seconds": 75.4,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 136,
+          "probe_candidate_side": 509,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/D1_two": {
+        "seconds": 103.1,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 207,
+          "probe_candidate_side": 740,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/D2": {
+        "seconds": 47.2,
+        "solver_calls": {
+          "candidate": 883,
+          "injection": 11,
+          "probe_candidate_side": 20,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/D3_excl": {
+        "seconds": 73.5,
+        "solver_calls": {
+          "candidate": 836,
+          "injection": 94,
+          "probe_candidate_side": 358,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/E1": {
+        "seconds": 39.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 10,
+          "probe_candidate_side": 47,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/E2_pair": {
+        "seconds": 104.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 151,
+          "probe_candidate_side": 648,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/E3": {
+        "seconds": 50.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/N1": {
+        "seconds": 164.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1340,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/N2": {
+        "seconds": 145.9,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1260,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/N4": {
+        "seconds": 159.1,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1260,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/N5": {
+        "seconds": 175.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1260,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-a/REF": {
+        "seconds": 160.4,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1260,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/A1": {
+        "seconds": 58.9,
+        "solver_calls": {
+          "candidate": 454,
+          "injection": 93,
+          "probe_candidate_side": 446,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/A2": {
+        "seconds": 50.1,
+        "solver_calls": {
+          "candidate": 580,
+          "injection": 62,
+          "probe_candidate_side": 131,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/A3": {
+        "seconds": 126.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 169,
+          "probe_candidate_side": 888,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/B1_card": {
+        "seconds": 142.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 290,
+          "probe_candidate_side": 1190,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/B1_min": {
+        "seconds": 144.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 319,
+          "probe_candidate_side": 1478,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/B2_link": {
+        "seconds": 37.9,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 3,
+          "probe_candidate_side": 19,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/C1_card": {
+        "seconds": 71.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 133,
+          "probe_candidate_side": 381,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/C1_min": {
+        "seconds": 14.5,
+        "solver_calls": {
+          "candidate": 454,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/C2_minrot": {
+        "seconds": 182.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 316,
+          "probe_candidate_side": 1415,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/C3_agg": {
+        "seconds": 75.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 92,
+          "probe_candidate_side": 463,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/D2": {
+        "seconds": 44.9,
+        "solver_calls": {
+          "candidate": 821,
+          "injection": 3,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/D4_eq": {
+        "seconds": 109.3,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 173,
+          "probe_candidate_side": 551,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/E1": {
+        "seconds": 56.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 13,
+          "probe_candidate_side": 34,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/E3": {
+        "seconds": 81.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 16,
+          "probe_candidate_side": 68,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/N1": {
+        "seconds": 189.9,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1440,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/N2": {
+        "seconds": 163.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/N4": {
+        "seconds": 181.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/N5": {
+        "seconds": 191.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-b/REF": {
+        "seconds": 181.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/A1": {
+        "seconds": 40.4,
+        "solver_calls": {
+          "candidate": 424,
+          "injection": 80,
+          "probe_candidate_side": 320,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/A2": {
+        "seconds": 38.8,
+        "solver_calls": {
+          "candidate": 530,
+          "injection": 55,
+          "probe_candidate_side": 90,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/A3": {
+        "seconds": 106.6,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 108,
+          "probe_candidate_side": 510,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/B1_cap": {
+        "seconds": 48.9,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 37,
+          "probe_candidate_side": 128,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/B1_dem": {
+        "seconds": 19.5,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/B2_cap_only": {
+        "seconds": 42.7,
+        "solver_calls": {
+          "candidate": 440,
+          "injection": 220,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/B2_link": {
+        "seconds": 43.5,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 14,
+          "probe_candidate_side": 32,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/B3": {
+        "seconds": 67.4,
+        "solver_calls": {
+          "candidate": 791,
+          "injection": 80,
+          "probe_candidate_side": 192,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/C1": {
+        "seconds": 47.0,
+        "solver_calls": {
+          "candidate": 843,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/C2": {
+        "seconds": 45.2,
+        "solver_calls": {
+          "candidate": 810,
+          "injection": 21,
+          "probe_candidate_side": 90,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/C2_rot": {
+        "seconds": 61.2,
+        "solver_calls": {
+          "candidate": 844,
+          "injection": 36,
+          "probe_candidate_side": 97,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/C3_agg": {
+        "seconds": 52.7,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 77,
+          "probe_candidate_side": 272,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/D2": {
+        "seconds": 54.2,
+        "solver_calls": {
+          "candidate": 820,
+          "injection": 10,
+          "probe_candidate_side": 31,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/D3": {
+        "seconds": 47.8,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 14,
+          "probe_candidate_side": 20,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/E1": {
+        "seconds": 46.2,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 14,
+          "probe_candidate_side": 28,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/E2": {
+        "seconds": 52.2,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/E3": {
+        "seconds": 46.3,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/N1": {
+        "seconds": 160.1,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/N2": {
+        "seconds": 140.7,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1120,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/N4": {
+        "seconds": 154.6,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1120,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/N5": {
+        "seconds": 174.9,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1120,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-base/REF": {
+        "seconds": 154.4,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1120,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/A1_y_lnk": {
+        "seconds": 46.2,
+        "solver_calls": {
+          "candidate": 440,
+          "injection": 220,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/A1_z": {
+        "seconds": 78.6,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 77,
+          "probe_candidate_side": 324,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/A3_y": {
+        "seconds": 79.9,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 97,
+          "probe_candidate_side": 540,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/B1_cap": {
+        "seconds": 46.4,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 34,
+          "probe_candidate_side": 170,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/B2_link": {
+        "seconds": 27.1,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 12,
+          "probe_candidate_side": 38,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/B3_min2": {
+        "seconds": 119.4,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 261,
+          "probe_candidate_side": 1080,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/C1_cap": {
+        "seconds": 35.4,
+        "solver_calls": {
+          "candidate": 846,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/C2_rot": {
+        "seconds": 47.3,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 24,
+          "probe_candidate_side": 100,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/C3_assign": {
+        "seconds": 21.7,
+        "solver_calls": {
+          "candidate": 825,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/D4_assign": {
+        "seconds": 18.3,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/E1": {
+        "seconds": 29.6,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 12,
+          "probe_candidate_side": 30,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/E2_unit": {
+        "seconds": 40.8,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/E3": {
+        "seconds": 28.8,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/N1": {
+        "seconds": 178.2,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/N2": {
+        "seconds": 139.3,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/N4": {
+        "seconds": 153.8,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/N5": {
+        "seconds": 153.8,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F1-c/REF": {
+        "seconds": 153.3,
+        "solver_calls": {
+          "candidate": 848,
+          "injection": 300,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/A1": {
+        "seconds": 19.6,
+        "solver_calls": {
+          "candidate": 454,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/A3_inv": {
+        "seconds": 24.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/B1_lot": {
+        "seconds": 141.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 136,
+          "probe_candidate_side": 774,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/B2_set": {
+        "seconds": 50.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/C1_lot": {
+        "seconds": 17.8,
+        "solver_calls": {
+          "candidate": 495,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/C2_lot": {
+        "seconds": 103.1,
+        "solver_calls": {
+          "candidate": 796,
+          "injection": 62,
+          "probe_candidate_side": 227,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/C3_I0": {
+        "seconds": 152.0,
+        "solver_calls": {
+          "candidate": 872,
+          "injection": 196,
+          "probe_candidate_side": 572,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/D2_tight": {
+        "seconds": 179.5,
+        "solver_calls": {
+          "candidate": 887,
+          "injection": 266,
+          "probe_candidate_side": 782,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/D3_lot": {
+        "seconds": 107.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/E1_hold": {
+        "seconds": 60.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/E2_srot": {
+        "seconds": 99.8,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 28,
+          "probe_candidate_side": 112,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/E3": {
+        "seconds": 67.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/N1": {
+        "seconds": 266.8,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/N2": {
+        "seconds": 258.4,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/N4": {
+        "seconds": 247.6,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/N5": {
+        "seconds": 259.3,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-a/REF": {
+        "seconds": 254.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/A1": {
+        "seconds": 19.1,
+        "solver_calls": {
+          "candidate": 484,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/A3_inv": {
+        "seconds": 17.9,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/B1_inc": {
+        "seconds": 137.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 215,
+          "probe_candidate_side": 900,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/B2_set": {
+        "seconds": 35.5,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/C1_cap": {
+        "seconds": 53.8,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/C2_rot": {
+        "seconds": 93.8,
+        "solver_calls": {
+          "candidate": 897,
+          "injection": 178,
+          "probe_candidate_side": 445,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/C3_inc_t": {
+        "seconds": 81.1,
+        "solver_calls": {
+          "candidate": 883,
+          "injection": 30,
+          "probe_candidate_side": 93,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/D2_dem": {
+        "seconds": 9.9,
+        "solver_calls": {
+          "candidate": 501,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/D3_inc": {
+        "seconds": 119.2,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 10,
+          "probe_candidate_side": 24,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/D4_xor": {
+        "seconds": 94.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 94,
+          "probe_candidate_side": 195,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/E1_setup": {
+        "seconds": 73.7,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/E3": {
+        "seconds": 52.9,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/N1": {
+        "seconds": 201.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/N2": {
+        "seconds": 174.5,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/N4": {
+        "seconds": 172.3,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/N5": {
+        "seconds": 177.0,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-b/REF": {
+        "seconds": 176.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/A1": {
+        "seconds": 18.2,
+        "solver_calls": {
+          "candidate": 454,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/A2": {
+        "seconds": 140.6,
+        "solver_calls": {
+          "candidate": 846,
+          "injection": 43,
+          "probe_candidate_side": 13,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/A3_inv": {
+        "seconds": 22.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/B1_cap": {
+        "seconds": 92.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 116,
+          "probe_candidate_side": 374,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/B2_set": {
+        "seconds": 41.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/B3_inv": {
+        "seconds": 36.4,
+        "solver_calls": {
+          "candidate": 847,
+          "injection": 45,
+          "probe_candidate_side": 80,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/C1_cap": {
+        "seconds": 85.2,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 10,
+          "probe_candidate_side": 22,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/C2_rot": {
+        "seconds": 88.8,
+        "solver_calls": {
+          "candidate": 826,
+          "injection": 121,
+          "probe_candidate_side": 250,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/C3_I0": {
+        "seconds": 134.2,
+        "solver_calls": {
+          "candidate": 881,
+          "injection": 211,
+          "probe_candidate_side": 615,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/C3_cap": {
+        "seconds": 94.9,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 116,
+          "probe_candidate_side": 374,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/C3_off": {
+        "seconds": 17.5,
+        "solver_calls": {
+          "candidate": 492,
+          "injection": 13,
+          "probe_candidate_side": 33,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/D2_dem": {
+        "seconds": 19.6,
+        "solver_calls": {
+          "candidate": 724,
+          "injection": 4,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/D3": {
+        "seconds": 44.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/E1_setup": {
+        "seconds": 41.9,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/E2_hq": {
+        "seconds": 95.3,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/E3": {
+        "seconds": 42.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/N1": {
+        "seconds": 237.7,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/N2": {
+        "seconds": 186.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/N3": {
+        "seconds": 144.8,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 838,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/N4": {
+        "seconds": 186.5,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/N5": {
+        "seconds": 193.0,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-base/REF": {
+        "seconds": 188.3,
+        "solver_calls": {
+          "candidate": 908,
+          "injection": 330,
+          "probe_candidate_side": 1200,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/A1": {
+        "seconds": 21.9,
+        "solver_calls": {
+          "candidate": 484,
+          "injection": 3,
+          "probe_candidate_side": 18,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/A2": {
+        "seconds": 117.5,
+        "solver_calls": {
+          "candidate": 921,
+          "injection": 51,
+          "probe_candidate_side": 44,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/B1_card": {
+        "seconds": 151.9,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 261,
+          "probe_candidate_side": 988,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/B2_set": {
+        "seconds": 51.3,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 3,
+          "probe_candidate_side": 18,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/C1_card": {
+        "seconds": 77.8,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 36,
+          "probe_candidate_side": 49,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/C3_I0": {
+        "seconds": 48.5,
+        "solver_calls": {
+          "candidate": 648,
+          "injection": 71,
+          "probe_candidate_side": 196,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/C3_card": {
+        "seconds": 12.9,
+        "solver_calls": {
+          "candidate": 491,
+          "injection": 1,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/D2_dem": {
+        "seconds": 16.2,
+        "solver_calls": {
+          "candidate": 632,
+          "injection": 5,
+          "probe_candidate_side": 22,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/D4_eq": {
+        "seconds": 73.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 90,
+          "probe_candidate_side": 224,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/E1_hold": {
+        "seconds": 38.1,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/E2_hq": {
+        "seconds": 59.8,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 2,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/E3": {
+        "seconds": 40.4,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 0,
+          "probe_candidate_side": 0,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/N1": {
+        "seconds": 222.8,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1360,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/N2": {
+        "seconds": 190.1,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/N4": {
+        "seconds": 187.9,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/N5": {
+        "seconds": 192.5,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      },
+      "F2-c/REF": {
+        "seconds": 192.0,
+        "solver_calls": {
+          "candidate": 968,
+          "injection": 360,
+          "probe_candidate_side": 1280,
+          "probe_reference_side_uncached": 0
+        }
+      }
+    },
+    "ref_free": {
+      "V4_solver_calls": 254561,
+      "V5_solver_calls": 55341,
+      "base_calls": 55341,
+      "base_s": 2173.5286322756438,
+      "reference_solves": 0,
+      "unique_solver_calls": 254561,
+      "v4_extra_calls": 199220,
+      "v4_extra_s": 9121.355401943438,
+      "v5_extra_s": 5.296139057725668,
+      "worker_s": 11342.283257029834
+    },
+    "v6": {
+      "batch_cache_hit_input_token_share": 0.39768866174322226,
+      "batch_cache_hit_rate": 0.9992307692307693,
+      "batch_cache_hit_requests": 1299,
+      "batch_cost_usd": 4.2156382,
+      "batch_latency_s": 313.173339,
+      "batch_price_multiplier": 0.5,
+      "batch_tokens": {
+        "cache_creation_input_tokens": 986,
+        "cache_read_input_tokens": 1280814,
+        "input_tokens": 1938845,
+        "output_tokens": 442304
+      },
+      "cost_complete": true,
+      "price_usd_per_million": {
+        "cache_creation_input_tokens": 2.5,
+        "cache_read_input_tokens": 0.1,
+        "input_tokens": 2.0,
+        "output_tokens": 10.0
+      },
+      "priming_cost_usd": null,
+      "priming_latency_s": null,
+      "priming_tokens": null,
+      "requests": 1300,
+      "requests_with_usage": 1300,
+      "result_counts": {
+        "succeeded": 1300
+      },
+      "total_cost_usd": 4.2156382
+    }
+  },
+  "v6_cohort_summary": {
+    "llm:oracle_equivalent": {
+      "eligible_n": 101,
+      "k": 0,
+      "n": 101,
+      "rate": 0.0,
+      "unresolved": 0,
+      "vote_disagreement_denominator": 101,
+      "vote_disagreement_n": 1,
+      "vote_splits": {
+        "3\u20132": 1,
+        "4\u20131": 0,
+        "5\u20130": 100,
+        "incomplete": 0
+      },
+      "wilson95": [
+        0.0,
+        0.03664064639985608
+      ]
+    },
+    "llm:oracle_faulty": {
+      "eligible_n": 12,
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "unresolved": 0,
+      "vote_disagreement_denominator": 12,
+      "vote_disagreement_n": 0,
+      "vote_splits": {
+        "3\u20132": 0,
+        "4\u20131": 0,
+        "5\u20130": 12,
+        "incomplete": 0
+      },
+      "wilson95": [
+        0.7575059933447592,
+        1.0
+      ]
+    },
+    "mutant:all": {
+      "eligible_n": 106,
+      "k": 106,
+      "n": 106,
+      "rate": 1.0,
+      "unresolved": 0,
+      "vote_disagreement_denominator": 106,
+      "vote_disagreement_n": 0,
+      "vote_splits": {
+        "3\u20132": 0,
+        "4\u20131": 0,
+        "5\u20130": 106,
+        "incomplete": 0
+      },
+      "wilson95": [
+        0.9650272414265277,
+        1.0
+      ]
+    }
+  },
+  "v6_status": "available"
+}

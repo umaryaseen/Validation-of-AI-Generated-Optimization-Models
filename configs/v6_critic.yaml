@@ -1,0 +1,13 @@
+protocol: protocol-v1
+model: claude-sonnet-5-5
+output_dir: results/v6_critic
+poll_interval_s: 20
+request_timeout_s: 60
+price_usd_per_million:
+  # Claude Sonnet 5.5 standard API list rates. The batch multiplier also
+  # applies to cache writes and reads.
+  input_tokens: 2.00
+  output_tokens: 10.00
+  cache_creation_input_tokens: 2.50
+  cache_read_input_tokens: 0.10
+batch_price_multiplier: 0.50
