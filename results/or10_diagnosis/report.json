@@ -1,0 +1,1379 @@
+{
+  "archive": "results/ref_free_mutants/runs.jsonl",
+  "cases": [
+    {
+      "ablations": [
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "archived settings (presolve on)"
+        },
+        {
+          "dual_bound": 4771.2161,
+          "node_count": 7,
+          "objective": 4771.2161,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve off"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "mip_rel_gap = mip_abs_gap = 0"
+        },
+        {
+          "dual_bound": 5091.5361,
+          "node_count": 1,
+          "objective": 5091.5361,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "random_seed = 1"
+        },
+        {
+          "dual_bound": 5091.5361,
+          "node_count": 1,
+          "objective": 5091.5361,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "random_seed = 2"
+        },
+        {
+          "dual_bound": 5091.536099999998,
+          "node_count": 1,
+          "objective": 5091.536099999998,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "random_seed = 3"
+        },
+        {
+          "dual_bound": 5091.5361,
+          "node_count": 1,
+          "objective": 5091.5361,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "random_seed = 4"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000001,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "random_seed = 5"
+        },
+        {
+          "dual_bound": 5091.536099999999,
+          "node_count": 1,
+          "objective": 5091.536099999999,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "mip_allow_restart = false"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "mip_detect_symmetry = false"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 5 (Dominated column)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 6 (Forcing row)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 7 (Forcing column)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 8 (Free column substitution)"
+        },
+        {
+          "dual_bound": 4771.2161,
+          "node_count": 1,
+          "objective": 4771.216100000001,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 9 (Doubleton equation)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 10 (Dependent equations)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 11 (Dependent free columns)"
+        },
+        {
+          "dual_bound": 4771.216099999974,
+          "node_count": 1,
+          "objective": 4771.216099999974,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 12 (Aggregator)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 13 (Parallel rows and columns)"
+        },
+        {
+          "dual_bound": 5091.536100000002,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 14 (Sparsify)"
+        },
+        {
+          "dual_bound": 4771.216100000011,
+          "node_count": 5,
+          "objective": 4771.21610000001,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 15 (Probing)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 16 (Enumeration)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 17 (Dual fixing)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 18 (Zero cost singleton)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 19 (Column stuffing)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 20 (Dual-fixing probing)"
+        },
+        {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL",
+          "termination": "optimal",
+          "variant": "presolve_rule_off bit 21 (Initial sweep)"
+        }
+      ],
+      "archived": {
+        "base": {
+          "dual_bound": 5015.2961000000005,
+          "objective": 5015.2961000000005,
+          "status": "OPTIMAL"
+        },
+        "check_detail": "transformed objective 5091.5361, expected <= 5015.2961 (tol 0.0509)",
+        "check_status": "flag",
+        "transformed": {
+          "dual_bound": 5091.536100000001,
+          "node_count": 1,
+          "objective": 5091.536100000002,
+          "status": "OPTIMAL"
+        }
+      },
+      "candidate_ref": "optval.mutants.f2_mutants:base_A2",
+      "case": {
+        "candidate_id": "A2",
+        "instance_id": "F2-base/eval/R/051",
+        "referee": "the archived base plan stays feasible at 1.5x capacity and costs 5,015.2961; the archived MR3 optimum is 5,091.5361",
+        "relation": "MR3_cap_monotone",
+        "spec_id": "F2-base"
+      },
+      "certificates": {
+        "base plan in the enlarged model": {
+          "all_variables_set": true,
+          "complete": true,
+          "max_bound_violation": 0.0,
+          "max_integrality_gap": 0.0,
+          "max_row_violation": 2.842170943040401e-14,
+          "min_capacity_slack": 195.85500000000002,
+          "objective": 5015.2961000000005,
+          "verified": true,
+          "worst_row": "bal[p3,t4]"
+        },
+        "base plan in the original model": {
+          "all_variables_set": true,
+          "complete": true,
+          "max_bound_violation": 0.0,
+          "max_integrality_gap": 0.0,
+          "max_row_violation": 2.842170943040401e-14,
+          "min_capacity_slack": 1.0900000000000318,
+          "objective": 5015.2961000000005,
+          "verified": true,
+          "worst_row": "bal[p3,t4]"
+        },
+        "presolve-off optimum of the enlarged model": {
+          "complete": true,
+          "max_bound_violation": 2.9207920748569924e-13,
+          "max_integrality_gap": 2.9207920748569924e-13,
+          "max_row_violation": 2.5923707624997405e-14,
+          "objective": 4771.2161,
+          "solver": {
+            "dual_bound": 4771.2161,
+            "node_count": 7,
+            "objective": 4771.2161,
+            "status": "OPTIMAL",
+            "termination": "optimal"
+          },
+          "verified": true,
+          "worst_row": "bal[p2,t5]"
+        }
+      },
+      "mutant_vs_reference": {
+        "domain_changes": {
+          "NonNegativeReals -> NonNegativeIntegers": 24
+        },
+        "objective_mutant": "obj",
+        "objective_reference": "obj",
+        "rows_added": [],
+        "rows_removed": [],
+        "variables_added": [],
+        "variables_with_domain_change": [
+          "q"
+        ]
+      },
+      "presolve_off_plan_q": {
+        "p1": [
+          220.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          236.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "p2": [
+          303.0,
+          -0.0,
+          272.0,
+          -0.0,
+          263.0,
+          -0.0,
+          478.0,
+          -0.0
+        ],
+        "p3": [
+          131.0,
+          -0.0,
+          -0.0,
+          254.0,
+          -0.0,
+          437.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "reproduced": {
+        "base_objective": 5015.2961000000005,
+        "check_detail": "transformed objective 5091.5361, expected <= 5015.2961 (tol 0.0509)",
+        "check_status": "flag",
+        "matches_archive": true,
+        "transformed_dual_bound": 5091.536100000001,
+        "transformed_objective": 5091.536100000002,
+        "witness_status": null
+      },
+      "transformation": {
+        "changed_keys_and_ratios": {
+          "C": [
+            1.5
+          ]
+        },
+        "registered": "C (F2) or u (F1) x 1.5"
+      },
+      "unit_factor": 1.0,
+      "variants_reproducing_wrong_value": [
+        "archived settings (presolve on)",
+        "mip_rel_gap = mip_abs_gap = 0",
+        "random_seed = 1",
+        "random_seed = 2",
+        "random_seed = 3",
+        "random_seed = 4",
+        "random_seed = 5",
+        "mip_allow_restart = false",
+        "mip_detect_symmetry = false",
+        "presolve_rule_off bit 5 (Dominated column)",
+        "presolve_rule_off bit 6 (Forcing row)",
+        "presolve_rule_off bit 7 (Forcing column)",
+        "presolve_rule_off bit 8 (Free column substitution)",
+        "presolve_rule_off bit 10 (Dependent equations)",
+        "presolve_rule_off bit 11 (Dependent free columns)",
+        "presolve_rule_off bit 13 (Parallel rows and columns)",
+        "presolve_rule_off bit 14 (Sparsify)",
+        "presolve_rule_off bit 16 (Enumeration)",
+        "presolve_rule_off bit 17 (Dual fixing)",
+        "presolve_rule_off bit 18 (Zero cost singleton)",
+        "presolve_rule_off bit 19 (Column stuffing)",
+        "presolve_rule_off bit 20 (Dual-fixing probing)",
+        "presolve_rule_off bit 21 (Initial sweep)"
+      ],
+      "verdict": "Solver defect. HiGHS highs-1.16.1 with presolve on reports OPTIMAL 5091.5361 with dual bound 5091.5361 for the enlarged model. The archived base plan is feasible there (max row violation 2.84e-14, integrality gap 0.00e+00) at cost 5015.2961, and the presolve-off optimum 4771.2161 is verified feasible as well (max row violation 2.59e-14). The reported dual bound is therefore invalid by at least 320.3200. The transformation changes only C, by the registered factor, and the mutant differs from the reference only in the domain of q. Variants that reproduce the wrong value: 23 of 27; presolve off and single presolve rules switched off (presolve_rule_off bit 9 (Doubleton equation), presolve_rule_off bit 12 (Aggregator), presolve_rule_off bit 15 (Probing)) restore a value at or below the witness cost."
+    },
+    {
+      "ablations": [
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": null,
+          "status": "OPTIMAL",
+          "variant": "injection without the objective band (presolve on)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "archived settings (presolve on)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 1,
+          "status": "OPTIMAL",
+          "variant": "presolve off"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_rel_gap = mip_abs_gap = 0"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 1"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 2"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 3"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 4"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 5"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_allow_restart = false"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_detect_symmetry = false"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 5 (Dominated column)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 6 (Forcing row)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 7 (Forcing column)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 8 (Free column substitution)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 9 (Doubleton equation)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 10 (Dependent equations)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 11 (Dependent free columns)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 12 (Aggregator)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 13 (Parallel rows and columns)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 14 (Sparsify)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 15 (Probing)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 16 (Enumeration)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 17 (Dual fixing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 18 (Zero cost singleton)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 19 (Column stuffing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 20 (Dual-fixing probing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 21 (Initial sweep)"
+        }
+      ],
+      "archived": {
+        "base": {
+          "dual_bound": 1732.0,
+          "objective": 1732.0,
+          "status": "OPTIMAL"
+        },
+        "check_detail": "base decisions have no witness in the scaled optimal objective band",
+        "check_status": "flag",
+        "transformed": {
+          "dual_bound": 4330.0,
+          "node_count": 0,
+          "objective": 4330.0,
+          "status": "OPTIMAL"
+        },
+        "witness": {
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE"
+        }
+      },
+      "candidate_ref": "optval.mutants.f1_mutants:c_C3_assign",
+      "case": {
+        "candidate_id": "C3_assign",
+        "instance_id": "F1-c/eval/R/073",
+        "referee": "the base decisions cost exactly 2.5 x 1,732 = 4,330 in the scaled model, equal to the scaled optimum",
+        "relation": "MR2_cost_scale",
+        "spec_id": "F1-c"
+      },
+      "certificates": {
+        "base decisions in the scaled model": {
+          "all_variables_set": true,
+          "band_slack": 0.04330000000027212,
+          "complete": true,
+          "expected_2_5_x_base": 4330.0,
+          "max_bound_violation": 0.0,
+          "max_integrality_gap": 0.0,
+          "max_row_violation": 0.0,
+          "objective": 4330.0,
+          "objective_band_bound": 4330.0433,
+          "scaled_optimum": 4330.0,
+          "verified": true,
+          "worst_row": null
+        }
+      },
+      "mutant_vs_reference": {
+        "domain_changes": {},
+        "objective_mutant": "obj",
+        "objective_reference": "obj",
+        "rows_added": [
+          "asg_j"
+        ],
+        "rows_removed": [
+          "asg"
+        ],
+        "variables_added": [],
+        "variables_with_domain_change": []
+      },
+      "reproduced": {
+        "base_objective": 1732.0,
+        "check_detail": "base decisions have no witness in the scaled optimal objective band",
+        "check_status": "flag",
+        "matches_archive": true,
+        "transformed_dual_bound": 4330.0,
+        "transformed_objective": 4330.0,
+        "witness_status": "PROVEN_INFEASIBLE"
+      },
+      "transformation": {
+        "changed_keys_and_ratios": {
+          "c": [
+            2.5
+          ],
+          "f": [
+            2.5
+          ]
+        },
+        "registered": "cost keys x 2.5"
+      },
+      "unit_factor": 1.0,
+      "variants_reproducing_wrong_value": [
+        "archived settings (presolve on)",
+        "mip_rel_gap = mip_abs_gap = 0",
+        "random_seed = 1",
+        "random_seed = 2",
+        "random_seed = 3",
+        "random_seed = 4",
+        "random_seed = 5",
+        "mip_allow_restart = false",
+        "mip_detect_symmetry = false",
+        "presolve_rule_off bit 5 (Dominated column)",
+        "presolve_rule_off bit 6 (Forcing row)",
+        "presolve_rule_off bit 7 (Forcing column)",
+        "presolve_rule_off bit 8 (Free column substitution)",
+        "presolve_rule_off bit 9 (Doubleton equation)",
+        "presolve_rule_off bit 10 (Dependent equations)",
+        "presolve_rule_off bit 11 (Dependent free columns)",
+        "presolve_rule_off bit 13 (Parallel rows and columns)",
+        "presolve_rule_off bit 14 (Sparsify)",
+        "presolve_rule_off bit 15 (Probing)",
+        "presolve_rule_off bit 18 (Zero cost singleton)",
+        "presolve_rule_off bit 19 (Column stuffing)",
+        "presolve_rule_off bit 20 (Dual-fixing probing)",
+        "presolve_rule_off bit 21 (Initial sweep)"
+      ],
+      "verdict": "Solver defect. The injection model (candidate rows of the scaled model, objective band <= 4330.043300, distance rows) contains the base decisions: max row violation 0.00e+00, integrality gap 0.00e+00, scaled cost 4330.00000000 with band slack 0.043300. HiGHS highs-1.16.1 with presolve on nevertheless returns PROVEN_INFEASIBLE at node 0. With presolve off the probe finds the point at distance 0.0. Without the band the probe accepts the point with presolve on. The transformation scales only the registered cost keys by 2.5. Rules whose removal alone restores feasibility: presolve_rule_off bit 12 (Aggregator), presolve_rule_off bit 16 (Enumeration), presolve_rule_off bit 17 (Dual fixing)."
+    },
+    {
+      "ablations": [
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": null,
+          "status": "OPTIMAL",
+          "variant": "injection without the objective band (presolve on)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "archived settings (presolve on)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 1,
+          "status": "OPTIMAL",
+          "variant": "presolve off"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_rel_gap = mip_abs_gap = 0"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 1"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 2"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 3"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 4"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "random_seed = 5"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_allow_restart = false"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "mip_detect_symmetry = false"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 5 (Dominated column)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 6 (Forcing row)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 7 (Forcing column)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 8 (Free column substitution)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 1,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 9 (Doubleton equation)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 10 (Dependent equations)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 11 (Dependent free columns)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 12 (Aggregator)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 13 (Parallel rows and columns)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 14 (Sparsify)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 15 (Probing)"
+        },
+        {
+          "distance": 3.978052225215083e-17,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 16 (Enumeration)"
+        },
+        {
+          "distance": 0.0,
+          "feasible": true,
+          "node_count": 0,
+          "status": "OPTIMAL",
+          "variant": "presolve_rule_off bit 17 (Dual fixing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 18 (Zero cost singleton)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 19 (Column stuffing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 20 (Dual-fixing probing)"
+        },
+        {
+          "distance": null,
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE",
+          "variant": "presolve_rule_off bit 21 (Initial sweep)"
+        }
+      ],
+      "archived": {
+        "base": {
+          "dual_bound": 34797.25381038961,
+          "objective": 34797.25381038961,
+          "status": "OPTIMAL"
+        },
+        "check_detail": "base decisions have no witness in the scaled optimal objective band",
+        "check_status": "flag",
+        "transformed": {
+          "dual_bound": 86993.13452597402,
+          "node_count": 1,
+          "objective": 86993.13452597402,
+          "status": "OPTIMAL"
+        },
+        "witness": {
+          "feasible": false,
+          "node_count": 0,
+          "status": "PROVEN_INFEASIBLE"
+        }
+      },
+      "candidate_ref": "optval.mutants.f2_mutants:b_C1_cap",
+      "case": {
+        "candidate_id": "C1_cap",
+        "instance_id": "F2-b/eval/P6/008",
+        "referee": "the base decisions cost 2.5 x 34,797.25381039 = 86,993.13452597 in the scaled model, equal to the scaled optimum",
+        "relation": "MR2_cost_scale",
+        "spec_id": "F2-b"
+      },
+      "certificates": {
+        "base decisions in the scaled model": {
+          "all_variables_set": true,
+          "band_slack": 0.869931345252553,
+          "complete": true,
+          "expected_2_5_x_base": 86993.13452597402,
+          "max_bound_violation": 0.0,
+          "max_integrality_gap": 0.0,
+          "max_row_violation": 2.842170943040401e-14,
+          "objective": 86993.13452597402,
+          "objective_band_bound": 86994.00445731927,
+          "scaled_optimum": 86993.13452597402,
+          "verified": true,
+          "worst_row": "bal[p2,t5]"
+        }
+      },
+      "mutant_vs_reference": {
+        "domain_changes": {},
+        "objective_mutant": "obj",
+        "objective_reference": "obj",
+        "rows_added": [
+          "cap_rev"
+        ],
+        "rows_removed": [
+          "cap"
+        ],
+        "variables_added": [],
+        "variables_with_domain_change": []
+      },
+      "reproduced": {
+        "base_objective": 34797.25381038961,
+        "check_detail": "base decisions have no witness in the scaled optimal objective band",
+        "check_status": "flag",
+        "matches_archive": true,
+        "transformed_dual_bound": 86993.13452597402,
+        "transformed_objective": 86993.13452597402,
+        "witness_status": "PROVEN_INFEASIBLE"
+      },
+      "transformation": {
+        "changed_keys_and_ratios": {
+          "h": [
+            2.5
+          ],
+          "s": [
+            2.5
+          ]
+        },
+        "registered": "cost keys x 2.5"
+      },
+      "unit_factor": 1.0,
+      "variants_reproducing_wrong_value": [
+        "archived settings (presolve on)",
+        "mip_rel_gap = mip_abs_gap = 0",
+        "random_seed = 1",
+        "random_seed = 2",
+        "random_seed = 3",
+        "random_seed = 4",
+        "random_seed = 5",
+        "mip_allow_restart = false",
+        "mip_detect_symmetry = false",
+        "presolve_rule_off bit 5 (Dominated column)",
+        "presolve_rule_off bit 6 (Forcing row)",
+        "presolve_rule_off bit 7 (Forcing column)",
+        "presolve_rule_off bit 8 (Free column substitution)",
+        "presolve_rule_off bit 10 (Dependent equations)",
+        "presolve_rule_off bit 11 (Dependent free columns)",
+        "presolve_rule_off bit 13 (Parallel rows and columns)",
+        "presolve_rule_off bit 14 (Sparsify)",
+        "presolve_rule_off bit 15 (Probing)",
+        "presolve_rule_off bit 18 (Zero cost singleton)",
+        "presolve_rule_off bit 19 (Column stuffing)",
+        "presolve_rule_off bit 20 (Dual-fixing probing)",
+        "presolve_rule_off bit 21 (Initial sweep)"
+      ],
+      "verdict": "Solver defect. The injection model (candidate rows of the scaled model, objective band <= 86994.004457, distance rows) contains the base decisions: max row violation 2.84e-14, integrality gap 0.00e+00, scaled cost 86993.13452597 with band slack 0.869931. HiGHS highs-1.16.1 with presolve on nevertheless returns PROVEN_INFEASIBLE at node 0. With presolve off the probe finds the point at distance 0.0. Without the band the probe accepts the point with presolve on. The transformation scales only the registered cost keys by 2.5. Rules whose removal alone restores feasibility: presolve_rule_off bit 9 (Doubleton equation), presolve_rule_off bit 12 (Aggregator), presolve_rule_off bit 16 (Enumeration), presolve_rule_off bit 17 (Dual fixing)."
+    }
+  ],
+  "int_tol": 1e-06,
+  "recommendation": "All three contradictions are HiGHS presolve defects, not errors in the V4 transformations or the mutant builders: each record reproduces exactly, the transformed data and the mutant structure are as registered, a point verified in Python refutes the archived solver claim, and the claim disappears with presolve off. The exhaustive scan re-ran all 6,969 archived V4 flags with presolve off: exactly the three named subchecks are certified artefacts and every other flag persists. Removing the artefacts changes 3 V4 suite row(s), on arm(s) R, and no control outcome. Quarantine is the cleaner choice under the frozen protocol: keep the archive and the solver configuration, report the three subchecks as solver artefacts in a labelled post-freeze note with this report, and print the archived and adjudicated counts side by side where they appear (V4 relation totals and the random-arm V4 counts). No targeted-arm, control, Holm-family, Table 9 or Table 13 number changes, so a code fix and V4 rerun would alter the frozen configuration without changing a reported result. The scan itself is the targeted offline re-run. Residual risk: the scan re-checks flags only. A presolve defect that hides a violation (a false pass) or distorts a solve used by V0-V3, V5 or the oracle is not covered; a presolve-off re-check of the oracle's first separator per faulty model would bound that risk cheaply.",
+  "row_tol": 1e-06,
+  "run_id": "20261213T235514Z-91171a20",
+  "scan": {
+    "certified_artefacts": [
+      {
+        "candidate_id": "C1_cap",
+        "instance_id": "F2-b/eval/P6/008",
+        "presolve_off_status": "pass",
+        "reasons": [
+          "archived witness infeasibility refuted: base decisions verified inside the band"
+        ],
+        "relation": "MR2_cost_scale",
+        "spec_id": "F2-b"
+      },
+      {
+        "candidate_id": "C3_assign",
+        "instance_id": "F1-c/eval/R/073",
+        "presolve_off_status": "pass",
+        "reasons": [
+          "archived witness infeasibility refuted: base decisions verified inside the band"
+        ],
+        "relation": "MR2_cost_scale",
+        "spec_id": "F1-c"
+      },
+      {
+        "candidate_id": "A2",
+        "instance_id": "F2-base/eval/R/051",
+        "presolve_off_status": "pass",
+        "reasons": [
+          "archived transformed optimum 5091.54 refuted by a verified point of cost 4771.22"
+        ],
+        "relation": "MR3_cap_monotone",
+        "spec_id": "F2-base"
+      }
+    ],
+    "complete": true,
+    "flags_by_relation_adjudicated": {
+      "MR1_relabel": 950,
+      "MR2_cost_scale": 32,
+      "MR3_cap_monotone": 1868,
+      "MR4_cost_monotone": 601,
+      "MR5_lp_bound": 645,
+      "MR6_zero_demand": 419,
+      "MR7_dominated_option": 2451
+    },
+    "flags_by_relation_archived": {
+      "MR1_relabel": 950,
+      "MR2_cost_scale": 34,
+      "MR3_cap_monotone": 1869,
+      "MR4_cost_monotone": 601,
+      "MR5_lp_bound": 645,
+      "MR6_zero_demand": 419,
+      "MR7_dominated_option": 2451
+    },
+    "flags_rechecked": 6969,
+    "impact_without_all_presolve_sensitive_flags": {
+      "arms_changed": [
+        "R"
+      ],
+      "changed_suites": [
+        [
+          "F2-base",
+          "A2",
+          "R",
+          5,
+          2,
+          "flag",
+          "pass"
+        ],
+        [
+          "F2-base",
+          "A2",
+          "R",
+          10,
+          2,
+          "flag",
+          "pass"
+        ],
+        [
+          "F2-base",
+          "A2",
+          "R",
+          25,
+          2,
+          "flag",
+          "pass"
+        ]
+      ],
+      "class_pairs_flagged": {
+        "A2 R@1": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 R@10": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 R@25": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 R@5": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 T@1": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@10": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@25": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@5": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        }
+      },
+      "controls_changed": 0,
+      "mutant_models_flagged": {
+        "R@1": {
+          "mutant_models_flagged_adjusted": 26,
+          "mutant_models_flagged_archived": 26
+        },
+        "R@10": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 33
+        },
+        "R@25": {
+          "mutant_models_flagged_adjusted": 33,
+          "mutant_models_flagged_archived": 34
+        },
+        "R@5": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 33
+        },
+        "T@1": {
+          "mutant_models_flagged_adjusted": 28,
+          "mutant_models_flagged_archived": 28
+        },
+        "T@10": {
+          "mutant_models_flagged_adjusted": 33,
+          "mutant_models_flagged_archived": 33
+        },
+        "T@25": {
+          "mutant_models_flagged_adjusted": 34,
+          "mutant_models_flagged_archived": 34
+        },
+        "T@5": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 32
+        }
+      },
+      "mutant_pairs_flagged": {
+        "R@1": {
+          "adjusted": 87,
+          "archived": 87
+        },
+        "R@10": {
+          "adjusted": 119,
+          "archived": 120
+        },
+        "R@25": {
+          "adjusted": 128,
+          "archived": 129
+        },
+        "R@5": {
+          "adjusted": 112,
+          "archived": 113
+        },
+        "T@1": {
+          "adjusted": 93,
+          "archived": 93
+        },
+        "T@10": {
+          "adjusted": 123,
+          "archived": 123
+        },
+        "T@25": {
+          "adjusted": 131,
+          "archived": 131
+        },
+        "T@5": {
+          "adjusted": 116,
+          "archived": 116
+        }
+      },
+      "suites_changed": 3
+    },
+    "impact_without_certified_artefacts": {
+      "arms_changed": [
+        "R"
+      ],
+      "changed_suites": [
+        [
+          "F2-base",
+          "A2",
+          "R",
+          5,
+          2,
+          "flag",
+          "pass"
+        ],
+        [
+          "F2-base",
+          "A2",
+          "R",
+          10,
+          2,
+          "flag",
+          "pass"
+        ],
+        [
+          "F2-base",
+          "A2",
+          "R",
+          25,
+          2,
+          "flag",
+          "pass"
+        ]
+      ],
+      "class_pairs_flagged": {
+        "A2 R@1": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 R@10": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 R@25": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 R@5": {
+          "adjusted": 0,
+          "archived": 1,
+          "pairs": 16
+        },
+        "A2 T@1": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@10": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@25": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        },
+        "A2 T@5": {
+          "adjusted": 0,
+          "archived": 0,
+          "pairs": 16
+        }
+      },
+      "controls_changed": 0,
+      "mutant_models_flagged": {
+        "R@1": {
+          "mutant_models_flagged_adjusted": 26,
+          "mutant_models_flagged_archived": 26
+        },
+        "R@10": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 33
+        },
+        "R@25": {
+          "mutant_models_flagged_adjusted": 33,
+          "mutant_models_flagged_archived": 34
+        },
+        "R@5": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 33
+        },
+        "T@1": {
+          "mutant_models_flagged_adjusted": 28,
+          "mutant_models_flagged_archived": 28
+        },
+        "T@10": {
+          "mutant_models_flagged_adjusted": 33,
+          "mutant_models_flagged_archived": 33
+        },
+        "T@25": {
+          "mutant_models_flagged_adjusted": 34,
+          "mutant_models_flagged_archived": 34
+        },
+        "T@5": {
+          "mutant_models_flagged_adjusted": 32,
+          "mutant_models_flagged_archived": 32
+        }
+      },
+      "mutant_pairs_flagged": {
+        "R@1": {
+          "adjusted": 87,
+          "archived": 87
+        },
+        "R@10": {
+          "adjusted": 119,
+          "archived": 120
+        },
+        "R@25": {
+          "adjusted": 128,
+          "archived": 129
+        },
+        "R@5": {
+          "adjusted": 112,
+          "archived": 113
+        },
+        "T@1": {
+          "adjusted": 93,
+          "archived": 93
+        },
+        "T@10": {
+          "adjusted": 123,
+          "archived": 123
+        },
+        "T@25": {
+          "adjusted": 131,
+          "archived": 131
+        },
+        "T@5": {
+          "adjusted": 116,
+          "archived": 116
+        }
+      },
+      "suites_changed": 3
+    },
+    "jobs": 4,
+    "outcomes_by_relation": {
+      "MR1_relabel": {
+        "persists": 950
+      },
+      "MR2_cost_scale": {
+        "certified artefact": 2,
+        "persists": 32
+      },
+      "MR3_cap_monotone": {
+        "certified artefact": 1,
+        "persists": 1868
+      },
+      "MR4_cost_monotone": {
+        "persists": 601
+      },
+      "MR5_lp_bound": {
+        "persists": 645
+      },
+      "MR6_zero_demand": {
+        "persists": 419
+      },
+      "MR7_dominated_option": {
+        "persists": 2451
+      }
+    },
+    "outcomes_total": {
+      "certified artefact": 3,
+      "persists": 6966
+    },
+    "seconds": 105.17017715994734,
+    "suite_rows_reproduced": 4704,
+    "uncertified_vanishing": []
+  },
+  "solver": "highs-1.16.1",
+  "solver_now": "highs-1.16.1",
+  "solver_settings": {
+    "mip_abs_gap": 1e-09,
+    "mip_feasibility_tolerance": 1e-06,
+    "mip_rel_gap": 1e-06,
+    "polish_integers": true,
+    "primal_feasibility_tolerance": 1e-07,
+    "random_seed": 0,
+    "threads": 1,
+    "time_limit_s": 5.0
+  }
+}

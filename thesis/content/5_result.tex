@@ -1,4 +1,4 @@
-\chapter{Results\markboth{Results}{}}\label{chap:results}
+\chapter{Results}\markboth{Results}{}\label{chap:results}
 % Sources (all read-only): results/mutants/summary.{md,json} (G2 run a7f7676d),
 % results/ref_free_mutants/summary.{md,json} (Sprint 3A run 91171a20),
 % results/llm_full/summary.{md,json} and faulty_inspection.md (held-out cohort),
@@ -21,7 +21,7 @@ This chapter reports the results of protocol-v1 in the order of the research que
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \input{tables/tab_mutant_class_matrix}
-  \caption{Detection of the 106 controlled mutants per class. A cell gives the number of flagged units and, in parentheses, the percentage. The denominator is the $4m$ pairs of mutant and replicate for V1--V5 and the $m$ models for V6, where $m$ is the number of mutants of the class; every pair was resolved. V2+XSW@5 flags a pair if the value comparison or one of the probes X, S and W flags one of the same five R instances. V4 and V5 run on the targeted arm at $N=25$. An asterisk marks the over-restrictive classes A2, B3 and D2.}
+  \caption{Detection of the 106 controlled mutants per class, as the number of flagged units; the last row gives the totals as percentages and \Cref{fig:class_heatmap} the rates per class. The denominator is the $4m$ scheduled pairs of mutant and replicate for V1--V5 and the $m$ models for V6, where $m$ is the number of mutants of the class. V1--V4 resolved every pair. V5 skips a pair whose base solve leaves no optimum to audit; the skip column counts these pairs, V5 rates are per scheduled pair, and the note gives the rate per auditable pair. V2+XSW@5 and V3+XSW@5 flag a pair if the value comparison or one of the probes X, S and W flags one of the same five R or T instances. V4 and V5 run on the targeted arm at $N=25$. An asterisk marks the over-restrictive classes A2, B3 and D2.}
   \label{tab:class_matrix}
 \end{table}
 
@@ -34,7 +34,7 @@ This chapter reports the results of protocol-v1 in the order of the research que
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{fig_budget_curves}
-  \caption{Detection rate against the instance budget $N$, over pairs of candidate and replicate. Left: 106 controlled mutants. Right: the 12 oracle-faulty \ac{LLM}-generated candidates. V4 and V5 run on the targeted arm; probe combinations run up to $N=10$. The horizontal lines on the right mark V1 (pairs) and V6 (models), which have no budget. The W flags that lift the probe combinations to 100\% on the right also mark 37 of the 101 oracle-equivalent candidates as region-only (\Cref{sec:results_llm_detection}).}
+  \caption{Detection rate against the instance budget $N$, over scheduled pairs of candidate and replicate. Left: 106 controlled mutants. Right: the 12 oracle-faulty \ac{LLM}-generated candidates. V4 and V5 run on the targeted arm, and V5 rates are per scheduled pair, with its skips in the denominator; probe combinations run up to $N=10$. A ring marks coincident points, and its label names the series that share them; on the right, V2 and V3 at $N=1$ also coincide with V1 (8 of 48 pairs). The horizontal lines on the right, with their own key, mark V1 (pairs) and V6 (models), which have no budget. The W flags that lift the probe combinations to 100\% on the right also mark 37 of the 101 oracle-equivalent candidates as region-only (\Cref{sec:results_llm_detection}).}
   \label{fig:budget_curves}
 \end{figure}
 
@@ -49,7 +49,7 @@ Both validators share a blind spot (\Cref{fig:class_heatmap}). On the over-restr
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{fig_class_heatmap}
-  \caption{Detection rate (\%) per error class and validator on the 106 controlled mutants, with the data of \Cref{tab:class_matrix} except that the probe combination runs on the targeted arm (V3+XSW@5). Boxes mark the over-restrictive classes A2, B3 and D2, on which the solver-grounded reference-free validators V4 and V5 flag at most 2 of 56 pairs.}
+  \caption{Detection rate (\%) per error class and validator on the 106 controlled mutants, with the data of \Cref{tab:class_matrix}, including both probe combinations (V2+XSW@5 and V3+XSW@5) and, in the last row, the totals with one decimal. V5 rates are per scheduled pair. Boxes mark the over-restrictive classes A2, B3 and D2, on which the solver-grounded reference-free validators V4 and V5 flag at most 2 of 56 pairs.}
   \label{fig:class_heatmap}
 \end{figure}
 
@@ -85,7 +85,7 @@ No validator raised a strict false alarm on any of the 41 references and control
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
   \input{tables/tab_llm_cohort}
-  \caption{Held-out cohort of 128 \ac{LLM}-generated candidates (64 per generator). Top: V0 and oracle outcomes; percentages of all candidates (V0 pass) and of V0-passing candidates (faulty). ``import'': rejected by the import check of the sandbox; ``runtime'': exception while building or solving. Bottom: detection of the 12 oracle-faulty candidates (48 pairs) and strict false alarms on the 101 oracle-equivalent candidates (404 pairs, less those with only region-only flags); R and T are the random and targeted arms. V6 counts models.}
+  \caption{Held-out cohort of 128 \ac{LLM}-generated candidates (64 per generator). Top: V0 and oracle outcomes; percentages of all candidates (V0 pass) and of V0-passing candidates (faulty). V0 failures are counted in order: contract failures first, which the note splits into runtime errors (an exception while building or solving), imports that the import check of the sandbox rejects and imports of names that do not exist, then candidates proven infeasible. Bottom: detection of the 12 oracle-faulty candidates (48 pairs) and alerts on the 101 oracle-equivalent candidates, the provisional negatives, over the same 404 pairs (101 models) in every row: strict false alarms and, separately, region-only flags. R and T are the random and targeted arms. V6 counts models.}
   \label{tab:llm_cohort}
 \end{table}
 
@@ -118,7 +118,7 @@ V4 and V5 flag none of the 48 faulty pairs, on either arm and at any budget, and
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \input{tables/tab_stats_holm}
-  \caption{Exact two-sided McNemar tests on model-level outcomes (flagged on any replicate). Rows 1--5 form the pre-registered Holm family. $b$: models flagged only by A; $c$: only by B; ``Res./elig.'': models with both outcomes resolved / eligible models. A$-$B is the difference in detection rates, for row~4 in false-alarm rates. E: exploratory, not adjusted; D: descriptive, no discordant pair. Rows~2 and E4 have the same discordant counts.}
+  \caption{Exact two-sided McNemar tests on model-level outcomes (flagged on any replicate). Rows 1--5 form the pre-registered Holm family. $b$: models flagged only by A; $c$: only by B; ``Res./elig.'': models with both outcomes resolved / eligible models. A$-$B is the difference in detection rates, for row~4 in false-alarm rates. E1--E3: exploratory, not adjusted; D: descriptive, no discordant pair. Rows~2 and E3 have the same discordant counts.}
   \label{tab:stats_holm}
 \end{table}
 
@@ -137,7 +137,7 @@ The three other comparisons have $p_{\mathrm{Holm}}=1$. V6 and V5 raise no false
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \input{tables/tab_pareto}
-  \caption{Cost and recall at the model level. Solver rows sum calls and recorded wall time over the faulty models and their four replicates. ``API'': list price of V6 usage at batch rates. ``Strict FA'': flagged references and controls / 41, or flagged oracle-equivalent candidates / 101; ``r.o.'': region-only flag on N3. ``Frontier'': not dominated within the same cohort and denominator on calls, time, \ac{API} cost, recall and per-control false-alarm rates. Rows with unresolved models or without per-model latency are not ranked.}
+  \caption{Cost and recall at the model level, in three blocks: solver configurations on the 106 controlled mutants, the critic and the cascade on the same mutants, and the held-out \ac{LLM} candidates. Det./res./elig.: detected / resolved / eligible models; recall is detected / eligible, for V5 detected / resolved. Solver calls are physical solves over the faulty models and their four replicates, integer polishing included. Warm counts the candidate solves and the online probe or V4 solves with a filled reference cache; cold adds the solves that build the reference-cache entries a configuration reads. s: summed solver compute time with a warm cache (solve wall time plus model build time), not elapsed time. N3 r.o.: region-only flag on the control N3. ``API'': list price of V6 usage at batch rates. ``Strict FA'': flagged oracle-equivalent candidates / 101. Frontier: not dominated within the cohort, among all executed eligible configurations, on calls, compute time, \ac{API} cost, recall and the strict false-alarm rate of each control, under the warm and under the cold convention; +r.o.\ ranks the warm convention with the N3 region-only flag as a further objective. Rows with unresolved models are not ranked.}
   \label{tab:pareto}
 \end{table}
 
@@ -146,7 +146,7 @@ The three other comparisons have $p_{\mathrm{Holm}}=1$. V6 and V5 raise no false
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{fig_pareto_cost_recall}
-  \caption{Recall of selected validators against solver calls on the 106 controlled mutants (left, recall axis broken between 36\% and 84\%) and \ac{API} cost of V6 and of the V5+V6 cascade (right). Filled markers lie on the Pareto frontier, connected by the grey step line. \Cref{tab:pareto} lists all rows.}
+  \caption{Recall of every solver configuration of \Cref{tab:pareto} against its solver calls with a warm reference cache, on the 106 controlled mutants (left; the recall axis is broken between 36\% and 83\%, marked on both edges), and \ac{API} cost of V6 and of the V5+V6 cascade on the same models (right). Filled markers are on the warm-cache frontier, faded markers are dominated, hollow markers (V5) leave models unresolved and are not ranked, and a ring marks a configuration on the cold-cache frontier only. Membership is decided on all objectives of \Cref{tab:pareto}, not on calls and recall alone, so a frontier member need not dominate in this projection. V5 recall is over the models it resolves. Unlabelled markers are identified by the key and listed in \Cref{tab:pareto}.}
   \label{fig:pareto}
 \end{figure}
 

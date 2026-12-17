@@ -1,4 +1,4 @@
-# STATE (updated 2026-12-15)
+# STATE (updated 2026-12-17)
 
 **Phase:** 2, build. MUST-only scope covers F1 and F2 with public or synthetic inputs. Supervisors approved Q1–Q7 on 7 Dec. See [meeting minutes](meetings/2026-12-07-minutes.md).
 
@@ -14,13 +14,20 @@
 - G4 full V6 returned 1,300/1,300 valid votes across 260 models in 313.173 s for $4.21563820 at list rates. V6 flagged 106/106 faulty mutants and 12/12 oracle-faulty held-out candidates. It raised zero flags on each control type and on the 101 provisionally equivalent held-out candidates. Offline replay reproduced the critic and statistical summaries byte for byte. All five pre-registered comparisons ran. [V6 results](../results/v6_critic/summary.md) · [Final statistical summary](../results/final/stats_summary.md)
 - Thesis LaTeX initialized in `thesis/` (FAU template, 7 chapters). First drafts of Chapters 2–5 and a 32-entry `thesis/bibtex.bib` are written but not compiled or committed. Chapter 4 has no open TODOs (McNemar, Holm and Wilson cited; exact p-values with α = 0.05 as a reference only; V5/S line counts for RT-3). Chapter 5 (results) draws all tables and figures from `scripts/export_thesis_artifacts.py`, which reads only the saved summaries and needs matplotlib in `.venv` (not yet a declared dependency). D-005 has a dated post-freeze erratum on the X/W cost stage (code fixes expression decisions without a band). Open: 2 TODOs in Chapter 2 (LM4OPT section, Luo et al.), 1 in Chapter 3 (software references), 1 in Chapter 5 (D-004 manual labels of the 12 faulty candidates), page counts (no TeX engine; Chapter 4 ~12–13 pages vs. 9–11 target, Chapter 5 ~11–12 estimated), the D-004 appendix of per-class visibility arguments, and the matriculation number, start date and chair line on the title page.
 
+- **Referee revision, Pass 1 (17 Dec, uncommitted; no API calls, raw archives untouched).** [OR-10 report](../results/or10_diagnosis/report.md): the three contradictory V4 records are HiGHS 1.16.1 presolve defects, not transformation or mutant errors. A presolve-off re-check of all 6,969 archived V4 flags finds exactly these three subchecks to be artefacts. Removing them changes only random-arm V4 counts (R@5/10/25: one pair and one model fewer; A2 1/16 → 0/16) and no control, targeted-arm, Holm-family, Table 9 or Table 13 number. `experiments/run_stats.py` and `scripts/export_thesis_artifacts.py` now replay the archives offline. They rank every executed configuration under the draft, warm-cache and cold-cache conventions. They also report the V5 yield and skips, an unconditional 0/404 held-out table with region-only columns, the OR-14 V0 hierarchy, the OR-06 split (66/1,016/406), specification-level sign-flip p-values and class-level Wilson intervals. Tables 9 and 11–13 and Figures 1–3 are regenerated and the Chapter 5 captions updated. Three new tables (`tab_stats_spec_sensitivity`, `tab_class_model_wilson`, `tab_pareto_costs`) are exported but not yet `\input`.
+
 ## Next
+
+- Decide the OR-10 handling. Recommendation: quarantine the three subchecks in a dated post-freeze note to D-005, print archived and adjudicated counts side by side, and do not rerun V4.
+- Pass 2 of the referee revision: Chapter 5 body text (frontier and cost paragraphs, "84.5%", "No candidate failed the contract", "every correct model passes V5", "88%" → "87.5%", H2c cost scope), and placement of the three new tables.
 
 - Review the 12 oracle-faulty held-out candidates and record D-004 labels. Record the first labels for the repeat subset by **1 Jan** and complete blind relabeling by **15 Jan**.
 - Send the progress pieces agreed under Q6 and record each send. Sent so far: none.
 - Supervisor meeting **11 Jan**. Experiment freeze **15 Jan**. Full draft **24 Jan**. Submission **31 Jan 2027**.
 
 ## Open items
+
+- Ledger checks found two differences. SQ3 at T@5 is 60/104 scheduled but 60/100 auditable, because the four skips are all D2 (the review gives 60/102). The Sprint 3A summary counts skip-only models as resolved (C1 7/8), while the statistics count them as unavailable (7/7).
 
 - Confirm weekly thesis capacity. The current plan assumes 20 hours a week and half capacity from 22 Dec to 1 Jan.
 - Keep the Opt-Judger overlap and other unverified competitor claims provisional. Reopen K1 if verified full-text evidence meets the D-001 condition. Record later literature findings in a dated addendum.
