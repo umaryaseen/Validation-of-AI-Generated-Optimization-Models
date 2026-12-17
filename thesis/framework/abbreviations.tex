@@ -3,11 +3,14 @@
 
 % The acronym package is loaded with [printonlyused]: an entry appears in the
 % list only after it is used with \ac, \acs, \acl, \acp or \acf in the text.
-% TODO(Umar): confirm the intended expansion of CI (here: confidence interval,
-% for the Wilson intervals) and of RSS (here: resident set size, for the sandbox
-% memory watchdog) once the chapters that use them are written.
-\begin{acronym}[JSONL] % [JSONL] sets the label width: the longest acronym
+% CI is used for the Wilson confidence intervals, RSS for the memory limit of
+% the sandbox worker (Chapter 4). OR stands only for Operations Research: the
+% combined verdict of two validators is written V5~$\lor$~V6, never "OR".
+% Validator IDs (V0--V6, X, S, W) are not abbreviations; their key is the
+% validator table of Chapter 4 (label tab:validators).
+\begin{acronym}[SHA-256] % [SHA-256] sets the label width: the longest acronym
     \acro{API}{Application Programming Interface}
+    \acro{APPSI}{Auto-Persistent Pyomo Solver Interfaces}
     \acro{AST}{Abstract Syntax Tree}
     \acro{CFLP}{Capacitated Facility Location Problem}
     \acro{CI}{Confidence Interval}
@@ -20,5 +23,7 @@
     \acro{MILP}{Mixed-Integer Linear Programming}
     \acro{OR}{Operations Research}
     \acro{RSS}{Resident Set Size}
+    \acro{SHA256}[SHA-256]{Secure Hash Algorithm~2 with a 256-bit digest}
     \acro{SMT}{Satisfiability Modulo Theories}
+    \acro{YAML}{YAML Ain't Markup Language}
 \end{acronym}

@@ -3,7 +3,7 @@
 \toprule
  & & & \multicolumn{2}{c}{\textbf{Solves}} & \multicolumn{3}{c}{\textbf{Reference cache}} & \multicolumn{2}{c}{\textbf{Calls}} \\
 \cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}
-\textbf{Configuration} & \textbf{Logical} & \textbf{Draft} & \textbf{cand.} & \textbf{online} & \textbf{lookups} & \textbf{hits} & \textbf{builds} & \textbf{warm} & \textbf{cold} \\
+\textbf{Configuration} & \textbf{Logical} & \textbf{Logged} & \textbf{cand.} & \textbf{online} & \textbf{lookups} & \textbf{hits} & \textbf{builds} & \textbf{warm} & \textbf{cold} \\
 \midrule
 V0 R@1 & 424 & 424 & 776 & 0 & 0 & 0 & 0 & 776 & 776 \\
 V1 nominal & 424 & 848 & 784 & 0 & 424 & 392 & 64 & 784 & 848 \\
@@ -37,7 +37,7 @@ V5 T@10 & 4,240 & 7,775 & 7,775 & 0 & 0 & 0 & 0 & 7,775 & 7,775 \\
 
 \smallskip
 
-\begin{minipage}{\linewidth}\raggedright Calls. Logical: comparisons of candidate and specification. Draft: the draft's accounting, one candidate and one reference call per comparison plus the online solves. Cand.: physical candidate solves, integer polishing included. Online: probe solves, or V4 transformations and witnesses. Builds: solves that construct the distinct reference-cache entries the configuration reads. Warm: cand.\ + online; cold: warm + builds.\end{minipage}
+\begin{minipage}{\linewidth}\raggedright Calls. Logical: comparisons of candidate and specification. Logged: the solves the run records, one candidate and one reference solve per comparison, even when the reference came from the cache, plus the online solves; for V4 and V5 the recorded suite calls. Cand.: physical candidate solves, integer polishing included. Online: probe solves, or V4 transformations and witnesses. Builds: solves that construct the distinct reference-cache entries the configuration reads. Warm: cand.\ + online; cold: warm + builds.\end{minipage}
 
 \medskip
 
@@ -45,7 +45,7 @@ V5 T@10 & 4,240 & 7,775 & 7,775 & 0 & 0 & 0 & 0 & 7,775 & 7,775 \\
 \toprule
  & & \multicolumn{2}{c}{\textbf{Solves}} & \multicolumn{2}{c}{\textbf{Reference cache}} & \multicolumn{2}{c}{\textbf{Compute}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-\textbf{Configuration} & \textbf{Draft} & \textbf{cand.} & \textbf{online} & \textbf{reused} & \textbf{builds} & \textbf{warm} & \textbf{cold} \\
+\textbf{Configuration} & \textbf{Logged} & \textbf{cand.} & \textbf{online} & \textbf{reused} & \textbf{builds} & \textbf{warm} & \textbf{cold} \\
 \midrule
 V0 R@1 & 45 & 45 & 0 & 0 & 0 & 45 & 45 \\
 V1 nominal & 112 & 46 & 0 & 66 & 5 & 46 & 51 \\
@@ -79,4 +79,4 @@ V5 T@10 & 252 & 236 & 1 & 0 & 0 & 237 & 237 \\
 
 \smallskip
 
-\begin{minipage}{\linewidth}\raggedright Seconds of summed solver compute (solve wall time plus model build time), not elapsed time; the archives timestamp only the run, so elapsed time per configuration cannot be recovered. Draft: the draft's sum, which includes the reused reference time. For V5, online is the audit's own time without solves; V4 and V5 drafts are the recorded suite wall times.\end{minipage}
+\begin{minipage}{\linewidth}\raggedright Seconds of summed solver compute (solve wall time plus model build time), not elapsed time; the archives timestamp only the run, so elapsed time per configuration cannot be recovered. Logged: the summed recorded times, which include the reused reference time; for V4 and V5 the recorded suite wall times. For V5, online is the audit's own time without solves.\end{minipage}

@@ -65,7 +65,7 @@
 % PDF SETTINGS
 % ##################################################
 \usepackage[
-    colorlinks=false,
+    hidelinks,              % links stay active; no coloured frames (pdfborder 0 0 0)
    	linkcolor=black,
    	citecolor=black,
   	filecolor=black,
@@ -223,7 +223,8 @@ style=authoryear,
 sortcites=true,
 maxcitenames=2,
 mincitenames=1,
-maxbibnames=100,
+maxbibnames=3,      % author lists: up to three names in full,
+minbibnames=3,      % longer lists (and "and others") as three names + et al.
 date=year,
 url=false,
 urldate=long,
@@ -247,6 +248,23 @@ hyperref=true,
 \setcounter{biburlnumpenalty}{9000} % break URLs on numbers
 \setcounter{biburllcpenalty}{9000}  % break URLs on lower case letters
 \setcounter{biburlucpenalty}{9000}  % break URLs on upper case letters
+
+% Eprint identifiers are linked and never split: the line may break before
+% the identifier (after "arXiv:" or "OpenReview:"), not inside it.
+\DeclareFieldFormat{eprint:arxiv}{%
+  arXiv\addcolon\space
+  \ifhyperref
+    {\href{https://arxiv.org/abs/#1}{\mbox{\nolinkurl{#1}}}}
+    {\mbox{\nolinkurl{#1}}}%
+  \iffieldundef{eprintclass}
+    {}
+    {\addspace\mkbibbrackets{\thefield{eprintclass}}}}
+\DeclareFieldFormat{eprint:OpenReview}{%
+  OpenReview\addcolon\space
+  \ifhyperref
+    {\href{https://openreview.net/forum?id=#1}{\mbox{\nolinkurl{#1}}}}
+    {\mbox{\nolinkurl{#1}}}}
+\DeclareFieldAlias{eprint:openreview}{eprint:OpenReview}
 
 
 % ##################################################

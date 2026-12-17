@@ -383,6 +383,9 @@ def table_controls(inp: Inputs) -> str:
 
     order = ["V0@25", "V1", "V2@25", "V3@25", "X_c2r", "X_r2c", "S", "W",
              "V4@R@25", "V4@T@25", "V5@R@25", "V5@T@25", "V6"]
+    # Display labels name arm and budget (V0 runs on the R suite; V1 on one nominal instance per replicate).
+    CONTROL_ROW_LABELS = {"V0@25": "V0 R@25", "V1": "V1 nominal", "V2@25": "V2 R@25", "V3@25": "V3 T@25",
+                          "V4@R@25": "V4 R@25", "V4@T@25": "V4 T@25", "V5@R@25": "V5 R@25", "V5@T@25": "V5 T@25"}
     lines = [
         "\\begin{tabular}{@{}llrrrrrr@{}}",
         "\\toprule",
@@ -392,7 +395,7 @@ def table_controls(inp: Inputs) -> str:
     for i, row in enumerate(order):
         if i in (4, 8, 12):
             lines.append("\\midrule")
-        name = tt(row) if row.startswith("X_") else row
+        name = tt(row) if row.startswith("X_") else CONTROL_ROW_LABELS.get(row, row)
         cells = []
         for control in CONTROLS:
             count, region = rows[row][control]
@@ -439,7 +442,7 @@ def table_llm(inp: Inputs) -> str:
         " & & \\multicolumn{2}{c}{\\textbf{V0 failures}} & \\multicolumn{3}{c}{\\textbf{Oracle on V0 passes}} \\\\",
         "\\cmidrule(lr){3-4}\\cmidrule(l){5-7}",
         "\\textbf{Generator} & \\textbf{V0 pass} & \\textbf{contract} & \\textbf{infeasible} & \\textbf{faulty}"
-        " & \\textbf{equiv.} & \\textbf{unres.} \\\\",
+        " & \\textbf{no sep.} & \\textbf{unres.} \\\\",
         "\\midrule",
     ]
     tot_gen = tot_pass = tot_faulty = tot_equiv = tot_unres = 0
@@ -712,18 +715,20 @@ def table_pareto(inp: Inputs) -> str:
         "\\midrule",
         f"V6 & {v6_row['detected']}/{v6_row['n']}/{v6_row['eligible_n']} & 0 & {m['v6_all_usd']:.3f} & -- \\\\",
         f"V6, the {m['models'] - m['v5_unresolved']} models V5 resolves & -- & 0 & {m['v6_resolved_usd']:.3f} & -- \\\\",
-        f"V5+V6 (OR gate) & {gate['detected']}/{gate['n']}/{gate['eligible_n']} & {thousands(m['v5_solver_calls'])} & "
+        f"V5~$\\lor$~V6, V6 on V5 passes & {gate['detected']}/{gate['n']}/{gate['eligible_n']} & "
+        f"{thousands(m['v5_solver_calls'])} & "
         f"{m['cascade_passes_usd']:.3f} & {pct(Count(round(1e6 * m['saving_matched_resolved']), 10**6), 1)}\\,\\% \\\\",
-        f"V5+V6, unresolved routed to V6 & {m['models']}/{m['models']}/{m['models']} & "
+        f"V5~$\\lor$~V6, unresolved also to V6 & {m['models']}/{m['models']}/{m['models']} & "
         f"{thousands(m['v5_solver_calls'])} & {m['cascade_routing_unresolved_usd']:.3f} & "
         f"{pct(Count(round(1e6 * m['saving_matched_all']), 10**6), 1)}\\,\\% \\\\",
         "\\bottomrule", "\\end{tabular}",
-        *note("Savings against V6 on the same models; retrospective projections from the observed per-model V6 usage"
-              " at unchanged cache pricing."),
+        *note("V5~$\\lor$~V6: a model is flagged if V5 or V6 flags it; V5 runs first and V6 only on the models V5"
+              " passes (last row: also on those V5 leaves unresolved). Savings against V6 on the same models;"
+              " retrospective projections from the observed per-model V6 usage at unchanged cache pricing."),
         "", "\\medskip", "",
         "\\begin{tabular}{@{}lrrrrr@{}}",
         "\\toprule",
-        "\\textbf{Held-out LLM candidates} & \\textbf{Models} & \\textbf{Faults det.} & \\textbf{Strict FA}"
+        "\\textbf{Held-out LLM candidates} & \\textbf{Models} & \\textbf{Faults det.} & \\textbf{Strict false alarms}"
         " & \\textbf{V5 calls} & \\textbf{API (USD)} \\\\",
         "\\midrule",
     ]
@@ -735,11 +740,11 @@ def table_pareto(inp: Inputs) -> str:
     eq = llm_rows["V6"]["equivalent_false_alarms"]
     lines += [
         f"V6, 12 faults & 12 & {faults['detected']}/{faults['n']} & -- & 0 & {held['v6_faulty_usd']:.3f} \\\\",
-        f"V5+V6, 12 faults & 12 & {faults['detected']}/{faults['n']} & -- & {thousands(held['v5_calls_faulty'])} & "
-        f"{held['v6_faulty_usd']:.3f} \\\\",
+        f"V5~$\\lor$~V6, 12 faults & 12 & {faults['detected']}/{faults['n']} & -- & "
+        f"{thousands(held['v5_calls_faulty'])} & {held['v6_faulty_usd']:.3f} \\\\",
         f"V6, all V0 passes & {held['v0_passes']} & {faults['detected']}/{faults['n']} & {eq['k']}/{eq['n']} & 0 & "
         f"{held['v6_all_usd']:.3f} \\\\",
-        f"V5+V6, all V0 passes & {held['v0_passes']} & {faults['detected']}/{faults['n']} & {eq['k']}/{eq['n']} & "
+        f"V5~$\\lor$~V6, all V0 passes & {held['v0_passes']} & {faults['detected']}/{faults['n']} & {eq['k']}/{eq['n']} & "
         f"{thousands(held['v5_calls_all'])} & {held['cascade_usd']:.3f} \\\\",
         "\\bottomrule", "\\end{tabular}",
         *note(f"V5 flags none of the {held['v0_passes']} V0 passes, so the cascade routes all of them to V6 and saves no"
@@ -766,7 +771,7 @@ def table_pareto_costs(inp: Inputs) -> str:
         " & & & \\multicolumn{2}{c}{\\textbf{Solves}} & \\multicolumn{3}{c}{\\textbf{Reference cache}}"
         " & \\multicolumn{2}{c}{\\textbf{Calls}} \\\\",
         "\\cmidrule(lr){4-5}\\cmidrule(lr){6-8}\\cmidrule(l){9-10}",
-        "\\textbf{Configuration} & \\textbf{Logical} & \\textbf{Draft} & \\textbf{cand.} & \\textbf{online}"
+        "\\textbf{Configuration} & \\textbf{Logical} & \\textbf{Logged} & \\textbf{cand.} & \\textbf{online}"
         " & \\textbf{lookups} & \\textbf{hits} & \\textbf{builds} & \\textbf{warm} & \\textbf{cold} \\\\",
         "\\midrule",
     ]
@@ -776,7 +781,7 @@ def table_pareto_costs(inp: Inputs) -> str:
         " & & \\multicolumn{2}{c}{\\textbf{Solves}} & \\multicolumn{2}{c}{\\textbf{Reference cache}}"
         " & \\multicolumn{2}{c}{\\textbf{Compute}} \\\\",
         "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(l){7-8}",
-        "\\textbf{Configuration} & \\textbf{Draft} & \\textbf{cand.} & \\textbf{online} & \\textbf{reused}"
+        "\\textbf{Configuration} & \\textbf{Logged} & \\textbf{cand.} & \\textbf{online} & \\textbf{reused}"
         " & \\textbf{builds} & \\textbf{warm} & \\textbf{cold} \\\\",
         "\\midrule",
     ]
@@ -793,16 +798,17 @@ def table_pareto_costs(inp: Inputs) -> str:
             f"{c['reused_reference_seconds']:,.0f} & {c['reference_cache_seconds']:,.0f} & {c['warm_compute_s']:,.0f} & "
             f"{c['cold_compute_s']:,.0f} \\\\")
     lines = [*calls, "\\bottomrule", "\\end{tabular}"]
-    lines += note("Calls. Logical: comparisons of candidate and specification. Draft: the draft's accounting, one candidate"
-                  " and one reference call per comparison plus the online solves. Cand.: physical candidate solves,"
+    lines += note("Calls. Logical: comparisons of candidate and specification. Logged: the solves the run records, one candidate"
+                  " and one reference solve per comparison, even when the reference came from the cache, plus the"
+                  " online solves; for V4 and V5 the recorded suite calls. Cand.: physical candidate solves,"
                   " integer polishing included. Online: probe solves, or V4 transformations and witnesses. Builds:"
                   " solves that construct the distinct reference-cache entries the configuration reads. Warm: cand.\\ +"
                   " online; cold: warm + builds.")
     lines += ["", "\\medskip", "", *seconds, "\\bottomrule", "\\end{tabular}"]
     lines += note("Seconds of summed solver compute (solve wall time plus model build time), not elapsed time; the"
-                  " archives timestamp only the run, so elapsed time per configuration cannot be recovered. Draft:"
-                  " the draft's sum, which includes the reused reference time. For V5, online is the audit's own time"
-                  " without solves; V4 and V5 drafts are the recorded suite wall times.")
+                  " archives timestamp only the run, so elapsed time per configuration cannot be recovered. Logged:"
+                  " the summed recorded times, which include the reused reference time; for V4 and V5 the recorded"
+                  " suite wall times. For V5, online is the audit's own time without solves.")
     lines.append("")
     return "\n".join(lines)
 
@@ -1062,7 +1068,7 @@ PARETO_LABELS: dict[str, tuple[tuple[float, float], str]] = {
 # Marker key of the scatter: colour is the arm or validator, shape the probe combination.
 PARETO_KEY: tuple[tuple[str, str], ...] = (
     ("V0", "V0"), ("V1", "V1"), ("V2", "V2 (R arm)"), ("V3", "V3 (T arm)"), ("V2+X", "+X"), ("V2+XSW", "+XSW"),
-    ("V3 + W (OR)", "+W (OR)"), ("V4", "V4"), ("V5", "V5"),
+    ("V3 + W (OR)", "+W"), ("V4", "V4"), ("V5", "V5"),
 )
 
 
@@ -1131,9 +1137,10 @@ def figure_pareto(inp: Inputs, path: Path) -> None:
     m = inp.stats["cascade_savings"]["mutants"]
     entries = [
         (f"V6, {m['models']}", m["v6_all_usd"], OI["orange"], None),
-        (f"V5+V6, {m['models']}", m["cascade_routing_unresolved_usd"], "white", m["saving_matched_all"]),
+        (rf"V5 $\vee$ V6, {m['models']}", m["cascade_routing_unresolved_usd"], "white", m["saving_matched_all"]),
         (f"V6, {m['models'] - m['v5_unresolved']}", m["v6_resolved_usd"], OI["orange"], None),
-        (f"V5+V6, {m['models'] - m['v5_unresolved']}", m["cascade_passes_usd"], "white", m["saving_matched_resolved"]),
+        (rf"V5 $\vee$ V6, {m['models'] - m['v5_unresolved']}", m["cascade_passes_usd"], "white",
+         m["saving_matched_resolved"]),
     ]
     ys = [3.0, 2.3, 1.0, 0.3]
     for y, (name, usd, face, saving) in zip(ys, entries):

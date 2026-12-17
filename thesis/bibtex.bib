@@ -7,6 +7,12 @@
 % except the standard expansion of venue acronyms (ICML, NeurIPS, EMNLP, IEEE TSE).
 % Exception: the two textbook entries (wolsey2020integer, pochet2006production)
 % were supplied by Umar; see the comment above them.
+% Exception (17 Dec 2026, referee item ED-28): pages and full author names of
+% zhang2026sacopt, abdulrahman2026verisimpl and zhai2025equivamap were taken
+% from their PMLR proceedings pages, those of zhou2026semopt from its ACL
+% Anthology page (2026.findings-emnlp.185), and the four software entries
+% (bynum2021pyomo, huangfu2018highs, harris2020numpy, maciver2019hypothesis)
+% from their Crossref DOI records. Nothing in them was added from memory.
 % Open checks are recorded as TODO comments ABOVE the entry they concern
 % (text outside entries is ignored by biber).
 %
@@ -77,13 +83,13 @@
   note       = {Preprint},
 }
 
-% F. Read 2026-12-06 (full PDF verified).
-% TODO: venue is EMNLP Findings 2026 per the 13 Dec audit; check the ACL Anthology
-% entry and add pages.
+% F. Read 2026-12-06 (full PDF verified). Venue and pages checked against the
+% ACL Anthology page 2026.findings-emnlp.185 on 2026-12-17.
 @inproceedings{zhou2026semopt,
-  author     = {Zhou, Z. and Zhang, W. and Wang, J. and Yang, Y. and Wang, Z. and Hu, S.},
+  author     = {Zhou, Zetong and Zhang, Wentao and Wang, Jingyuan and Yang, Yifan and Wang, Zizhuo and Hu, Shixi},
   title      = {{SemOPT}: Fixing Semantic Errors in {LLM}-based Optimization Modeling via Reward-Guided Search},
   booktitle  = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+  pages      = {3937--3953},
   year       = {2026},
   eprinttype = {arxiv},
   eprint     = {2609.37361},
@@ -91,8 +97,10 @@
 
 % F. Read 2026-11-16 (Fable). Version 1 of 21 Oct 2026. Title as in
 % docs/literature/notes/12_zhang_2026_orsmt.md (the matrix row says "to confirm").
+% shortauthor keeps the citation label apart from SAC-Opt (Y. Zhang et al.).
 @misc{orsmt2026,
   author     = {Zhang, Rui and Zhou, Chenyu and Lin, Jianghao and Wu, Yaoxin and Ge, Dongdong and Song, Wen},
+  shortauthor = {{R. Zhang} and others},
   title      = {{ORSMT}: Unleashing the Potential of Satisfiability Modulo Theories for Semantic Verification and Repair in {LLM}-Based Optimization},
   year       = {2026},
   eprinttype = {arxiv},
@@ -145,12 +153,14 @@
 % ==================================================================
 
 % S. Abstract and summary only. TODO: read before citing details.
+% Pages and author names from the PMLR page (v306, rahman26a), 2026-12-17.
 @inproceedings{abdulrahman2026verisimpl,
-  author     = {{Abdul Rahman}, S. and {Andrade Cuellar}, S. A. and Raissov, G. and Raza, M.},
+  author     = {{Abdul Rahman}, Sumaya and {Andrade Cuellar}, Seckhen Ariel and Raissov, Ghani and Raza, Mohammad},
   title      = {{VeriSimpl}: Robust Optimization Modeling from Natural Language using Simplification-based Verification},
   booktitle  = {International Conference on Machine Learning (ICML 2026)},
   series     = {Proceedings of Machine Learning Research},
   volume     = {306},
+  pages      = {103091--103123},
   year       = {2026},
   eprinttype = {arxiv},
   eprint     = {2607.20474},
@@ -166,24 +176,32 @@
   note       = {Preprint},
 }
 
-% S. Abstract only. arXiv 2025; venue ICML 2026 per the conference page.
-% TODO: verify the ICML 2026 proceedings entry and switch to inproceedings.
-@misc{zhang2025sacopt,
-  author     = {Zhang, Y. and Kang, Q. and Chen, Y. and Wang, Y. and Han, X. and Zhong, T. and Yuan, M. and Ma, C.},
+% S. Abstract only. First posted on arXiv in 2025 (hence the key, which matches
+% matrix.csv); the proceedings version is cited (PMLR page v306, zhang26cb,
+% checked 2026-12-17). shortauthor keeps the citation label apart from ORSMT
+% (R. Zhang et al.).
+@inproceedings{zhang2025sacopt,
+  author     = {Zhang, Yansen and Kang, Qingcan and Chen, Yujie and Wang, Yufei and Han, Xiongwei and Zhong, Tao and Yuan, Mingxuan and Ma, Chen},
+  shortauthor = {{Y. Zhang} and others},
   title      = {{SAC-Opt}: Semantic Anchors for Iterative Correction in Optimization Modeling},
-  year       = {2025},
+  booktitle  = {International Conference on Machine Learning (ICML 2026)},
+  series     = {Proceedings of Machine Learning Research},
+  volume     = {306},
+  pages      = {156194--156210},
+  year       = {2026},
   eprinttype = {arxiv},
   eprint     = {2510.05115},
-  note       = {ICML 2026},
 }
 
-% S. Abstract only.
+% S. Abstract only. Pages and author names from the PMLR page (v267, zhai25a),
+% 2026-12-17.
 @inproceedings{zhai2025equivamap,
-  author     = {Zhai, H. and Lawless, C. and Vitercik, E. and Leqi, L.},
+  author     = {Zhai, Haotian and Lawless, Connor and Vitercik, Ellen and Leqi, Liu},
   title      = {{EquivaMap}: Leveraging {LLMs} for Automatic Equivalence Checking of Optimization Formulations},
   booktitle  = {International Conference on Machine Learning (ICML 2025)},
   series     = {Proceedings of Machine Learning Research},
   volume     = {267},
+  pages      = {74288--74305},
   year       = {2025},
   eprinttype = {arxiv},
   eprint     = {2502.14760},
@@ -295,6 +313,56 @@
 }
 
 % ==================================================================
+% Software (Crossref DOI records, checked 2026-12-17; see the header)
+% ==================================================================
+
+@book{bynum2021pyomo,
+  author     = {Bynum, Michael L. and Hackebeil, Gabriel A. and Hart, William E. and Laird, Carl D. and Nicholson, Bethany L. and Siirola, John D. and Watson, Jean-Paul and Woodruff, David L.},
+  title      = {Pyomo -- Optimization Modeling in Python},
+  edition    = {3},
+  series     = {Springer Optimization and Its Applications},
+  volume     = {67},
+  publisher  = {Springer},
+  year       = {2021},
+  doi        = {10.1007/978-3-030-68928-5},
+}
+
+% Crossref gives initials only.
+@article{huangfu2018highs,
+  author     = {Huangfu, Q. and Hall, J. A. J.},
+  title      = {Parallelizing the Dual Revised Simplex Method},
+  journal    = {Mathematical Programming Computation},
+  volume     = {10},
+  number     = {1},
+  pages      = {119--142},
+  year       = {2018},
+  doi        = {10.1007/s12532-017-0130-5},
+}
+
+@article{harris2020numpy,
+  author     = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and Wieser, Eric and Taylor, Julian and Berg, Sebastian and Smith, Nathaniel J. and Kern, Robert and Picus, Matti and Hoyer, Stephan and van Kerkwijk, Marten H. and Brett, Matthew and Haldane, Allan and del R{\'\i}o, Jaime Fern{\'a}ndez and Wiebe, Mark and Peterson, Pearu and G{\'e}rard-Marchant, Pierre and Sheppard, Kevin and Reddy, Tyler and Weckesser, Warren and Abbasi, Hameer and Gohlke, Christoph and Oliphant, Travis E.},
+  title      = {Array Programming with {NumPy}},
+  journal    = {Nature},
+  volume     = {585},
+  number     = {7825},
+  pages      = {357--362},
+  year       = {2020},
+  doi        = {10.1038/s41586-020-2649-2},
+}
+
+% Crossref lists a third author "Many Contributors"; it is given as "others".
+@article{maciver2019hypothesis,
+  author     = {MacIver, David and Hatfield-Dodds, Zac and others},
+  title      = {Hypothesis: A New Approach to Property-Based Testing},
+  journal    = {Journal of Open Source Software},
+  volume     = {4},
+  number     = {43},
+  pages      = {1891},
+  year       = {2019},
+  doi        = {10.21105/joss.01891},
+}
+
+% ==================================================================
 % Software-testing background (matrix status: to-fetch, NOT read)
 % Cited only for the standard definitions of mutation and metamorphic testing.
 % TODO: read the cited sections and add section references before submission.
@@ -346,6 +414,20 @@
   year       = {1979},
 }
 
+% Metadata verified on the Crossref record of the DOI on 2026-12-17; the full
+% text was not read. Cited in Chapter 4 only for its subject (tests for
+% clustered matched-pair binary data), as named in its title.
+@article{yang2010clustered,
+  author     = {Yang, Zhao and Sun, Xuezheng and Hardin, James W.},
+  title      = {A Note on the Tests for Clustered Matched-Pair Binary Data},
+  journal    = {Biometrical Journal},
+  volume     = {52},
+  number     = {5},
+  pages      = {638--652},
+  year       = {2010},
+  doi        = {10.1002/bimj.201000035},
+}
+
 @article{wilson1927probable,
   author     = {Wilson, Edwin B.},
   title      = {Probable Inference, the Law of Succession, and Statistical Inference},
@@ -360,7 +442,9 @@
 % Provisional (P): ICLR 2027 submissions under review. Abstract/reviews only;
 % full texts not verified at the literature freeze of 15 Dec 2026.
 % Authors are not recorded (UNVERIFIED), so no author field is given; the
-% citation label comes from shorttitle. Do not quote numbers from these works.
+% citation label comes from shorttitle, and sortkey files each entry under that
+% label (Pochet, Robbins, Segura, SilentOR, TreasuryOpt; referee item ED-27).
+% Do not quote numbers from these works.
 % Works without a verified primary record (Neuro-Symbolic Verification and
 % Refinement, ReplenishVerifier, Understanding Failure Patterns, VERAS, and the
 % ICLR 2027 version of OptArgus) have no entry and are named in the text only.
@@ -369,6 +453,7 @@
 @misc{optjudger2026,
   title        = {{Opt-Judger}: Fine-Grained Evaluation of {LLM}-Based Optimization Modeling via Feasibility Verification},
   shorttitle   = {{Opt-Judger}},
+  sortkey      = {Opt-Judger},
   howpublished = {Submission to ICLR 2027, under review},
   year         = {2026},
   eprinttype   = {OpenReview},
@@ -378,6 +463,7 @@
 @misc{constraintcoverage2026,
   title        = {Constraint Coverage Guided Hidden Errors Exposure},
   shorttitle   = {Constraint Coverage},
+  sortkey      = {Constraint Coverage},
   howpublished = {Submission to ICLR 2027, under review},
   year         = {2026},
   eprinttype   = {OpenReview},
@@ -387,6 +473,7 @@
 @misc{silentor2026,
   title        = {Right Answer, Wrong Model: Verifying {LLM}-Generated Optimization Models},
   shorttitle   = {{SilentOR}},
+  sortkey      = {SilentOR},
   howpublished = {Submission to ICLR 2027, under review},
   year         = {2026},
   eprinttype   = {OpenReview},
@@ -396,6 +483,7 @@
 @misc{treasuryopt2026,
   title        = {{TreasuryOpt}: Benchmarking {LLMs} on Generating Reliable Optimization Programs},
   shorttitle   = {{TreasuryOpt}},
+  sortkey      = {TreasuryOpt},
   howpublished = {Submission to ICLR 2027, under review},
   year         = {2026},
   eprinttype   = {OpenReview},

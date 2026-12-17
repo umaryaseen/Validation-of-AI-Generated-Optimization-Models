@@ -52,25 +52,25 @@ V5 T@10 & 86/101/106 & 0.851 & 7,775 & 7,775 & 237 & 0 & n.r. & n.r. & n.r. \\
 \midrule
 V6 & 106/106/106 & 0 & 1.416 & -- \\
 V6, the 101 models V5 resolves & -- & 0 & 1.347 & -- \\
-V5+V6 (OR gate) & 101/101/106 & 7,775 & 0.220 & 83.7\,\% \\
-V5+V6, unresolved routed to V6 & 106/106/106 & 7,775 & 0.289 & 79.6\,\% \\
+V5~$\lor$~V6, V6 on V5 passes & 101/101/106 & 7,775 & 0.220 & 83.7\,\% \\
+V5~$\lor$~V6, unresolved also to V6 & 106/106/106 & 7,775 & 0.289 & 79.6\,\% \\
 \bottomrule
 \end{tabular}
 
 \smallskip
 
-\begin{minipage}{\linewidth}\raggedright Savings against V6 on the same models; retrospective projections from the observed per-model V6 usage at unchanged cache pricing.\end{minipage}
+\begin{minipage}{\linewidth}\raggedright V5~$\lor$~V6: a model is flagged if V5 or V6 flags it; V5 runs first and V6 only on the models V5 passes (last row: also on those V5 leaves unresolved). Savings against V6 on the same models; retrospective projections from the observed per-model V6 usage at unchanged cache pricing.\end{minipage}
 
 \medskip
 
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{Held-out LLM candidates} & \textbf{Models} & \textbf{Faults det.} & \textbf{Strict FA} & \textbf{V5 calls} & \textbf{API (USD)} \\
+\textbf{Held-out LLM candidates} & \textbf{Models} & \textbf{Faults det.} & \textbf{Strict false alarms} & \textbf{V5 calls} & \textbf{API (USD)} \\
 \midrule
 V6, 12 faults & 12 & 12/12 & -- & 0 & 0.357 \\
-V5+V6, 12 faults & 12 & 12/12 & -- & 930 & 0.357 \\
+V5~$\lor$~V6, 12 faults & 12 & 12/12 & -- & 930 & 0.357 \\
 V6, all V0 passes & 113 & 12/12 & 0/101 & 0 & 2.204 \\
-V5+V6, all V0 passes & 113 & 12/12 & 0/101 & 9,010 & 2.204 \\
+V5~$\lor$~V6, all V0 passes & 113 & 12/12 & 0/101 & 9,010 & 2.204 \\
 \bottomrule
 \end{tabular}
 

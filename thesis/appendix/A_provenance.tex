@@ -1,0 +1,168 @@
+% !TEX root = ../main.tex
+% Appendix A: provenance and reproducibility.
+% Sources (all read 17 Dec 2026): git log, tag protocol-v1 (2a75fee); run headers in results/*/summary.json;
+% D-005 at ea6004a (line 93) and at protocol-v1 (line 99); experiments/run_stats.py at 60d3e44;
+% experiments/benchmark/{f1,f2}/mutants.yaml; src/optval/validators/v5_audit.py; src/optval/families/{f1_cflp,f2_clsp}.py
+% (requirement groups of S); results/or10_diagnosis/{report.md,oracle_presolve_check.md}.
+% The provenance matrix was generated and checked for coverage (106 of 106 mutants placed once) by a scratch script.
+
+\appendixchapter{Provenance and Reproducibility}\label{chap:app_provenance}
+
+This appendix holds the development record behind the main text: the dates of the protocol and the runs, the repository identifiers, the record of the planned contrasts, the trace from each requirement to its checks, the three quarantined archive records and the replay steps. Times are Central European Time and come from the commit, tag and run records of the repository.
+
+\section{Chronology and Repository Identifiers}\label{sec:app_chronology}
+
+\Cref{tab:app_chronology} lists the dated events. The experiment protocol was drafted before the controlled runs and named the five planned contrasts on 13~December. Its record dates the freeze to 14~December; the tag that fixes it in the repository was created on 15~December at 14:58, after the controlled runs and the pilots and seven minutes before the held-out generation started. The arm, budget and pooling choices of the contrasts were first committed later that day (\Cref{sec:app_crosswalk}). \Cref{tab:app_identifiers} maps the identifiers that the repository and its records use to the terms of the main text.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}L{2.5cm}L{7.6cm}L{4.4cm}@{}}
+    \toprule
+    Date, time & Event & Record \\
+    \midrule
+    7 Dec 2026 & Supervisors approve the scope, the two families and equal weight on reference-based and reference-free validators & meeting minutes \\
+    13 Dec, 17:36 & Decision records accepted; the draft protocol names the five planned contrasts & commit \texttt{ea6004a} \\
+    13 Dec & Mutation sites of all eight specifications listed before any validator ran on them & mutant registries \\
+    13 Dec, 19:55 & F1-base slice complete (gate G1) & commit \texttt{8c1b005} \\
+    14 Dec, 00:12 & Controlled run of V0--V3, X, S and W on the 106 mutants and the 41 reference and control models & run \texttt{20261213T231257Z} \\
+    14 Dec, 00:38 & Both families complete, 134 of 134 build checks pass (gate G2) & commit \texttt{86cc2e3} \\
+    14 Dec, 00:55 & Controlled run of V4 and V5 & run \texttt{20261213T235514Z} \\
+    14 Dec, 15:14 and 15:34 & Pilots v1 and v2 & runs \texttt{20261214T141450Z}, \texttt{20261214T143450Z} \\
+    15 Dec, 14:58 & Literature freeze; protocol tagged (gate G3) & tag \texttt{protocol-v1} on \texttt{2a75fee} \\
+    15 Dec, 15:05 & Held-out generation and evaluation start & run \texttt{20261215T140543Z} \\
+    15 Dec, 16:50 & Held-out run recorded & commit \texttt{aad1e88} \\
+    15 Dec, 17:56 & Critic run; statistics script with the arm, budget and pooling of contrasts 2--5; offline replay (gate G4) & commit \texttt{60d3e44} \\
+    17 Dec & Specification-level sensitivity analysis added; three V4 records quarantined; presolve-off re-check of the 118 first separators & protocol erratum, \Cref{sec:app_or10} \\
+    by 1 Jan 2027 & First labels of the repeat subset (planned) & plan \\
+    by 15 Jan 2027 & Blind relabeling and experiment freeze (planned) & plan \\
+    \bottomrule
+  \end{tabular}
+  \caption[Chronology of the protocol and the runs]{Chronology of the protocol and the runs. Run identifiers start with the UTC start time; the table gives Central European Time.}
+  \label{tab:app_chronology}
+\end{table}
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}L{2.6cm}L{11.9cm}@{}}
+    \toprule
+    Identifier & Meaning \\
+    \midrule
+    \texttt{protocol-v1} & Git tag of the experiment protocol: validators, budgets, tolerances, critic prompt and the five planned contrasts (\Cref{chap:method}) \\
+    D-001 to D-007 & Decision records: contribution and kill criteria (D-001), research questions and hypotheses (D-002), benchmark (D-003), taxonomy and mutation rules (D-004), experiment protocol (D-005), plan and gates (D-006), data policy (D-007) \\
+    G1 to G4 & Milestones: F1-base slice (G1); both families with mutants and controls (G2); pilots and protocol tag (G3); offline replay of the full run (G4) \\
+    RT-1 to RT-7 & Findings of an internal red-team review, adjudicated on 13~December. RT-3 separates the two reference-free categories, V4 (data roles only) and V5 with the rows of S (specification text). RT-4 limits inference to the pooled planned contrasts and asks for Wilson intervals and a dependence statement \\
+    K1 to K4 & Kill criteria of the contribution record. K3: fewer than 25 faulty \ac{LLM}-generated models leads to an evaluation that rests on the mutants, with pooled descriptive rates and Wilson intervals; with 12 faults it applies (\Cref{sec:results_llm}) \\
+    \bottomrule
+  \end{tabular}
+  \caption[Repository identifiers]{Repository identifiers and their meaning in the main text.}
+  \label{tab:app_identifiers}
+\end{table}
+
+\section{Planned Contrasts: Record and Later Choices}\label{sec:app_crosswalk}
+
+\Cref{tab:app_crosswalk} sets the wording of each planned contrast in the protocol record of 13~December, unchanged at the tag, beside the choices that the analysis script fixed on 15~December. The controlled outcomes were known when the script was written; the held-out outcomes do not enter any of the five contrasts. The record also fixes the unit of analysis, one candidate model, and the rule that an unresolved result counts neither as a detection nor as a pass. The specification-level sign-flip analysis (\Cref{tab:stats_spec_sensitivity}) and the display of contrast~4 by kind of control were added on 17~December in response to review.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}L{0.5cm}L{6.1cm}L{7.8cm}@{}}
+    \toprule
+    & Record of 13 Dec & Fixed in the analysis script, 15 Dec \\
+    \midrule
+    1 & V3 vs.\ V2 at $N=10$ on candidates that pass V1 & Faulty mutants that V1 does not flag; no further choice \\
+    2 & V5 vs.\ V4 on classes B2 and D1--D4 & Targeted arm at $N=5$; models with an unresolved or skip-only side excluded and counted (2 of 26) \\
+    3 & V6 vs.\ V5 on detection & V5 on the targeted arm at $N=10$; all 106 mutants; skip-only V5 models excluded and counted (5) \\
+    4 & The same pair on false alarms, per control N1--N5 & One test pooled over the 33 controls, V5 on the targeted arm at $N=10$; \Cref{tab:controls_fp} shows each kind (0 alerts for both) \\
+    5 & Value comparison with X, S and W vs.\ value comparison alone at $N=10$, on candidates that pass V1 & Targeted arm only: V3 with the probes against V3; faulty mutants that V1 does not flag \\
+    \bottomrule
+  \end{tabular}
+  \caption[Record of the planned contrasts]{Record of the five planned contrasts. Middle column: wording of the protocol record of 13~December (commit \texttt{ea6004a}), unchanged at the tag \texttt{protocol-v1}. Right column: choices first committed with the analysis script (commit \texttt{60d3e44}), after the controlled runs. Results: \Cref{tab:stats_holm,tab:stats_spec_sensitivity}.}
+  \label{tab:app_crosswalk}
+\end{table}
+
+\section{Requirement-to-Checker Provenance}\label{sec:app_provenance_matrix}
+
+\Cref{tab:app_provenance} traces each requirement of \Cref{sec:bench_families} to the reference row that encodes it, the issue code of the procedural audit V5, the requirement group of probe~S and the mutants that edit it. Each of the 106 mutants appears once, at the requirement its operator acts on. The direction follows from the operator. Sixty-five mutants relax or replace a requirement, so V5 and S can reveal them whenever the candidate optimum, or a point that S finds, violates the true row. Nineteen only tighten the feasible set. A tightened candidate's optimum meets every requirement, so V5 and S cannot reveal these; the reference-based comparisons, the probes X and W, the relations of V4 and the critic can. The remaining 22 edit the objective, which V5 checks by recomputing the cost and the sense and S does not check. The integrality group of S covers every binary decision, and the domain group covers the bounds of all decisions.
+
+The table makes the shared authorship visible but cannot test it. The same author wrote the specification text, the reference rows, the V5 checks, the rows of S and the mutation operators, so a requirement misread in the text would be misread the same way in every column. The internal cross-checks compare these artifacts with one another: the tests require the reference objective to equal the cost recomputed in Python and S to find no violation at the reference optimum, and V5 raises no alert on the reference models (\Cref{tab:controls_fp}). No second reader derived checks from the text alone, and no small instance was solved by exhaustive enumeration or bounded by an independent derivation. A misreading shared by all columns therefore remains unmeasured, and detection rates are conditional on the operators of the table and on faults that the oracle can confirm (\Cref{sec:bench_contract}).
+
+\begin{table}[p]\renewcommand\arraystretch{1.15}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{2.6cm}L{1.6cm}L{1.9cm}L{1.7cm}L{4.1cm}L{2.0cm}@{}}
+    \toprule
+    Requirement & Reference row & V5 issue code & S group & Mutants that relax or replace it & Mutants that only tighten it \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Family F1}} \\
+    Each customer receives its demand & \eqref{eq:f1_dem} & \texttt{demand} & \texttt{demand} & base: B1\_dem & -- \\
+    Facility load within capacity & \eqref{eq:f1_cap} & \texttt{capacity} & \texttt{capacity} & base: B1\_cap, C1, C2, C2\_rot, C3\_agg; b: C3\_agg & -- \\
+    A closed facility ships nothing & \eqref{eq:f1_cap}, \eqref{eq:f1_lnk} & \texttt{open\_link} & \texttt{capacity} & base: B2\_link, D3; a: B2\_link; b: B2\_link & base: D2; a: D2; b: D2 \\
+    Prerequisite $a$ needs $b$ & \eqref{eq:f1_impl} & \texttt{implication} & \texttt{implication} & a: B1\_impl, C3\_pair, D1\_rev, D3\_excl & a: D1\_two \\
+    At most $K$ open facilities & \eqref{eq:f1_card} & \texttt{cardinality} & \texttt{cardinality} & b: B1\_card, C1\_card & b: D4\_eq \\
+    Open facility ships at least $m_j$ & \eqref{eq:f1_min} & \texttt{min\_shipment} & \texttt{min\_shipment} & b: B1\_min, C1\_min, C2\_minrot & -- \\
+    Each customer has one supplier & \eqref{eq:f1c_asg} & \texttt{assignment} & \texttt{assignment} & c: C3\_assign, D4\_assign & -- \\
+    Assigned demand within capacity & \eqref{eq:f1c_cap} & \texttt{capacity} & \texttt{capacity} & c: B1\_cap, C1\_cap, C2\_rot & -- \\
+    Serve only from open facilities & \eqref{eq:f1c_cap}, \eqref{eq:f1c_lnk} & \texttt{service\_link} & \texttt{service\_link}, \texttt{capacity} & c: B2\_link & -- \\
+    Binary and nonnegative decisions & domains & \texttt{integrality}, \texttt{domain} & \texttt{domains}, integrality & base: A1, A3; a: A1, A3; b: A1, A3; c: A1\_z, A3\_y & base: A2; b: A2 \\
+    No rule outside the text & -- & -- & -- & -- & base: B3; c: B3\_min2 \\
+    Minimize the stated cost & \eqref{eq:f1_obj}, \eqref{eq:f1c_obj} & \texttt{objective}, \texttt{objective\_sense} & -- & base: E1, E2, E3; a: E1, E2\_pair, E3; b: E1, E3; c: E1, E2\_unit, E3 & -- \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Family F2}} \\
+    Stock balance from $I_{p0}$ & \eqref{eq:f2_bal} & \texttt{balance} & \texttt{balance} & base: C3\_off, C3\_I0; a: C3\_I0; c: C3\_I0 & -- \\
+    Period load within capacity & \eqref{eq:f2_cap} & \texttt{capacity} & \texttt{capacity} & base: B1\_cap, C1\_cap, C2\_rot, C3\_cap; b: C1\_cap, C2\_rot & -- \\
+    No setup, no production & \eqref{eq:f2_set} & \texttt{setup\_link} & \texttt{setup\_link} & base: B2\_set, D3; a: B2\_set; b: B2\_set; c: B2\_set & base: D2\_dem; a: D2\_tight; b: D2\_dem; c: D2\_dem \\
+    A setup produces at least $L_p$ & \eqref{eq:f2_lot} & \texttt{min\_lot} & \texttt{min\_lot} & a: B1\_lot, C1\_lot, C2\_lot, D3\_lot & -- \\
+    Incompatible pair not both set up & \eqref{eq:f2_inc} & \texttt{incompatibility} & \texttt{incompatibility} & b: B1\_inc, C3\_inc\_t, D3\_inc & b: D4\_xor \\
+    At most $K^{\mathrm{set}}$ setups per period & \eqref{eq:f2_card} & \texttt{max\_setups} & \texttt{max\_setups} & c: B1\_card, C1\_card & c: C3\_card, D4\_eq \\
+    Binary and nonnegative decisions & domains & \texttt{integrality}, \texttt{domain} & \texttt{domains}, integrality & base: A1, A3\_inv; a: A1, A3\_inv; b: A1, A3\_inv; c: A1 & base: A2; c: A2 \\
+    No rule outside the text & -- & -- & -- & -- & base: B3\_inv \\
+    Minimize the stated cost & \eqref{eq:f2_obj} & \texttt{objective}, \texttt{objective\_sense} & -- & base: E1\_setup, E2\_hq, E3; a: E1\_hold, E2\_srot, E3; b: E1\_setup, E3; c: E1\_hold, E2\_hq, E3 & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption[Requirement-to-checker provenance]{Requirement-to-checker provenance. Reference row: equation of \Cref{sec:bench_families}. V5 issue code: the code the procedural audit records when the requirement fails at the candidate optimum. S group: requirement group whose rows probe~S maximizes; ``integrality'' is the group over binary decisions that the candidate does not declare integer. Mutants by specification (base, a, b, c) with their registry identifiers. ``Relax or replace'': the candidate admits points that violate the requirement. ``Only tighten'': the candidate's feasible set lies inside the specification's. All columns were written by the same author.}
+  \label{tab:app_provenance}
+\end{table}
+
+\section{Quarantined Archive Records}\label{sec:app_or10}
+
+Three archived V4 records contradict a point verified in Python. Each reproduces exactly with the archived settings and disappears when HiGHS~1.16.1 solves the same model with presolve off. In two, a witness solve of MR2 reports infeasibility although the base decisions lie inside the objective band of the scaled instance: F1-c/C3\_assign on instance R/073 and F2-b/C1\_cap on instance P6/008. In the third, the MR3 optimum 5,091.54 of F2-base/A2 on instance R/051 is undercut by a verified point of cost 4,771.22 on the enlarged model. The transformations and the mutant builders are as registered. A re-run of all 6,969 archived V4 flags through the unchanged V4 code with presolve off reproduces the other 6,966.
+
+The three records are quarantined: the archive stays unchanged, V4 was not rerun, and the protocol record carries a dated erratum (17~December~2026) that leaves the protocol itself unchanged. The main text reports adjudicated counts and names the archived counts beside them (\Cref{tab:app_or10}). The two MR2 records change no pair or model count, because both pairs are flagged by other relations; the MR3 record removes one random-arm pair at each budget. A second check re-solved the first separating instance of each of the 118 faulty models with presolve off and found that no oracle label depends on these defects (\Cref{sec:results_oracle_check}).
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Count & Archived & Adjudicated \\
+    \midrule
+    V4 flags of MR2 (cost scaling) & 34 & 32 \\
+    V4 flags of MR3 (capacity monotonicity) & 1,869 & 1,868 \\
+    V4 flags of MR1, MR4, MR5, MR6, MR7 & 950, 601, 645, 419, 2,451 & unchanged \\
+    V4 flagged pairs, random arm, $N=5$, 10, 25 & 113, 120, 129 & 112, 119, 128 \\
+    V4 flagged models, random arm, $N=5$, 10, 25 & 33, 33, 34 & 32, 32, 33 \\
+    V4 flagged pairs of class A2, random arm, each budget & 1 of 16 & 0 of 16 \\
+    Targeted arm, other validators, oracle labels & -- & unchanged \\
+    \bottomrule
+  \end{tabular}
+  \caption[Archived and adjudicated V4 counts]{Archived and adjudicated V4 counts after quarantining the three presolve defects. Flags count subchecks; pairs and models are mutant pairs and models with any V4 flag.}
+  \label{tab:app_or10}
+\end{table}
+
+\section{Offline Replay}\label{sec:app_replay}
+
+The summaries, tables and figures of \Crefrange{chap:benchmark}{chap:results} regenerate without solver or \ac{API} calls from the archived runs. The run archives (\texttt{results/**/*.jsonl}) and the reference caches are not under version control and must be restored first; every summary records the hash of the configuration that produced it. The software versions are Python~3.12.14, Pyomo~6.11.0, HiGHS~1.16.1 through \texttt{highspy}, NumPy~2.5.5 and Matplotlib~3.11.2; the solver version is also recorded in the run summaries. The steps, run from the repository root, are:
+\begin{enumerate}[label=(\arabic*)]
+  \item \texttt{python -m experiments.run\_llm\_eval --config configs/llm\_full.yaml --replay} regenerates the held-out summaries from the run archive and refuses an archive written under another configuration;
+  \item \texttt{python -m experiments.run\_v6\_critic --mode summarize} regenerates the critic summary from the raw responses;
+  \item \texttt{python -m experiments.run\_stats} recomputes the planned contrasts, the sensitivity analysis, the Wilson intervals and the cost accounting from the archives and summaries;
+  \item \texttt{python scripts/export\_thesis\_artifacts.py --results results --thesis thesis} writes the tables and figures; the figures carry no creation date, so repeated exports are byte-identical;
+  \item a hash comparison before and after steps 1--4 confirms that the regenerated files are byte-identical to the stored ones and that the run archives are untouched; on 17~December~2026 this held for all 29 summaries, tables and figures and all 16 archives.
+\end{enumerate}
+The re-check of \Cref{sec:results_oracle_check} is not a replay: \texttt{python scripts/verify\_oracle\_presolve.py} re-solves the 118 separating instances with HiGHS and needs the reference caches and the held-out candidate modules.
