@@ -194,6 +194,18 @@
 }
 \lstset{style=codestyle, numberbychapter=false}
 
+% shell commands (Appendix A): no line numbers; in typewriter type listings sets "-" as a hyphen,
+% so "--config" keeps both hyphens (in \texttt, "--" becomes an en dash)
+\lstdefinestyle{shell}{
+    basicstyle=\footnotesize\ttfamily,
+    numbers=none,
+    columns=fixed,
+    keepspaces=true,
+    breaklines=true,
+    aboveskip=0.4\baselineskip,
+    belowskip=0.4\baselineskip
+}
+
 
 % ##################################################
 % TABLE OF CONTENTS
@@ -278,13 +290,18 @@ hyperref=true,
 % ##################################################
 \usepackage[title,titletoc]{appendix}
 
-% appendix chapter
+% appendix chapter: pages A-1, A-2, ...; the running head names the appendix (the main chapters set
+% their own marks, so without \markboth the head would keep the last mark, "Bibliography")
 \newcommand{\appendixchapter}[1]{
     \cleardoublepage
     \pagenumbering{arabic}
     \renewcommand{\thepage}{\thechapter-\arabic{page}}
     \chapter{#1}
+    \markboth{\appendixname~\thechapter: #1}{}
 }
+
+% first arabic page number after the bibliography; the declaration of authorship resumes it (main.tex)
+\newcounter{mainmatterpage}
 
 
 % ##################################################

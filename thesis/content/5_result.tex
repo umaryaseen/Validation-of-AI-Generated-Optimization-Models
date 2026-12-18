@@ -20,7 +20,7 @@ We report detection on 106 controlled mutants and 12 held-out faults, with false
 \section{Controlled Mutant Detectability Across Validation Families}\label{sec:results_mutants}
 % ======================================================================
 
-\Cref{tab:class_matrix} gives detection per class for the 106 controlled mutants, \Cref{fig:budget_curves} (left) its dependence on the instance budget, and \Cref{fig:class_heatmap} the rates per class with the probe combination on the targeted arm. \Cref{tab:class_model_wilson} in \Cref{chap:app_supplementary} gives the corresponding model counts per class with Wilson intervals.
+\Cref{tab:class_matrix} gives detection per class for the 106 controlled mutants, \Cref{fig:budget_curves} (left) its dependence on the instance budget, and \Cref{fig:class_heatmap} the same detections as rates per class. \Cref{tab:class_model_wilson} in \Cref{chap:app_supplementary} gives the corresponding model counts per class with Wilson intervals.
 
 \begin{table}[tbp]\renewcommand\arraystretch{1.15}
   \centering
@@ -59,7 +59,7 @@ Both validators share a blind spot (\Cref{fig:class_heatmap}). On the targeted a
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{fig_class_heatmap}
-  \caption[Detection rate per error class and validator]{Detection rate (\%) per error class and validator on the 106 controlled mutants, with the data of \Cref{tab:class_matrix} and the targeted probe combination V3+XSW@5 (419 of 424 pairs); the random combination V2+XSW@5 (423 of 424) is in \Cref{tab:class_matrix} only, and it differs in B1, B3 and D1. The last row gives the totals with one decimal. V5 rates are per scheduled pair. Boxes mark the over-restrictive classes A2, B3 and D2, on which the solver-grounded reference-free validators V4 and V5 flag 2 of 56 pairs on the targeted arm at $N=25$.}
+  \caption[Detection rate per error class and validator]{Detection rate (\%) per error class and validator on the 106 controlled mutants, for the eight validator columns of \Cref{tab:class_matrix}: V1 on the nominal instance; the value comparison V2 and V3 at $N=5$, alone and with the probes X, S and W; V4 and V5 on the targeted arm at $N=25$; and V6. Vertical lines separate the reference-based, the solver-grounded reference-free and the critic columns. The last row gives the totals with one decimal. V5 rates are per scheduled pair and V6 rates per model. Boxes mark the over-restrictive classes A2, B3 and D2, on which the solver-grounded reference-free validators V4 and V5 flag 2 of 56 pairs on the targeted arm at $N=25$.}
   \label{fig:class_heatmap}
 \end{figure}
 
@@ -149,15 +149,15 @@ The three other contrasts have $p_{\mathrm{Holm}}=1$. V6 and V5 raise no false a
 \section{Cost, Latency, and Practical Validation Cascades}\label{sec:results_cost}
 % ======================================================================
 
-\Cref{tab:pareto} lists, for every executed configuration, detection, solver calls with a warm and with a cold reference cache, summed solver compute time and \ac{API} cost, in separate blocks for the controlled mutants, the critic and cascade, and the held-out candidates; \Cref{tab:pareto_costs} in \Cref{chap:app_supplementary} separates the accounting into logical comparisons, physical candidate solves, online probe solves, cache hits and cache construction. \Cref{fig:pareto} shows the main trade-offs. Every row has zero strict false alarms, so the frontier is decided by cost and recall. The search space is the set of executed configurations, not all possible cascades.
+\Cref{tab:pareto_solver} lists, for every executed solver configuration on the controlled mutants, detection, solver calls with a warm and with a cold reference cache and summed solver compute time; \Cref{tab:pareto_critic} gives detection, V5 calls and \ac{API} cost of the critic and the cascade on the mutants and on the held-out candidates. \Cref{tab:pareto_calls,tab:pareto_seconds} in \Cref{chap:app_supplementary} separate the solver accounting into logical comparisons, physical candidate solves, online probe solves, cache hits and cache construction, in calls and in seconds. \Cref{fig:pareto} shows the main trade-offs. Every row has zero strict false alarms, so the frontier is decided by cost and recall. The search space is the set of executed configurations, not all possible cascades.
 
-\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+\begin{table}[tbp]\renewcommand\arraystretch{1.0}
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \input{tables/tab_pareto}
-  \caption[Cost and recall at the model level]{Cost and recall at the model level, in three blocks: solver configurations on the 106 controlled mutants, the critic and the cascade on the same mutants, and the held-out \ac{LLM} candidates. The first column names validator, arm and budget. Det./res./elig.: detected / resolved / eligible models; recall is detected / eligible, for V5 detected / resolved. Solver calls are physical solves over the faulty models and their four replicates, integer polishing included. Warm counts the candidate solves and the online probe or V4 solves with a filled reference cache; cold adds the solves that build the reference-cache entries a configuration reads. s: summed solver compute time with a warm cache (solve wall time plus model build time), not elapsed time. N3 r.o.: region-only alert on the control N3. ``API'': list price of V6 usage at batch rates. Frontier: not dominated within the cohort, among all executed eligible configurations, on calls, compute time, \ac{API} cost, recall and the strict false-alarm rate of each control, under the warm and under the cold convention; +r.o.\ ranks the warm convention with the N3 region-only alert as a further objective. Rows with unresolved models are not ranked.}
-  \label{tab:pareto}
+  \input{tables/tab_pareto_solver}
+  \caption[Cost and recall of the solver configurations]{Cost and recall of the solver configurations on the 106 controlled mutants at the model level; the first column names validator, arm and budget. Det./res./elig.: detected / resolved / eligible models; recall is detected / eligible, for V5 detected / resolved. Calls: physical solves on the faulty models and their four replicates, integer polishing included; warm counts the candidate, online probe and V4 solves with a filled reference cache, cold adds the solves that build the cache entries a configuration reads. s: summed solver compute time with a warm cache (solve wall time plus model build time), not elapsed time. N3 r.o.: region-only alert on the control N3. Frontier: not dominated among all executed eligible configurations of the cohort on calls, compute time, \ac{API} cost, recall and the strict false-alarm rate of each control, under the warm and the cold convention; +r.o.\ adds the N3 region-only alert to the warm convention as a further objective.}
+  \label{tab:pareto_solver}
 \end{table}
 
 \emph{Solver-based validators.} With a warm cache, four configurations form the frontier: V2@1 and V3@1, and the same suites with the three probes, V2+XSW@1 and V3+XSW@1. With a cold cache, V0 joins them, and counting the N3 region-only alert as a further objective adds V3 at $N=5$, 10 and~25, which raise none. V2+XSW@1 reaches full recall, 106 of 106 models, with 1,912 solver calls warm (2,288 cold) and 120\,s of compute; the value comparison alone needs $N=25$ for full recall (19,432 calls warm for V3), and V3+X needs $N=5$ (4,955 calls). V4 is dominated, at 17,968 to 35,995 calls for a recall of 0.30--0.31. V5 detects 86 of the 100 models it resolves at $N=5$ and 86 of 101 at $N=10$, with 6 and 5 models unresolved, using 3,881 and 7,775 calls, and is not ranked.
@@ -165,11 +165,20 @@ The three other contrasts have $p_{\mathrm{Holm}}=1$. V6 and V5 raise no false a
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{fig_pareto_cost_recall}
-  \caption[Recall against solver calls and API cost]{Recall of every solver configuration of \Cref{tab:pareto} against its solver calls with a warm reference cache, on the 106 controlled mutants (left; the recall axis is broken between 36\% and 83\%, marked on both edges), and \ac{API} cost of V6 and of the cascade V5~$\lor$~V6 on the same models (right). Filled markers are on the warm-cache frontier, faded markers are dominated, hollow markers (V5) leave models unresolved and are not ranked, and a ring marks a configuration on the cold-cache frontier only. Membership is decided on all objectives of \Cref{tab:pareto}, not on calls and recall alone, so a frontier member need not dominate in this projection. V5 recall is over the models it resolves. Unlabelled markers are identified by the key and listed in \Cref{tab:pareto}.}
+  \caption[Recall against solver calls and API cost]{Recall of every solver configuration of \Cref{tab:pareto_solver} against its solver calls with a warm reference cache, on the 106 controlled mutants (left; the recall axis is broken between 36\% and 83\%, marked on both edges), and \ac{API} cost of V6 and of the cascade V5~$\lor$~V6 on the same models (right; \Cref{tab:pareto_critic}). Filled markers are on the warm-cache frontier, faded markers are dominated, hollow markers (V5) leave models unresolved and are not ranked, and a ring marks a configuration on the cold-cache frontier only. Membership is decided on all objectives of \Cref{tab:pareto_solver}, not on calls and recall alone, so a frontier member need not dominate in this projection. V5 recall is over the models it resolves. Unlabelled markers are identified by the key and listed in \Cref{tab:pareto_solver}.}
   \label{fig:pareto}
 \end{figure}
 
 \emph{Probe cost (H2c).} On the 424 mutant suites at $N=10$ on the targeted arm, X, S and W add 12,419 solver calls and 802.78\,s of recorded time to V3. Together with the 164 control suites, they add 39,789 calls and 2,785.95\,s over 588 paired suites, 67.7 calls and 4.7\,s per suite on average, and raise the 11,760 calls of V3 to 51,549. The added detection is 7 mutant suites and one model. The probes add no strict false alarm and four region-only alerts, all on the four N3 pairs.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.1}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \input{tables/tab_pareto_critic}
+  \caption[Cost and recall of the critic and the cascade]{Cost and recall of the critic V6 and the cascade V5~$\lor$~V6 at the model level, on the 106 controlled mutants (top) and the held-out \ac{LLM} candidates (bottom). Det./res./elig.: detected / resolved / eligible models, as in \Cref{tab:pareto_solver}. V5 calls: solver calls of V5 on the targeted arm at $N=10$. API: list price of V6 usage at batch rates. Strict false alarms: on the 101 held-out candidates without an observed separator.}
+  \label{tab:pareto_critic}
+\end{table}
 
 \emph{LLM critic and cascade.} The full V6 batch of 1,300 requests cost \$4.22 at list price and took 313\,s at the provider. Of these requests, 1,299 (99.92\%) read the cached system prompt. Cached tokens are only 39.8\% of the input tokens, however, because each request carries its own code. On the mutants, V6 costs \$1.416 for 530 requests and reaches full recall without a solver call. The cascade V5~$\lor$~V6 runs V5 first and sends to V6 only the models that V5 passes. On the 101 mutants that V5 resolves at $N=10$, it reaches full recall with 7,775 solver calls and \$0.220 for 75 requests, 83.7\% less \ac{API} cost than V6 on the same 101 models (\$1.347). Sending the five unresolved mutants to V6 as well gives 106 of 106 for \$0.289, 79.6\% less than V6 on all 106. Both savings are retrospective projections from the observed per-model V6 usage at unchanged cache pricing. The cascade routes V5 passes to the critic, so its expected cost depends on the prevalence of faults, the pass rate among correct models and the handling of unresolved cases. On the held-out candidates, V5 flags none of the 113 V0 passes, so the cascade routes all of them to V6 and costs \$2.204 plus 9,010 V5 calls, of which the 12 faults account for \$0.357 and 930 calls.
 

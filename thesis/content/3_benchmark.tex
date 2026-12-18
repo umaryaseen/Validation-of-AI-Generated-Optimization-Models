@@ -238,7 +238,7 @@ Controls are correct models that a semantic validator must not flag. They implem
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}L{2.3cm}L{4.1cm}L{2.6cm}L{4.2cm}C{0.6cm}@{}}
+  \begin{tabular}{@{}L{2.2cm}L{3.9cm}L{2.5cm}L{4.1cm}C{0.6cm}@{}}
     \toprule
     \textbf{Control} & \textbf{F1-base, F1-a, F1-b} & \textbf{F1-c} & \textbf{F2-base, F2-a, F2-b, F2-c} & \textbf{n} \\
     \midrule
@@ -249,10 +249,10 @@ Controls are correct models that a semantic validator must not flag. They implem
     N5 Redundant rows & $x_{ij}\le \bar d\,y_j$, $\sum_i x_{ij}\le \bar d$; $y_a\le1$ (F1-a), $\sum_j y_j\le\lvert J\rvert$ (F1-b) & $\sum_i z_{ij}\le\lvert \mathcal{C}\rvert\,y_j$, $\sum_j y_j\ge1$ & $\sum_t q_{pt}\le\sum_t C_t/a_p$, $I_{pt}\le I_{p0}+\sum_{\tau\le t}C_\tau/a_p$ & 8 \\
     \midrule
     \multicolumn{4}{@{}l}{Reformulations (controls)} & 33 \\
-    \multicolumn{4}{@{}l}{Negative models for strict decision errors: 8 references and 33 controls; region-only alerts reported separately} & 41 \\
+    \multicolumn{4}{@{}l}{Negative models for strict decision errors: 8 references and 33 controls} & 41 \\
     \bottomrule
   \end{tabular}
-  \caption[Negative controls per specification]{Negative controls per specification, with total demand $\bar d=\sum_{i\in \mathcal{C}}d_i$ and remaining demand $\rho_{pt}=\sum_{\tau=t}^{n}d_{p\tau}$. In N1, the side rows of the variants are rewritten in the new variables; $\kappa$ is the declared unit factor of \Cref{def:decision_eq}.}
+  \caption[Negative controls per specification]{Negative controls per specification, with total demand $\bar d=\sum_{i\in \mathcal{C}}d_i$ and remaining demand $\rho_{pt}=\sum_{\tau=t}^{n}d_{p\tau}$. In N1, the side rows of the variants are rewritten in the new variables; $\kappa$ is the declared unit factor of \Cref{def:decision_eq}. Region-only alerts on the 41 negative models are reported separately.}
   \label{tab:bench_controls}
 \end{table}
 

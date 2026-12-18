@@ -112,9 +112,9 @@ A \emph{strict semantic error}, such as a missing linking constraint, a reversed
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}L{2.6cm}L{3.8cm}C{1.4cm}C{1.4cm}C{1.4cm}C{1.6cm}C{1.3cm}@{}}
+  \begin{tabular}{@{}L{2.4cm}L{3.4cm}C{1.5cm}C{1.5cm}C{1.6cm}C{1.7cm}C{1.5cm}@{}}
     \toprule
-    \textbf{Control} & \textbf{Example} & \textbf{Same decision domain} & \textbf{Same normalized cost} & \textbf{LP strength} & \textbf{Decision-equivalent} & \textbf{Isomorphic} \\
+    \textbf{Control} & \textbf{Example} & \textbf{Same decision domain} & \textbf{Same nor\-mal\-ized cost} & \textbf{LP strength} & \textbf{Decision-equiva\-lent} & \textbf{Iso\-mor\-phic} \\
     \midrule
     N1 Equivalent reformulation & Shares $w_{ij}=x_{ij}/d_i$ (CFLP); cumulative production instead of inventory (CLSP) & yes & yes & equal & yes & no \\
     N2 Weak but correct & CFLP without \eqref{eq:lnk}; looser valid constant $\max_t C_t/a_p$ in \eqref{eq:setup} (CLSP) & yes & yes & can weaken & yes & no \\
@@ -147,7 +147,7 @@ so for $\mathbb{P}(E_M)=0.05$, ten instances expose the error with probability $
   \centering
   \footnotesize
   \setlength{\tabcolsep}{2.5pt}
-  \begin{tabular}{@{}L{2.0cm}L{1.7cm}L{2.6cm}L{1.6cm}L{1.4cm}L{1.4cm}L{1.5cm}L{1.3cm}@{}}
+  \begin{tabular}{@{}L{1.9cm}L{1.6cm}L{2.4cm}L{1.6cm}L{1.5cm}L{1.5cm}L{1.5cm}L{1.7cm}@{}}
     \toprule
     \textbf{Work} & \textbf{Version; reading} & \textbf{Evidence trusted} & \textbf{Needs} & \textbf{Discrete logic} & \textbf{Per class} & \textbf{Valid reform.\ as negatives} & \textbf{Instances per verdict} \\
     \midrule
@@ -157,9 +157,9 @@ so for $\mathbb{P}(E_M)=0.05$, ten instances expose the error with probability $
     \textcite{zadorojniy2025agent} & arXiv v2 preprint; full & LLM-written unit tests, mutation coverage & none & no (LP) & no & no & test scenarios \\
     \midrule
     \multicolumn{8}{@{}l}{\textit{Formal, SMT-based and structural verification}} \\
-    ORSMT \parencite{orsmt2026} & arXiv v1 preprint; full & Exact SMT comparison of model and code & model--code pair & partly & per operator (5) & trivial rewrites & 1 \\
+    ORSMT \parencite{orsmt2026} & arXiv v1 preprint; full & Exact SMT comparison of model and code & model--\allowbreak code pair & partly & per operator (5) & trivial rewrites & 1 \\
     FLARE \parencite{robbins2026flare} & arXiv preprint (NeurIPS 2026 poster); full & Lean proofs written by an LLM agent & reference model & yes (MILP pairs) & no & yes & all (proof) \\
-    ORGEval \parencite{wang2025orgeval} & arXiv v1 preprint; full & Graph isomorphism, sufficient certificate & reference model & yes (MILP classes) & no & non-isomorphic ones rejected & 5 random \\
+    ORGEval \parencite{wang2025orgeval} & arXiv v1 preprint; full & Graph isomorphism, sufficient certificate & reference model & yes (MILP classes) & no & non-iso\-morphic ones rejected & 5 random \\
     EquivaMap \parencite{zhai2025equivamap} & ICML 2025; abstract & LLM-found variable mapping, then a check & reference model & n.r. & n.r. & yes & 1 \\
     RPX \parencite{bai2026rpx} & preprint; summary & Instance-level reformulation certificates & original model & n.r. & n.r. & n.r. & 1 \\
     \midrule
@@ -174,7 +174,7 @@ so for $\mathbb{P}(E_M)=0.05$, ten instances expose the error with probability $
   \centering
   \footnotesize
   \setlength{\tabcolsep}{2.5pt}
-  \begin{tabular}{@{}L{2.0cm}L{1.7cm}L{2.6cm}L{1.6cm}L{1.4cm}L{1.4cm}L{1.5cm}L{1.3cm}@{}}
+  \begin{tabular}{@{}L{1.9cm}L{1.6cm}L{2.4cm}L{1.6cm}L{1.5cm}L{1.5cm}L{1.5cm}L{1.7cm}@{}}
     \toprule
     \textbf{Work} & \textbf{Version; reading} & \textbf{Evidence trusted} & \textbf{Needs} & \textbf{Discrete logic} & \textbf{Per class} & \textbf{Valid reform.\ as negatives} & \textbf{Instances per verdict} \\
     \midrule
@@ -185,7 +185,7 @@ so for $\mathbb{P}(E_M)=0.05$, ten instances expose the error with probability $
     TriVAL \parencite{fang2026trival} & preprint; abstract & LLM checks at three stages & none & n.r. & n.r. & n.r. & n.r. \\
     SAC-Opt \parencite{zhang2025sacopt} & ICML 2026; abstract & Semantic anchors reconstructed from code & none & n.r. & n.r. & n.r. & n.r. \\
     \midrule
-    This thesis & -- & LLM critic V6 as comparator to the solver tests & specification and code & yes (F1, F2) & 16 classes & N1--N5, each reported & none \\
+    This thesis & -- & LLM critic V6 as comparator to the solver tests & spec\-i\-fi\-ca\-tion and code & yes (F1, F2) & 16 classes & N1--N5, each reported & none \\
     \bottomrule
   \end{tabular}
   \caption[LLM-based auditing and learned verifiers]{\ac{LLM}-based auditing and learned verifiers for generated optimization models. Columns as in \Cref{tab:related_solver}. OptArgus: version~1; a later version reportedly adds an equivalence stress test (\Cref{sec:bg_concurrent}).}

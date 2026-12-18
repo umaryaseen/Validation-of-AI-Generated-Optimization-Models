@@ -668,15 +668,17 @@ def _display(config: str) -> str:
     return config.replace(" (OR)", "")
 
 
-def table_pareto(inp: Inputs) -> str:
+def table_pareto_solver(inp: Inputs) -> str:
+    """Model-level cost and recall of every solver configuration on the controlled mutants."""
     rows = _solver_rows(inp)
     group = {name: i for i, names in enumerate(PARETO_GROUPS) for name in names}
     lines = [
         "\\begin{tabular}{@{}lrrrrrrccc@{}}",
         "\\toprule",
-        " & & & \\multicolumn{3}{c}{\\textbf{Solver cost}} & & \\multicolumn{3}{c}{\\textbf{Frontier}} \\\\",
-        "\\cmidrule(lr){4-6}\\cmidrule(l){8-10}",
-        " & & & \\multicolumn{2}{c}{\\textbf{calls}} & \\textbf{s} & \\textbf{N3} & & & \\\\",
+        # two header rows, not three: the table must fit one page with its caption (Table 17 was clipped)
+        " & & & \\multicolumn{2}{c}{\\textbf{Calls}} & \\textbf{s} & \\textbf{N3} & \\multicolumn{3}{c}{\\textbf{Frontier}}"
+        " \\\\",
+        "\\cmidrule(lr){4-5}\\cmidrule(l){8-10}",
         "\\textbf{Configuration} & \\textbf{Det./res./elig.} & \\textbf{Recall} & \\textbf{warm} & \\textbf{cold}"
         " & \\textbf{warm} & \\textbf{r.o.} & \\textbf{warm} & \\textbf{cold} & \\textbf{+r.o.} \\\\",
         "\\midrule",
@@ -700,7 +702,12 @@ def table_pareto(inp: Inputs) -> str:
     lines += ["\\bottomrule", "\\end{tabular}"]
     lines += note(f"Every row: 0/{N_CONTROLS} strict false alarms on the reference and control models. V3+W: V3 or W "
                   "flags. n.r.: not ranked, because V5 leaves models unresolved.")
-    lines += ["", "\\medskip", ""]
+    lines.append("")
+    return "\n".join(lines)
+
+
+def table_pareto_critic(inp: Inputs) -> str:
+    """Model-level cost and recall of the critic and the cascade, on the mutants and on the held-out candidates."""
     cascade = inp.stats["cascade_savings"]
     m, held = cascade["mutants"], cascade["held_out"]
     v6_row = next(r for r in inp.stats["pareto"] if r["cohort"] == "controlled mutants" and r["validator"] == "V6")
@@ -708,14 +715,24 @@ def table_pareto(inp: Inputs) -> str:
                 if r["cohort"] == "controlled mutants" and r["validator"] == "V5 + V6 (OR gate)")
     require(abs(v6_row["cost_usd"] - m["v6_all_usd"]) < 1e-9 and abs(gate["cost_usd"] - m["cascade_passes_usd"]) < 1e-9,
             "cascade costs vs Pareto rows")
-    lines += [
+    # V6 on the models V5 resolves: V6 flags every mutant, so it detects each of them, out of the same eligible
+    # population as the cascade row below (matched denominator of the 83.7 % saving).
+    resolved = m["models"] - m["v5_unresolved"]
+    v6_mutants = [r for r in inp.v6["models"] if r["cohort"] == "mutant"]
+    require(len(v6_mutants) == m["models"] == N_MUTANTS and all(r["flagged"] for r in v6_mutants),
+            "V6 flags every controlled mutant")
+    require(v6_row["detected"] == v6_row["n"] == v6_row["eligible_n"] == m["models"], "V6 row covers every mutant")
+    require(gate["n"] == resolved and gate["eligible_n"] == m["models"]
+            and m["coverage_matched_resolved"] == f"{resolved}/{m['models']}", "resolved denominator of the cascade")
+    lines = [
         "\\begin{tabular}{@{}lrrrr@{}}",
         "\\toprule",
         "\\textbf{Critic and cascade, mutants} & \\textbf{Det./res./elig.} & \\textbf{V5 calls} & \\textbf{API (USD)}"
         " & \\textbf{Saving} \\\\",
         "\\midrule",
         f"V6 & {v6_row['detected']}/{v6_row['n']}/{v6_row['eligible_n']} & 0 & {m['v6_all_usd']:.3f} & -- \\\\",
-        f"V6, the {m['models'] - m['v5_unresolved']} models V5 resolves & -- & 0 & {m['v6_resolved_usd']:.3f} & -- \\\\",
+        f"V6, the {resolved} models V5 resolves & {resolved}/{resolved}/{m['models']} & 0 & "
+        f"{m['v6_resolved_usd']:.3f} & -- \\\\",
         f"V5~$\\lor$~V6, V6 on V5 passes & {gate['detected']}/{gate['n']}/{gate['eligible_n']} & "
         f"{thousands(m['v5_solver_calls'])} & "
         f"{m['cascade_passes_usd']:.3f} & {pct(Count(round(1e6 * m['saving_matched_resolved']), 10**6), 1)}\\,\\% \\\\",
@@ -729,7 +746,8 @@ def table_pareto(inp: Inputs) -> str:
         "", "\\medskip", "",
         "\\begin{tabular}{@{}lrrrrr@{}}",
         "\\toprule",
-        "\\textbf{Held-out LLM candidates} & \\textbf{Models} & \\textbf{Faults det.} & \\textbf{Strict false alarms}"
+        " & & \\textbf{Faults} & \\textbf{Strict false} & & \\\\",
+        "\\textbf{Held-out LLM candidates} & \\textbf{Models} & \\textbf{detected} & \\textbf{alarms}"
         " & \\textbf{V5 calls} & \\textbf{API (USD)} \\\\",
         "\\midrule",
     ]
@@ -755,8 +773,8 @@ def table_pareto(inp: Inputs) -> str:
     return "\n".join(lines)
 
 
-def table_pareto_costs(inp: Inputs) -> str:
-    """Appendix: the cost decomposition of every solver configuration on the mutant cohort, calls then seconds."""
+def _cost_rows(inp: Inputs) -> list[Json]:
+    """Solver configurations of the mutant cohort, with their cost decomposition checked for consistency."""
     rows = _solver_rows(inp)
     for r in rows:
         c = r["costs"]
@@ -766,6 +784,11 @@ def table_pareto_costs(inp: Inputs) -> str:
         require(c["reference_lookups"] == c["reference_cache_hits"] + c["reference_cache_entries"], where)
         require(abs(c["warm_compute_s"] - c["candidate_seconds"] - c["online_extra_seconds"]) < 1e-6, where)
         require(abs(c["cold_compute_s"] - c["warm_compute_s"] - c["reference_cache_seconds"]) < 1e-6, where)
+    return rows
+
+
+def table_pareto_calls(inp: Inputs) -> str:
+    """Appendix: the solver calls of every solver configuration on the mutant cohort."""
     calls = [
         "\\begin{tabular}{@{}l*{9}{r}@{}}",
         "\\toprule",
@@ -776,6 +799,26 @@ def table_pareto_costs(inp: Inputs) -> str:
         " & \\textbf{lookups} & \\textbf{hits} & \\textbf{builds} & \\textbf{warm} & \\textbf{cold} \\\\",
         "\\midrule",
     ]
+    for r in _cost_rows(inp):
+        c = r["costs"]
+        calls.append(
+            f"{_display(r['config'])} & {thousands(c['logical_comparisons'])} & {thousands(c['draft_calls'])} & "
+            f"{thousands(c['physical_candidate_solves'])} & {thousands(c['online_extra_solves'])} & "
+            f"{thousands(c['reference_lookups'])} & {thousands(c['reference_cache_hits'])} & "
+            f"{thousands(c['reference_cache_solves'])} & {thousands(c['warm_calls'])} & {thousands(c['cold_calls'])} \\\\")
+    lines = [*calls, "\\bottomrule", "\\end{tabular}"]
+    lines += note("Logical: comparisons of candidate and specification. Logged: the solves the run records, one candidate"
+                  " and one reference solve per comparison, even when the reference came from the cache, plus the"
+                  " online solves; for V4 and V5 the recorded suite calls. Cand.: physical candidate solves,"
+                  " integer polishing included. Online: probe solves, or V4 transformations and witnesses. Builds:"
+                  " solves that construct the distinct reference-cache entries the configuration reads. Warm: cand.\\ +"
+                  " online; cold: warm + builds.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def table_pareto_seconds(inp: Inputs) -> str:
+    """Appendix: the summed solver compute time of every solver configuration on the mutant cohort."""
     seconds = [
         "\\begin{tabular}{@{}l*{7}{r}@{}}",
         "\\toprule",
@@ -786,26 +829,13 @@ def table_pareto_costs(inp: Inputs) -> str:
         " & \\textbf{builds} & \\textbf{warm} & \\textbf{cold} \\\\",
         "\\midrule",
     ]
-    for r in rows:
+    for r in _cost_rows(inp):
         c = r["costs"]
-        name = _display(r["config"])
-        calls.append(
-            f"{name} & {thousands(c['logical_comparisons'])} & {thousands(c['draft_calls'])} & "
-            f"{thousands(c['physical_candidate_solves'])} & {thousands(c['online_extra_solves'])} & "
-            f"{thousands(c['reference_lookups'])} & {thousands(c['reference_cache_hits'])} & "
-            f"{thousands(c['reference_cache_solves'])} & {thousands(c['warm_calls'])} & {thousands(c['cold_calls'])} \\\\")
         seconds.append(
-            f"{name} & {c['draft_seconds']:,.0f} & {c['candidate_seconds']:,.0f} & {c['online_extra_seconds']:,.0f} & "
-            f"{c['reused_reference_seconds']:,.0f} & {c['reference_cache_seconds']:,.0f} & {c['warm_compute_s']:,.0f} & "
-            f"{c['cold_compute_s']:,.0f} \\\\")
-    lines = [*calls, "\\bottomrule", "\\end{tabular}"]
-    lines += note("Calls. Logical: comparisons of candidate and specification. Logged: the solves the run records, one candidate"
-                  " and one reference solve per comparison, even when the reference came from the cache, plus the"
-                  " online solves; for V4 and V5 the recorded suite calls. Cand.: physical candidate solves,"
-                  " integer polishing included. Online: probe solves, or V4 transformations and witnesses. Builds:"
-                  " solves that construct the distinct reference-cache entries the configuration reads. Warm: cand.\\ +"
-                  " online; cold: warm + builds.")
-    lines += ["", "\\medskip", "", *seconds, "\\bottomrule", "\\end{tabular}"]
+            f"{_display(r['config'])} & {c['draft_seconds']:,.0f} & {c['candidate_seconds']:,.0f} & "
+            f"{c['online_extra_seconds']:,.0f} & {c['reused_reference_seconds']:,.0f} & "
+            f"{c['reference_cache_seconds']:,.0f} & {c['warm_compute_s']:,.0f} & {c['cold_compute_s']:,.0f} \\\\")
+    lines = [*seconds, "\\bottomrule", "\\end{tabular}"]
     lines += note("Seconds of summed solver compute (solve wall time plus model build time), not elapsed time; the"
                   " archives timestamp only the run, so elapsed time per configuration cannot be recovered. Logged:"
                   " the summed recorded times, which include the reused reference time; for V4 and V5 the recorded"
@@ -1203,8 +1233,10 @@ def export(results: Path, thesis: Path) -> list[Path]:
                           ("tab_stats_holm.tex", lambda: table_stats(inp)),
                           ("tab_stats_spec_sensitivity.tex", lambda: table_spec_sensitivity(inp)),
                           ("tab_class_model_wilson.tex", lambda: table_class_model_wilson(inp, classes)),
-                          ("tab_pareto.tex", lambda: table_pareto(inp)),
-                          ("tab_pareto_costs.tex", lambda: table_pareto_costs(inp))):
+                          ("tab_pareto_solver.tex", lambda: table_pareto_solver(inp)),
+                          ("tab_pareto_critic.tex", lambda: table_pareto_critic(inp)),
+                          ("tab_pareto_calls.tex", lambda: table_pareto_calls(inp)),
+                          ("tab_pareto_seconds.tex", lambda: table_pareto_seconds(inp))):
         write_text(tables / name, header + builder())
         outputs.append(tables / name)
     style()

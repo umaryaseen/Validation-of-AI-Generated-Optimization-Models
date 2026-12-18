@@ -36,16 +36,27 @@
 \include{content/6_discussion}
 \include{content/7_conclusion}
 
-% Bibliography
+% Bibliography (\sloppy only here: an eprint identifier that cannot be split moves to the next line
+% instead of running into the margin)
+\begingroup
+\sloppy
 \printbibliography
+\endgroup
+\cleardoublepage
+\setcounter{mainmatterpage}{\value{page}}
 
 % Appendices (lettered; page numbers A-1, B-1, ... via \appendixchapter)
 \begin{appendices}
+\crefalias{chapter}{appendix}           % \Cref of an appendix: "Appendix A", not "Chapter A"
 \include{appendix/A_provenance}
 \include{appendix/B_supplementary_tables}
 \end{appendices}
 
-% Declaration of Authorship
+% Declaration of Authorship: the arabic numbering of the main matter resumes after the
+% appendices, so its page number neither repeats a page of Chapter 1 nor continues B-n
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{\value{mainmatterpage}}
 \include{framework/declaration_of_authorship}
 
 

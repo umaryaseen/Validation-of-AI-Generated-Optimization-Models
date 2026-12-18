@@ -18,7 +18,7 @@ This appendix holds the development record behind the main text: the dates of th
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{@{}L{2.5cm}L{7.6cm}L{4.4cm}@{}}
+  \begin{tabular}{@{}L{2.5cm}L{7.5cm}L{4.4cm}@{}}
     \toprule
     Date, time & Event & Record \\
     \midrule
@@ -87,19 +87,18 @@ This appendix holds the development record behind the main text: the dates of th
 
 \section{Requirement-to-Checker Provenance}\label{sec:app_provenance_matrix}
 
-\Cref{tab:app_provenance} traces each requirement of \Cref{sec:bench_families} to the reference row that encodes it, the issue code of the procedural audit V5, the requirement group of probe~S and the mutants that edit it. Each of the 106 mutants appears once, at the requirement its operator acts on. The direction follows from the operator. Sixty-five mutants relax or replace a requirement, so V5 and S can reveal them whenever the candidate optimum, or a point that S finds, violates the true row. Nineteen only tighten the feasible set. A tightened candidate's optimum meets every requirement, so V5 and S cannot reveal these; the reference-based comparisons, the probes X and W, the relations of V4 and the critic can. The remaining 22 edit the objective, which V5 checks by recomputing the cost and the sense and S does not check. The integrality group of S covers every binary decision, and the domain group covers the bounds of all decisions.
+\Cref{tab:app_provenance_f1,tab:app_provenance_f2} trace each requirement of \Cref{sec:bench_families} to the reference row that encodes it, the issue code of the procedural audit V5, the requirement group of probe~S and the mutants that edit it. Each of the 106 mutants appears once, at the requirement its operator acts on. The direction follows from the operator. Sixty-five mutants relax or replace a requirement, so V5 and S can reveal them whenever the candidate optimum, or a point that S finds, violates the true row. Nineteen only tighten the feasible set. A tightened candidate's optimum meets every requirement, so V5 and S cannot reveal these; the reference-based comparisons, the probes X and W, the relations of V4 and the critic can. The remaining 22 edit the objective, which V5 checks by recomputing the cost and the sense and S does not check. The integrality group of S covers every binary decision, and the domain group covers the bounds of all decisions.
 
-The table makes the shared authorship visible but cannot test it. The same author wrote the specification text, the reference rows, the V5 checks, the rows of S and the mutation operators, so a requirement misread in the text would be misread the same way in every column. The internal cross-checks compare these artifacts with one another: the tests require the reference objective to equal the cost recomputed in Python and S to find no violation at the reference optimum, and V5 raises no alert on the reference models (\Cref{tab:controls_fp}). No second reader derived checks from the text alone, and no small instance was solved by exhaustive enumeration or bounded by an independent derivation. A misreading shared by all columns therefore remains unmeasured, and detection rates are conditional on the operators of the table and on faults that the oracle can confirm (\Cref{sec:bench_contract}).
+The tables make the shared authorship visible but cannot test it. The same author wrote the specification text, the reference rows, the V5 checks, the rows of S and the mutation operators, so a requirement misread in the text would be misread the same way in every column. The internal cross-checks compare these artifacts with one another: the tests require the reference objective to equal the cost recomputed in Python and S to find no violation at the reference optimum, and V5 raises no alert on the reference models (\Cref{tab:controls_fp}). No second reader derived checks from the text alone, and no small instance was solved by exhaustive enumeration or bounded by an independent derivation. A misreading shared by all columns therefore remains unmeasured, and detection rates are conditional on the operators of the table and on faults that the oracle can confirm (\Cref{sec:bench_contract}).
 
-\begin{table}[p]\renewcommand\arraystretch{1.15}
+\begin{table}[tbp]\renewcommand\arraystretch{1.15}
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}L{2.6cm}L{1.6cm}L{1.9cm}L{1.7cm}L{4.1cm}L{2.0cm}@{}}
+  \begin{tabular}{@{}L{2.5cm}L{1.6cm}L{2.0cm}L{2.0cm}L{3.9cm}L{1.9cm}@{}}
     \toprule
     Requirement & Reference row & V5 issue code & S group & Mutants that relax or replace it & Mutants that only tighten it \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Family F1}} \\
     Each customer receives its demand & \eqref{eq:f1_dem} & \texttt{demand} & \texttt{demand} & base: B1\_dem & -- \\
     Facility load within capacity & \eqref{eq:f1_cap} & \texttt{capacity} & \texttt{capacity} & base: B1\_cap, C1, C2, C2\_rot, C3\_agg; b: C3\_agg & -- \\
     A closed facility ships nothing & \eqref{eq:f1_cap}, \eqref{eq:f1_lnk} & \texttt{open\_link} & \texttt{capacity} & base: B2\_link, D3; a: B2\_link; b: B2\_link & base: D2; a: D2; b: D2 \\
@@ -112,8 +111,20 @@ The table makes the shared authorship visible but cannot test it. The same autho
     Binary and nonnegative decisions & domains & \texttt{integrality}, \texttt{domain} & \texttt{domains}, integrality & base: A1, A3; a: A1, A3; b: A1, A3; c: A1\_z, A3\_y & base: A2; b: A2 \\
     No rule outside the text & -- & -- & -- & -- & base: B3; c: B3\_min2 \\
     Minimize the stated cost & \eqref{eq:f1_obj}, \eqref{eq:f1c_obj} & \texttt{objective}, \texttt{objective\_sense} & -- & base: E1, E2, E3; a: E1, E2\_pair, E3; b: E1, E3; c: E1, E2\_unit, E3 & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption[Requirement-to-checker provenance, family F1]{Requirement-to-checker provenance, family F1. Reference row: equation of \Cref{sec:bench_families}. V5 issue code: the code the procedural audit records when the requirement fails at the candidate optimum. S group: requirement group whose rows probe~S maximizes; ``integrality'' is the group over binary decisions that the candidate does not declare integer. Mutants by specification (base, a, b, c) with their registry identifiers. ``Relax or replace'': the candidate admits points that violate the requirement. ``Only tighten'': the candidate's feasible set lies inside the specification's. All columns were written by the same author.}
+  \label{tab:app_provenance_f1}
+\end{table}
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.15}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{2.5cm}L{1.6cm}L{2.0cm}L{2.0cm}L{3.9cm}L{1.9cm}@{}}
+    \toprule
+    Requirement & Reference row & V5 issue code & S group & Mutants that relax or replace it & Mutants that only tighten it \\
     \midrule
-    \multicolumn{6}{@{}l}{\emph{Family F2}} \\
     Stock balance from $I_{p0}$ & \eqref{eq:f2_bal} & \texttt{balance} & \texttt{balance} & base: C3\_off, C3\_I0; a: C3\_I0; c: C3\_I0 & -- \\
     Period load within capacity & \eqref{eq:f2_cap} & \texttt{capacity} & \texttt{capacity} & base: B1\_cap, C1\_cap, C2\_rot, C3\_cap; b: C1\_cap, C2\_rot & -- \\
     No setup, no production & \eqref{eq:f2_set} & \texttt{setup\_link} & \texttt{setup\_link} & base: B2\_set, D3; a: B2\_set; b: B2\_set; c: B2\_set & base: D2\_dem; a: D2\_tight; b: D2\_dem; c: D2\_dem \\
@@ -125,8 +136,8 @@ The table makes the shared authorship visible but cannot test it. The same autho
     Minimize the stated cost & \eqref{eq:f2_obj} & \texttt{objective}, \texttt{objective\_sense} & -- & base: E1\_setup, E2\_hq, E3; a: E1\_hold, E2\_srot, E3; b: E1\_setup, E3; c: E1\_hold, E2\_hq, E3 & -- \\
     \bottomrule
   \end{tabular}
-  \caption[Requirement-to-checker provenance]{Requirement-to-checker provenance. Reference row: equation of \Cref{sec:bench_families}. V5 issue code: the code the procedural audit records when the requirement fails at the candidate optimum. S group: requirement group whose rows probe~S maximizes; ``integrality'' is the group over binary decisions that the candidate does not declare integer. Mutants by specification (base, a, b, c) with their registry identifiers. ``Relax or replace'': the candidate admits points that violate the requirement. ``Only tighten'': the candidate's feasible set lies inside the specification's. All columns were written by the same author.}
-  \label{tab:app_provenance}
+  \caption[Requirement-to-checker provenance, family F2]{Requirement-to-checker provenance, family F2. Columns and conventions as in \Cref{tab:app_provenance_f1}.}
+  \label{tab:app_provenance_f2}
 \end{table}
 
 \section{Quarantined Archive Records}\label{sec:app_or10}
@@ -138,6 +149,7 @@ The three records are quarantined: the archive stays unchanged, V4 was not rerun
 \begin{table}[tbp]\renewcommand\arraystretch{1.1}
   \centering
   \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrr@{}}
     \toprule
     Count & Archived & Adjudicated \\
@@ -159,10 +171,24 @@ The three records are quarantined: the archive stays unchanged, V4 was not rerun
 
 The summaries, tables and figures of \Crefrange{chap:benchmark}{chap:results} regenerate without solver or \ac{API} calls from the archived runs. The run archives (\texttt{results/**/*.jsonl}) and the reference caches are not under version control and must be restored first; every summary records the hash of the configuration that produced it. The software versions are Python~3.12.14, Pyomo~6.11.0, HiGHS~1.16.1 through \texttt{highspy}, NumPy~2.5.5 and Matplotlib~3.11.2; the solver version is also recorded in the run summaries. The steps, run from the repository root, are:
 \begin{enumerate}[label=(\arabic*)]
-  \item \texttt{python -m experiments.run\_llm\_eval --config configs/llm\_full.yaml --replay} regenerates the held-out summaries from the run archive and refuses an archive written under another configuration;
-  \item \texttt{python -m experiments.run\_v6\_critic --mode summarize} regenerates the critic summary from the raw responses;
-  \item \texttt{python -m experiments.run\_stats} recomputes the planned contrasts, the sensitivity analysis, the Wilson intervals and the cost accounting from the archives and summaries;
-  \item \texttt{python scripts/export\_thesis\_artifacts.py --results results --thesis thesis} writes the tables and figures; the figures carry no creation date, so repeated exports are byte-identical;
-  \item a hash comparison before and after steps 1--4 confirms that the regenerated files are byte-identical to the stored ones and that the run archives are untouched; on 17~December~2026 this held for all 29 summaries, tables and figures and all 16 archives.
+  \item Regenerate the held-out summaries from the run archive; the script refuses an archive written under another configuration:
+\begin{lstlisting}[style=shell]
+python -m experiments.run_llm_eval \
+    --config configs/llm_full.yaml --replay
+\end{lstlisting}
+  \item Regenerate the critic summary from the raw responses:
+\begin{lstlisting}[style=shell]
+python -m experiments.run_v6_critic --mode summarize
+\end{lstlisting}
+  \item Recompute the planned contrasts, the sensitivity analysis, the Wilson intervals and the cost accounting from the archives and summaries:
+\begin{lstlisting}[style=shell]
+python -m experiments.run_stats
+\end{lstlisting}
+  \item Write the tables and figures; the figures carry no creation date, so repeated exports are byte-identical:
+\begin{lstlisting}[style=shell]
+python scripts/export_thesis_artifacts.py \
+    --results results --thesis thesis
+\end{lstlisting}
+  \item Compare hashes before and after steps 1--4: the regenerated files must be byte-identical to the stored ones and the run archives untouched. On 17~December~2026 this held for all 29 summaries, tables and figures and all 16 archives.
 \end{enumerate}
 The re-check of \Cref{sec:results_oracle_check} is not a replay: \texttt{python scripts/verify\_oracle\_presolve.py} re-solves the 118 separating instances with HiGHS and needs the reference caches and the held-out candidate modules.
