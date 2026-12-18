@@ -1,20 +1,134 @@
 \chapter{Discussion}\markboth{Discussion}{}\label{chap:discussion}
+% Sources: Chapter 5 and its sources; results/final/stats_summary.json
+% (cascade_savings, confirmatory_tests, spec_sensitivity,
+% llm_unconditional.w_review_workload: precision 12/49, Wilson 14.6-38.1%);
+% results/or10_diagnosis/{report.md, oracle_presolve_check.md} (held-out
+% certificates: 10 solver_status, 2 costlier_than_verified_reference).
+% Computed read-only on 17 Dec 2026 (scratchpad scripts, no solver or API call):
+% (1) detection by operator direction, from results/ref_free_mutants/summary.json
+%     with the direction of each mutant in Table A.3: V5 on the targeted arm at
+%     N=25 flags 64/65 loosening models (252/260 pairs), 22/22 objective (88/88)
+%     and 0/19 tightening-only (0/76); the unflagged loosening model F1-b/C1_min
+%     is skipped on all four replicates and flagged by V0 at N=1 on all four
+%     (results/mutants/summary.json). V4 flags 19/65, 11/22 and 4/19 models:
+%     F1-a/D1_two and F2-c/D4_eq on 4/4 replicates, F2-b/D4_xor and
+%     F2-base/B3_inv on 2/4; pair totals 340 (V5) and 131 (V4) match Table 5.1.
+% (2) module size: non-blank lines of the sanitized code in
+%     results/v6_critic/requests.jsonl, 16-35 for the 147 controlled models
+%     (median 22) and 25-59 for the 113 held-out candidates (median 40).
+% (3) critic cost per model at batch list prices: $1.416/106 = 1.3 cents
+%     (mutants), $2.204/113 = 2.0 cents (held-out).
+% Literature as in Chapter 2 (freeze 15 Dec 2026). No company data (industry
+% remarks are arguments from the results).
 
+This chapter interprets the results (\Cref{sec:discussion_interpretation}), derives validation workflows and the tasks that still need an expert (\Cref{sec:discussion_automation}), relates the results to prior work (\Cref{sec:discussion_prior}), and states threats to validity and limitations (\Cref{sec:discussion_threats}).
+
+% ======================================================================
 \section{Interpretation of the Findings}\label{sec:discussion_interpretation}
-% TODO: Answer SQ1-SQ5 in context; relate to the prior measurements in Chapter 2.
+% ======================================================================
 
+\subsection{Errors That Loosen and Errors That Tighten}\label{sec:discussion_direction}
+
+The clearest pattern in the results follows the direction of an error. Of the 106 mutants, 65 relax or replace a requirement, 19 only tighten the feasible set, and 22 change the objective (\Cref{tab:app_provenance}). On the targeted arm at $N=25$, the procedural audit V5 flags all 22 objective mutants, 64 of the 65 loosening ones and none of the 19 tightening ones; the loosening mutant it misses has no optimum to audit and is flagged by the execution check V0. The metamorphic relations of V4 flag four tightening mutants, none of them with imposed integrality (A2) or a too small big-$M$ (D2). The pair-level rate of V5, 80.2\% of the scheduled pairs, thus averages near-complete detection of loosening and objective errors with no detection of tightening.
+
+The reason is structural. A loosening error lets the solver return a decision that violates a requirement, which an audit of the returned optimum or the search of probe S can find. A tightening error returns a decision that meets every requirement at a correctly computed cost, or declares a feasible instance infeasible. That a better decision was excluded is visible only to a check that knows what the specification allows, from a reference (the value comparison, \texttt{X\_r2c}, W) or from a reading of the code (the critic V6). V4 compares the candidate only with itself and catches a tightening only when it breaks a predicted relation, as when an implication or a limit becomes an equality (D1, D4). In our reading, the same limit applies to any test that inspects only returned solutions, such as the generated unit tests of OptiMUS \parencite[\S\,3]{ahmaditeshnizi2023optimus}.
+
+The held-out cohort shows that the asymmetry is not an artefact of the mutation operators. All 12 faults behave as over-restrictive models: ten declare infeasible an instance whose reference optimum is verified feasible, and two return feasible plans that cost more than the verified reference optimum (\Cref{sec:results_oracle_check}). \texttt{X\_c2r}, S, V4 and V5 flag none of them and the value comparison at $N=10$ flags 7, whereas W flags all 48 pairs on the targeted arm at $N=10$. Seeing tightening has a price: a tightening that preserves the optimal value and at least one optimum, such as the control N3, excludes the same kind of decisions as the error D2\_tight, and W sees only the exclusion. It therefore also alerts on 37 of the 101 provisional negatives, and only 12 of its 49 alerts point to an observed fault (24.5\%, Wilson 95\% \ac{CI} 14.6--38.1\%).
+
+\subsection{Why the Critic Detected Every Fault}\label{sec:discussion_critic}
+
+V6 flagged all 106 mutants and all 12 held-out faults (Wilson 95\% \ac{CI} 75.8--100\%) and none of the 142 negative models, with unanimous votes on 259 of the 260 models. This does not show that it is better than other \ac{LLM} auditors such as OptArgus, because the setting favours it: precise specifications written for this study; short sanitized modules of 16 to 35 non-blank lines for the controlled models and 25 to 59 for the held-out candidates; a prompt that names the five kinds of valid reformulation and tells the critic not to flag them; and one error per mutant. The rates of OptArgus come from another setting and are not comparable (\Cref{sec:discussion_prior}).
+
+Even in this setting, detection is not localization: the critic's most frequent class matched the true class for 79.2\% of the mutants, but for only 3 of the 7 big-$M$ mutants (D2) and for none of the 5 mis-encoded links (D3). Its flags carry a rationale, not an executable counterexample, and its five votes are repeated judgments of one model, so their agreement measures stability, not correctness. Its zero false alarms bound the false-alarm rate in this setting by 8.6\% on the references and controls and by 3.7\% on the provisional negatives (upper Wilson limits).
+
+\subsection{Solver Defects as a Source of False Verdicts}\label{sec:discussion_solver}
+
+Three archived V4 verdicts were defects of the HiGHS~1.16.1 presolve, not errors of the models (\Cref{sec:app_or10}): two infeasibility verdicts for decisions verified feasible in plain Python, and a dual bound invalid by at least 320.32. All three disappeared with presolve off, whereas the other 6,966 of the 6,969 archived V4 flags persisted. The oracle labels do not depend on presolve: the first separating instance of each of the 118 faulty models reproduced with presolve off, 95 of them confirmed by a point checked in plain Python (\Cref{sec:results_oracle_check}). The share is small, but a solver-based validator inherits the defects of its solver, and a false infeasibility verdict looks exactly like a detection. Such validation needs its own safeguards (\Cref{sec:method_safeguards}): polished integer values, certificates checked in plain arithmetic, a second solver configuration before a flag blocks a model, the solver version and settings recorded with every verdict, and unresolved outcomes counted neither as passes nor as detections. The re-checks covered flags and first separators, not passes.
+
+\subsection{What the Statistical Analysis Supports}\label{sec:discussion_stats}
+
+In the working analysis, two of the five planned contrasts fall below 0.05 after Holm adjustment: V5 over V4 on the linking, implication and big-$M$ mutants ($p_{\mathrm{Holm}}=0.0295$) and V6 over V5 on all mutants ($p_{\mathrm{Holm}}=3.05\cdot10^{-4}$). Because mutants of one specification share text, reference and template, an exploratory analysis takes the eight specifications as units. V6 then still gains over V5 in all eight (sign-flip $p_{\mathrm{Holm}}=0.0391$), but the gain of V5 over V4, positive in seven, no longer reaches the threshold ($p_{\mathrm{Holm}}=0.0625$). Since the arm, budget and pooling of four contrasts were fixed after the controlled runs (\Cref{sec:app_crosswalk}), all five describe this benchmark rather than support inference beyond it.
+
+The instance-design hypotheses H2b and H2c were untestable on the mutants: the value comparison detects them so quickly that each contrast at $N=10$ had a single discordant model, whereas an exact McNemar test needs at least six, all in one direction, to reach $p<0.05$. On the held-out faults, targeted instances flag 27 of 48 pairs at $N=10$ against 21 for random instances, and 48 against 38 with the probes at $N=1$. These are descriptive counts on 12 faults, five of which are separated on one and the same instance.
+
+% ======================================================================
 \section{What Can Be Automated and Where Expertise Remains Necessary}\label{sec:discussion_automation}
-% TODO: Brief objective 6. Classes that stay below 50% reference-free
-% detection; cost of hand-written V5 checkers (RT-3).
+% ======================================================================
 
+The results support two workflows, one without and one with a trusted reference, such as the earlier version of a regenerated or edited model. \Cref{tab:workflows} summarizes both, with the evidence from \Cref{chap:results}.
+
+\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}L{0.4cm}L{3.7cm}L{4.9cm}L{5.3cm}@{}}
+    \toprule
+    & \textbf{Step} & \textbf{What it settles} & \textbf{Evidence in this thesis} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(a) Without a reference model}} \\
+    1 & Execution and contract check (V0) in a sandbox & models that fail to build, run or honor the interface, or that are proven infeasible & 15 of 128 held-out candidates stopped here: 14 contract failures, one infeasible \\
+    2 & Procedural audit (V5) & loosening and objective errors, each with a requirement violated at a concrete solution & 64 of 65 loosening and 22 of 22 objective mutants, 0 of 19 tightening mutants; no false alarm \\
+    3 & \ac{LLM} critique (V6) of the models that V5 passes or leaves unresolved & tightening errors and whatever the audit misses, without a counterexample & 106 of 106 mutants at 79.6\% less \ac{API} cost than V6 alone; no saving on the held-out cohort \\
+    4 & Expert review & critic flags without solver evidence; ambiguous specification text & -- \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(b) With a reference model}} \\
+    1 & Value comparison with the probes X, S and W on one instance (V2 or V3) & status and value separations; admitted forbidden decisions (\texttt{X\_c2r}, S); excluded allowed decisions (\texttt{X\_r2c}, W) & V2+XSW@1: 106 of 106 mutants with 1,912 solver calls (warm cache); V3+XSW@1: 104 of 106 mutants and 48 of 48 held-out pairs (V2+XSW@1: 38) \\
+    2 & Block on separations and on \texttt{X\_c2r} and S alerts & strict errors with a witness & no strict false alarm on the 41 negative models or the 101 provisional negatives \\
+    3 & Treat W and \texttt{X\_r2c} infeasibility alerts as advisories: search for a counterexample or review & excluded allowed decisions, which a valid tightening also excludes & one alert on N3; alerts on 37 of 101 provisional negatives; 12 of 49 W alerts point to a fault \\
+    \bottomrule
+  \end{tabular}
+  \caption[Recommended validation workflows]{Recommended validation workflows without and with a reference model. Evidence from the controlled mutants and the held-out candidates of \Cref{chap:results}, at the budgets stated there; V5 at $N=25$ on the targeted arm in (a2) and at $N=10$ in the cascade of (a3).}
+  \label{tab:workflows}
+\end{table}
+
+\subsection{Without a Reference}\label{sec:discussion_reffree}
+
+Without a reference, the execution check V0 runs a generated model in a sandbox; 15 of the 128 held-out candidates stopped there. The audit V5 follows, with a hand-written checker per specification (144 source lines here, 77 of them shared) whose every flag names a requirement violated by a concrete solution. The critic then judges every model that V5 passes or leaves unresolved. On the mutants, this cascade V5~$\lor$~V6 detects all 106 models at \$0.289, 79.6\% less \ac{API} cost than V6 alone, or 83.7\% less on the 101 models that V5 resolves. On the held-out cohort, where V5 flagged none of the 113 candidates, it saves nothing and costs \$2.204 plus 9,010 V5 calls. Both savings are projections from the observed per-model usage, and since the critic cost 1.3 to 2.0 US cents per model at batch list prices, V5 earns its place by its counterexamples more than by cost.
+
+\subsection{With a Reference}\label{sec:discussion_refbased}
+
+With a trusted reference, as in regression testing of an edited or regenerated model, V2+XSW@1, the value comparison with the three probes on one random instance, detects all 106 mutants with 1,912 solver calls and 120\,s of compute on a filled reference cache, or 2,288 calls with an empty one; the value comparison alone needs 25 instances (19,432 calls for V3). Targeted instances reach 104 of the 106 mutants with the probes at $N=1$ but suit over-restrictive faults better, with 48 of 48 held-out pairs against 38. Separations, \texttt{X\_c2r} rejections and S violations raised no alert on any of the 142 negative models and can block a model; S would also flag a forbidden decision that is never optimal, which decision equivalence allows, but none occurred here. The infeasibility alerts of W and \texttt{X\_r2c}, which fired once on N3 and on 37 provisional negatives, show only that the candidate excludes decisions the reference allows; they should trigger a search for a counterexample or a review, not a block.
+
+\subsection{Where Expertise Remains Necessary}\label{sec:discussion_expertise}
+
+Four tasks remain with a person who knows the problem. The first is the specification, which every validator, the oracle included, takes as given. The F2-a text, for example, allows lots above the remaining demand, with the surplus kept in stock, whereas the faulty candidates appear to bound each lot by a constant derived from demand; whether a plant may build such stock is a business rule. The second task is the interpretation of region-only alerts, which separates N3 from D2\_tight; the third, the verification of critic flags, which come without a counterexample; and the fourth, the writing of the checks, which encode their author's reading of the specification (\Cref{sec:discussion_threats}). \textcite[\S\S\,3--4]{wasserkrug2024docp} ask that a copilot let its user verify the model; these four tasks are where that verification needs modeling expertise, not a non-expert reading of equations (\S\,4.2.1).
+
+\subsection{Considerations for Industrial Use}\label{sec:discussion_industry}
+
+The thesis used no company data, so these points are arguments from its results, not findings from practice. A parameterized model is re-solved whenever its data change, and an error with a small separating set, like the five held-out faults separated on only one of 250 oracle instances, can stay hidden for many runs. Validation therefore belongs at the time a model is generated or changed, with instances designed for its structure. Every check costs solves: the longest solve here took 2.052 \ac{CPU} seconds, and models that solve in minutes would need smaller budgets. Verdicts need a trace, such as the configuration, instance, solver and prompt fingerprints recorded here (\Cref{sec:method_repro}), and they do not replace the sign-off of the person responsible for the business rules. The thesis makes no claim about the legal or regulatory status of generated models or of such workflows.
+
+% ======================================================================
 \section{Relation to Prior Work}\label{sec:discussion_prior}
-% TODO: Position results against Li and Hai, ORSMT, ReLoop, OptArgus, FLARE
-% and ORGEval without claiming beyond D-001; revisit the late-2026 works in a
-% dated addendum if their full texts become available.
+% ======================================================================
 
-\section{Threats to Validity}\label{sec:discussion_threats}
-% TODO: Internal (same author for mutants and profiles, RT-1), construct
-% (decision equivalence, N4), external (two families), statistical (RT-4).
+On two structured \ac{MILP} families, the results agree with the finding that agreement of optimal values hides errors: 21.9\% of the mutant pairs and 12.3\% of the mutant models pass the nominal check, against 23.8\% of the mutants of \textcite[\S\,7.2]{li2026falsification} and 43.8\% of the proved changes of ORSMT \parencite[Table~43]{orsmt2026}. Populations, operators and checks differ, so the rates agree in direction, not in size, and no comparison below ranks studies.
 
-\section{Limitations}\label{sec:discussion_limitations}
-% TODO: Fixed interface, MILP only, two families, single rater with relabeling.
+\emph{Sound relations.} The relations of \textcite{li2026falsification} flag none of 326 faithful seeds and detect 44.5\% of their mutants with a declared formulation structure and 29.2\% without, never detecting omitted constraints without it (\S\,7.2, Table~2). V4, simplified from them, likewise raised no false alarm, flagged 30.9\% of the pairs and missed every omitted data or linking constraint; V5 closes most of that gap for loosening errors, at the price of a hand-written checker. Agent-written tests for linear programs kill 76\% and 69\% of single mutations in two configurations, but the mutations carry no class labels \parencite[\S\,5, Fig.~6a]{zadorojniy2025agent}.
+
+\emph{Extreme scaling.} ReLoop detects 238 of 240 single-component omissions and flags 64 of 240 checks on intact code \parencite[App.~I, Table~25]{lian2026reloop}. Over-restrictive errors, such as all held-out faults here, lie outside that experiment, and no test in its style was run here.
+
+\emph{Exact comparison.} In ORSMT's edit study, a check of one inclusion direction misses every tightened right-hand side \parencite[Table~43]{orsmt2026}. The probes show the same direction effect on designed \ac{MILP} instances, where \texttt{X\_c2r} and S missed every held-out fault and W flagged all of them. Unlike ORSMT, which decides each instance exactly, the probes sample or search within bounds, so their silence is no proof.
+
+\emph{Structural equivalence.} ORGEval by design treats a reformulation with slack variables or another formulation strength as a different model \parencite[\S\,3.1, p.~5]{wang2025orgeval}. The five kinds of control here are non-isomorphic to their references (\Cref{tab:controls}) and drew no strict alert, at the price of the region-only category, in which instance tests alone cannot tell N3 from an error.
+
+\emph{Proofs.} The \ac{LLM}-only variant of FLARE judges pairs with a reference at 95.1--100\% accuracy, and at 75.9--93.2\% when the implicit assumptions are removed from its prompt \parencite[Tables~1 and~3]{robbins2026flare}. In our interpretation, FLARE and V6 both suggest that an \ac{LLM} judge depends on the assumptions its prompt makes explicit, an effect not measured for V6. A proof judges formulations, not code, and gives no counterexample, but it could clear a region-only alert such as the one on N3, which no finite set of instances can.
+
+\emph{\ac{LLM} auditors.} OptArgus v1 flags 14.7\% of its clean artifacts with the multi-agent system and 51.7\% with a single agent, and its top finding names the correct type in 40.3\% of injected cases \parencite[Tables~1--2]{li2026optargus}. For the reasons in \Cref{sec:discussion_critic}, the zero false alarms of V6 and its 79.2\% localization do not rank the two systems. A later version of OptArgus reportedly adds an equivalence stress test, unverified at the literature freeze (\Cref{sec:bg_concurrent}).
+
+\emph{Generation benchmarks.} OPT-Engine shows that a few side constraints lower the accuracy of generated models, even with a solver in the loop \parencite[\S\,5]{chen2026optengine}. Here, 12 of the 84 executable candidates of the side-constraint variants were faulty and none of the 29 of the canonical specifications: the same direction, on too few candidates for a comparison.
+
+% ======================================================================
+\section{Threats to Validity and Limitations}\label{sec:discussion_threats}
+% ======================================================================
+
+\emph{Shared interpretation.} One author wrote the specifications, the references, the V5 checker, the requirement rows of S, the mutation operators and the instance profiles, so a misreading of a specification would be shared by all of them and invisible to the internal cross-checks (\Cref{sec:app_provenance_matrix}). No second reader derived checks from the text alone, and no small instance was solved by enumeration. The comparison of targeted and random instances on the mutants therefore tests the mechanism, not its generalization, and the independently generated held-out candidates are judged against the same references.
+
+\emph{Labels and the oracle.} The oracle approximates decision equivalence on 220 to 280 instances per specification. An observed separator demonstrates a fault, but its absence is evidence, not proof, and condition~(iii) is checked only for the optimum the solver returns (\Cref{sec:bg_decision}), so the 101 provisional negatives may contain faults, the 37 with a W alert first. The manual labels of the 12 faults were pending at the time of writing. The author assigns them alone, with the critic's prediction of D2 for all twelve visible beforehand, and a blind relabel of four of the twelve (33.3\%) is planned before the experiment freeze on 15~January~2027 (\Cref{sec:method_labels}).
+
+\emph{Statistical conclusions.} The McNemar tests are working-model analyses, the sign-flip analysis over specifications is exploratory, the arm, budget and pooling of four contrasts were fixed after the controlled runs, and per-class cells hold 2 to 11 mutants (\Cref{sec:results_tests}). The 12 held-out faults among 113 executable candidates (10.6\%, Wilson 95\% \ac{CI} 6.2--17.6\%) are fewer than the 25 needed for per-class rates, come from three combinations of generator and specification, and include five separated on the same instance.
+
+\emph{The critic and the solver.} V6 was one model with one prompt at provider-default sampling, from the provider of one of the generators, although a different model. Without a variation of the prompt or a second critic, its absence of false alarms is conditional on this setting. All solver verdicts rest on HiGHS~1.16.1 with fixed tolerances.
+
+\emph{External validity.} The evidence comes from two families with four specifications each, small instances (the longest solve took 2.052 \ac{CPU} seconds), single modules with a fixed interface, single-error mutants and two generators with one prompt. It does not transfer by itself to larger or multi-file models, to scheduling, routing or nonlinear problems, to underspecified descriptions or to other solvers. The literature was frozen on 15~December~2026: four submissions to ICLR 2027, under review at that date, are known by their metadata only, and a later version of OptArgus by its abstract and reviews (\Cref{sec:bg_concurrent}); should one of them report class-wise detection of instance-based tests on such models, the gap of \Cref{sec:bg_research_gap} narrows to instance design.
+
+\emph{Limitations of scope.} The thesis detects errors but does not repair them, and it ran no exact per-instance comparison, no equivalence proof, no critic that also sees the reference and no test in the style of ReLoop. The cost of the hand-written checkers of V5 for larger models is unmeasured, formulation quality is reported but not used for verdicts, the fixed interface excludes data-binding errors, and the 15 execution failures among the held-out candidates are not assigned to error classes. The class frequencies of natural faults asked for by SQ1 remain open until the manual labels are complete.

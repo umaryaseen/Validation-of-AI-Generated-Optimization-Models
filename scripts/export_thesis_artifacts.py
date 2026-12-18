@@ -20,7 +20,8 @@ byte-identical outputs. Internal consistency checks raise ``ValueError`` instead
 Percentages: a share strictly between 0 and 1 never prints as 0 or 100; the exporter adds decimals until it does not
 (423/424 prints as 99.8).
 
-matplotlib is needed for the figures; it is not a runtime dependency of ``optval``.
+matplotlib is needed for the figures; it is not a runtime dependency of ``optval`` and is declared as the
+optional extra ``thesis`` (``pip install -e ".[thesis]"``).
 
 Usage (from the repository root):
     .venv/bin/python scripts/export_thesis_artifacts.py [--results results] [--thesis thesis]

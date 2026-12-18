@@ -1,30 +1,86 @@
 \chapter{Introduction}\markboth{Introduction}{}\label{chap:introduction}
-% TODO: Opening paragraph. LLMs now write optimization models from natural
-% language; a model can parse, solve and return a feasible, bounded solution and
-% still encode the wrong decision problem. Cite the value-agreement evidence
-% summarised in Chapter 2 (Section on correctness criteria).
+% Sources: research question, sub-questions, hypotheses and refutation criteria
+% quoted from the accepted decision record on research questions (dated notes of
+% 13 Dec 2026 summarized in the paragraph after the list); contribution and
+% non-claims from the accepted contribution record; scope and data policy from
+% the benchmark and industry-anchoring records. Numbers from Chapter 5 and its
+% sources (results/*/summary.json, results/final/stats_summary.json).
+% Literature as cited in Chapter 2; OptGen, OptiMUS, the DOCP manifesto and the
+% survey from docs/literature/notes/01, 02, 04 and 05 (sections as recorded
+% there). Written 17 Dec 2026; repository identifiers stay in Appendix A.
 
+Language models translate natural-language problem descriptions into optimization models \parencite[\S\S\,3--4]{ramamonjison2022augmenting}, and systems built on \acp{LLM} formulate, implement and solve linear and mixed-integer programs from structured text \parencite[\S\,3]{ahmaditeshnizi2023optimus}; \textcite[\S\S\,2--3]{xiao2025survey} survey the field. A generated model can parse, run and return a feasible, bounded solution and still encode a different decision problem from the one described. This thesis measures how well practical validation methods detect such semantic errors in parameterized \ac{MILP} models, with and without a reference model, and at what rate of false alarms and cost.
+
+% ======================================================================
 \section{Motivation}\label{sec:intro_motivation}
-% TODO: Why semantic correctness matters for parameterized MILP models that are
-% reused across data instances. No employer data or examples (D-007).
+% ======================================================================
 
+A small change to one constraint shows the problem. In the lot-sizing models of this thesis (\Cref{sec:bench_f2}), item $p\in\mathcal{P}$ can be produced in period $t$ only if a setup $b_{pt}\in\{0,1\}$ is paid, which the big-$M$ row $q_{pt}\le M_{pt}\,b_{pt}$ enforces for the production $q_{pt}$, with $M_{pt}=C_t/a_p$, the capacity of the period in units of the item. A modeler, human or \ac{LLM}, who notices that producing more than the remaining demand $\rho_{pt}=\sum_{\tau=t}^{n}d_{p\tau}$ is pointless may write the tighter row
+\begin{equation*}
+  q_{pt}\le\min\Bigl\{\frac{C_t}{a_p},\ \rho_{pt}\Bigr\}\,b_{pt}.
+\end{equation*}
+In the base specification this is harmless: the row preserves the optimal value and at least one optimal plan on every instance, every optimal plan it keeps is optimal for the original model, and only with zero holding cost can it exclude tied optima (\Cref{prop:n3}); the thesis uses it as the valid control N3. With a minimum lot size, $q_{pt}\ge L_p\,b_{pt}$, as in one variant of the family, the same row becomes the error D2\_tight, because it forbids every lot above the remaining demand, which the specification allows, the surplus staying in stock. With one item and one period, no initial stock, a demand of 5 and a minimum lot of 10, the specified plan produces ten units and keeps five, whereas the tightened model reports that the demand cannot be met (\Cref{sec:bench_n3_d2}).
+
+Such an error is hard to see. The tightened model is separated from the reference on 53 of the 250 oracle instances of the variant, on 12 by a false infeasibility verdict and on 41 by a costlier plan. Yet it passes the comparison of optimal values on the nominal instance and on one random or one targeted instance in each of four replicates, and its plans meet every stated requirement, so an audit of its solutions finds nothing (\Cref{sec:results_controls}). Nor is the example contrived: four candidates that an \ac{LLM} generated for the same variant fail on exactly these 53 instances, and a first reading of the code suggests that all twelve faulty generated candidates of this study bound production by a constant derived from demand (\Cref{sec:results_sq1}).
+
+The example illustrates three observations. First, the validity of a parameterized model is a property over all admissible data \parencite[Def.~2 and \S\,2.2]{wang2025orgeval}, so the same row can be correct in one specification and wrong in another. Second, generated models are usually evaluated by agreement of optimal values with a reference on given instances \parencite[\S\S\,2--3]{xiao2025survey}, which hides 23.8\% of single-error mutants in the study of \textcite[\S\,7.2]{li2026falsification} and 43.8\% of edits proved to change a model in that of ORSMT \parencite[Table~43]{orsmt2026}. Third, an error that tightens a model leaves every solution the model returns valid, so no check of those solutions alone can see it.
+
+\textcite[\S\S\,3--4]{wasserkrug2024docp} require an optimization copilot to let its user verify a generated model; in their bike-hub example, the assistants asked a non-expert to check the equations (\S\,4.2.1). Sound test batteries, exact comparisons with \ac{SMT} solvers, machine-checked proofs and \ac{LLM} auditors have since been proposed for this check (\Cref{chap:background}), but what each detects per error class on models with binary and logical structure, how often it flags correct reformulations and what it costs has not been measured side by side (\Cref{sec:bg_research_gap}). These measurements decide which checks can be automated and which still need an expert.
+
+% ======================================================================
 \section{Problem Statement}\label{sec:intro_problem}
-% TODO: Correctness levels (syntactic, solver-compatible, mathematically valid,
-% semantically faithful, formulation quality) and the gap stated at the end of
-% Chapter 2. Keep the claims within D-001.
+% ======================================================================
 
+A generated model can be correct at five levels (\Cref{sec:bg_correctness}): \emph{syntactically} (it runs and builds a model), \emph{solver-compatible} (the solver returns a status), \emph{mathematically valid} (feasible and bounded whenever the specified problem is), \emph{semantically faithful} (it represents the specified decision problem on every admissible instance) and of good \emph{formulation quality}. This thesis studies the fourth level, which a model can fail while passing the first three, and reports the fifth only for correct reformulations. Semantic faithfulness is measured as \emph{decision equivalence} to a reference model (\Cref{def:decision_eq}): on every admissible instance, the candidate must reach the same solver status and, after a declared change of units, the same optimal value, and each of its optimal decisions must be optimal for the reference. The relation accepts the tighter row above in the base specification and rejects it in the variant with minimum lots. Since no finite test certifies equivalence for all data, an oracle compares candidate and reference on 220 to 280 instances per specification and reports an \emph{observed separator}, an \emph{unresolved} comparison or \emph{no separator observed}, not a proof (\Cref{sec:method_procedure}).
+
+The validation problem is to flag faulty candidates at low cost without flagging correct ones. A validator combines instances, nominal, random or designed to expose an error class, up to an \emph{instance budget}, with a check: a comparison of optimal values, probes of the feasible region, metamorphic relations, an audit of returned solutions or an \ac{LLM} judgment of the code. The thesis asks which combination detects what, per error class, at what false-alarm rate and at what solver and \ac{API} cost, with and without a trusted reference; it does not attempt to prove correctness in general.
+
+% ======================================================================
 \section{Research Questions}\label{sec:intro_rq}
-% TODO: Main research question and SQ1-SQ5 with hypotheses H2a-H2c exactly as
-% in D-002 (do not edit the hypotheses; add dated notes only).
+% ======================================================================
 
+The main research question is:
+\begin{quote}
+For \ac{LLM}-generated, parameterized \ac{MILP} models with binary and logical structure: which semantic modeling errors can instance-based, solver-grounded tests detect, with and without a reference model, and how do they compare with \ac{LLM}-based critique in detection rate, false alarms on correct reformulations, and cost?
+\end{quote}
+Five sub-questions refine it, each stated with its hypothesis and refutation criterion before any experiment was run. Here V0 is the execution and contract check, a mutant is a reference model with one seeded error, and ten instances are the budget $N=10$ (\Cref{chap:benchmark,chap:method}).
+\begin{enumerate}[label=\textbf{SQ\arabic*},leftmargin=*]
+  \item Among V0-passing \ac{LLM}-generated models for the chosen families, which semantic error classes occur, and how often? \emph{Hypothesis:} constraint-side classes (omission, indexing, logic, linearization) make up more than half of the faulty models, and errors are more frequent in side-constraint variants than in canonical ones. \emph{Refuted if} objective and domain classes dominate, or the variants show no difference.
+  \item How many faulty models pass execution and nominal-objective checks, how much do random and error-targeted instances reduce that share at equal solver budget, and why do the remaining misses occur? \emph{H2a} (replication): at least 20\% of faulty mutants pass the nominal check; refuted if the share is below 10\%. \emph{H2b}: at ten instances, the targeted suite detects more of those than random instances, mainly in the domain, misbinding, indexing, implication and big-$M$ classes; refuted if McNemar's test shows no significant difference or random instances are better. \emph{H2c}: on the same instances, probes of the feasible region in both directions detect faulty candidates that the comparison of optimal values misses, mainly omitted or weakened constraints and over-restriction; refuted if there is no significant difference at ten instances.
+  \item Without a reference model, what do metamorphic relations and solution audits detect per class, and at what false-alarm rate? \emph{Hypothesis:} relations raise no false alarms on correct reformulations but detect under 30\% of linking, implication and linearization errors, and solution audits detect clearly more in those classes. \emph{Refuted if} relations detect over 50\% in those classes, or audits add nothing.
+  \item How does an \ac{LLM} critic compare with solver-grounded tests, including on correct reformulations? \emph{Hypothesis:} the critic has the highest reference-free detection rate and a non-zero false-alarm rate, concentrated on weak or unusual correct formulations. \emph{Refuted if} it raises no false alarm on the negatives, or detects less than the solver-grounded tests.
+  \item Which error classes remain undetected by all automated validators, and which cascade is cost-effective? \emph{Hypothesis:} at least one class stays below 50\% reference-free detection; the expected candidates are over-restriction by an invalid big-$M$ and wrongly imposed integrality. \emph{Refuted if} every class is above 50\% for some reference-free cascade.
+\end{enumerate}
+Two refinements recorded before the runs leave the hypotheses unchanged: the solver-grounded comparator of SQ4 is the procedural solution audit V5, and H2c is measured by the incremental detection, added false alarms and solver cost of the probes over the value comparison. The planned split of each miss in SQ2 into an instance that does not expose the error and one that exposes it without changing the optimal value is replaced by categories of probe alerts, which bound no masking rate (\Cref{sec:method_miss}). \Cref{sec:conclusion_answers} reports each outcome against its refutation criterion.
+
+% ======================================================================
 \section{Contributions}\label{sec:intro_contributions}
-% TODO: The five claims of D-001 (testable class subset, benchmark, targeted
-% instance method, detectability matrix, recommendations), and what the thesis
-% does not claim.
+% ======================================================================
 
+The thesis measures how test-instance design and instance budget, from one to 25 instances, affect the detection of semantic errors per error class in two parameterized \ac{MILP} families. It compares error-targeted with random instances, reference-based with reference-free validators, and both with \ac{LLM} critique, on detection, false alarms per kind of valid reformulation, and cost. It does not propose a new verifier. Its contributions are:
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{Error classes with operators:} sixteen \ac{MILP}-specific error classes, a testable subset of existing taxonomies mapped to the error types of OptArgus \parencite[Table~11]{li2026optargus}, each with an executable mutation operator for parameterized models and a heuristic for the data that tend to expose it (\Cref{chap:benchmark}). The classes are not new; the operators and the data heuristics are.
+  \item \emph{A benchmark and a reproducible framework:} eight specifications from capacitated facility location and multi-item lot sizing with references, 106 single-error mutants, 33 valid reformulations as negative controls, seeded generators with nine data profiles and disjoint instance pools, and 128 held-out \ac{LLM}-generated candidates, with a sandboxed framework that regenerates every reported number offline from the archived runs (\Cref{chap:benchmark,chap:method}; \Cref{chap:app_provenance}).
+  \item \emph{Error-targeted test instances:} seven data profiles, each stressing a condition under which certain error classes become visible, evaluated against nominal and random instances at budgets of 1, 5, 10 and 25 instances (\Cref{chap:results}).
+  \item \emph{A detectability matrix with false alarms and cost} for value comparison, directional probes of the feasible region, metamorphic relations, a procedural solution audit and an \ac{LLM} critic (\Cref{chap:results}). Among other things, it shows that the solver-grounded reference-free validators detect errors that loosen a model but not errors that tighten it.
+  \item \emph{Recommendations on what can be automated:} workflows with and without a reference, the tasks that still need an expert, and safeguards against solver defects, three of which were found among the archived validator verdicts (\Cref{chap:discussion}).
+\end{enumerate}
+The thesis does not claim a new error taxonomy or the first benchmark of injected errors, both of which OptArgus offers for word problems (\Cref{sec:bg_llm}), nor the parameterized setting, which ORGEval formalizes \parencite[Def.~2]{wang2025orgeval}, nor that agreement of optimal values is unreliable (\Cref{sec:bg_objective}). It offers no soundness guarantee like that of \textcite{li2026falsification}, no exact per-instance verification like ORSMT's, no equivalence proof like FLARE's, no new \ac{LLM} verifier, and no check of a written formulation against its code.
+
+% ======================================================================
 \section{Scope and Delimitations}\label{sec:intro_scope}
-% TODO: MILP only; F1 and F2 only (MUST-only mode, D-006); fixed candidate
-% interface removes data-binding errors (RT-7); public and synthetic data only.
+% ======================================================================
 
+\begin{itemize}
+  \item \emph{Models and tools.} Only \ac{MILP} models, in two families with four specifications each (\Cref{sec:bench_families}), on small instances: at most six facilities and ten customers or three items and eight periods, and no solve longer than 2.052 \ac{CPU} seconds. One solver, HiGHS~1.16.1, and one critic model are used, and the results are conditional on both.
+  \item \emph{Candidates.} A candidate is one executable Python module with a fixed interface that builds a Pyomo model from a data dictionary (\Cref{sec:bench_contract}), so data-binding errors are out of scope and execution failures are counted apart. Each mutant carries one error; the held-out candidates come from two generators and one prompt.
+  \item \emph{No repair and no general benchmark.} The thesis detects errors. It does not repair or regenerate models, train a model or build a user interface, and its benchmark serves its own measurements, not as a general benchmark for \ac{LLM}-based modeling.
+  \item \emph{Data and legal status.} All instances are synthetic and all sources public. No employer or industry data entered the repository, the prompts or any external tool, and industrial use is discussed as argument only (\Cref{sec:discussion_automation}). No claim is made about the legal or regulatory compliance of generated models or of any validation workflow.
+  \item \emph{Literature.} The literature was frozen on 15~December~2026; submissions known only by their metadata are listed but not used (\Cref{sec:bg_concurrent}).
+\end{itemize}
+
+% ======================================================================
 \section{Structure of the Thesis}\label{sec:intro_structure}
-% TODO: One sentence per chapter.
+% ======================================================================
+
+\Cref{chap:background} reviews parameterized \ac{MILP} models, correctness criteria and validation methods for generated models. \Cref{chap:benchmark} describes the benchmark, \Cref{chap:method} the oracle, the validators, the held-out candidates and the statistical protocol, and \Cref{chap:results} the results. \Cref{chap:discussion} interprets them, derives validation workflows and states threats to validity, and \Cref{chap:conclusion} answers the research questions and outlines future work. \Cref{chap:app_provenance} records the provenance of the protocol, runs and checks, and \Cref{chap:app_supplementary} holds supplementary tables.

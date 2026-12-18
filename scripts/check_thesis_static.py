@@ -295,8 +295,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--thesis", type=Path, default=Path("thesis"), help="thesis root that holds main.tex")
     parser.add_argument("--main", default="main.tex")
     parser.add_argument("--main-text", nargs="*",
-                        default=["content/2_background", "content/3_benchmark", "content/4_method", "content/5_result"],
-                        help="files whose main text must not name repository identifiers")
+                        default=["content/0_abstract", "content/1_introduction", "content/2_background",
+                                 "content/3_benchmark", "content/4_method", "content/5_result", "content/6_discussion",
+                                 "content/7_conclusion"],
+                        help="files whose main text must not name repository identifiers (default: abstract and "
+                             "all chapters; the appendices may name them)")
     args = parser.parse_args(argv)
     report = run_checks(args.thesis.resolve(), args.main, tuple(args.main_text))
     print(f"Checked {len(report.files)} files read by {args.main}.")

@@ -20,6 +20,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+# Figures of the thesis (scripts/export_thesis_artifacts.py); not needed by optval itself. Tested with 3.11.2.
+thesis = ["matplotlib>=3.11"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
