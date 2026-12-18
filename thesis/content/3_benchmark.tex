@@ -299,7 +299,7 @@ Each generator is a deterministic function of profile, seed, instance sizes and 
 
 The nine profiles form three groups (\Cref{tab:profiles}). The \emph{nominal} profile produces round, homogeneous data in the style of textbook examples and serves only the single-instance check V1. The baseline \emph{R} draws broad random data without class-specific design. The random baseline includes fractional inputs, heterogeneous costs and tight capacities. The \emph{targeted} profiles P1--P7 each stress one condition under which certain classes become visible. A profile applies only where its condition exists. P5 needs a time index and is undefined for F1. P6 needs an implication, incompatibility or cardinality row and applies to F1-a, F1-b, F2-b and F2-c only. Each specification therefore has five to seven targeted profiles. The last column of \Cref{tab:profiles} counts the mutants whose registry entry names the profile meant to expose them; these counts sum to 82. The other 24 mutants are expected to be visible on almost every instance.
 
-\begin{table}[tbp]\renewcommand\arraystretch{1.2}
+\begin{table}[tbp]\renewcommand\arraystretch{1.05}
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}

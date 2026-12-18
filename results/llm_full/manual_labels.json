@@ -4,75 +4,75 @@
   "labels": [
     {
       "candidate_id": "full/anthropic/F2-a/sample_03",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(C[t]/a[p], remaining_demand), blocking minimum lot L[p] when remaining demand < L[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/anthropic/F2-a/sample_05",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(C[t]/a[p], remaining_demand), blocking minimum lot L[p] when remaining demand < L[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/anthropic/F2-a/sample_07",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(C[t]/a[p], remaining_demand), blocking minimum lot L[p] when remaining demand < L[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/anthropic/F2-a/sample_08",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(C[t]/a[p], remaining_demand), blocking minimum lot L[p] when remaining demand < L[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/anthropic/F2-c/sample_04",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses max(0, remaining_demand - I0[p]) in every period t, double-subtracting initial stock I0[p] after depletion. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/anthropic/F2-c/sample_06",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses max(0, remaining_demand - I0[p]) in every period t, double-subtracting initial stock I0[p] after depletion. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_01",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(C[t]/a[p], total_demand + I0[p]), blocking minimum lot L[p] when L[p] > total_demand + I0[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_03",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses total_demand + I0[p], blocking minimum lot L[p] when L[p] > total_demand + I0[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_04",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses total_demand + I0[p], blocking minimum lot L[p] when L[p] > total_demand + I0[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_05",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses I0[p] + remaining_demand, blocking minimum lot L[p] when L[p] > I0[p] + remaining_demand. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_06",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses min(total_demand + I0[p], max_capacity/a[p]), blocking minimum lot L[p] when L[p] > total_demand + I0[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     },
     {
       "candidate_id": "full/gemini/F2-a/sample_07",
-      "primary_class": null,
+      "primary_class": "D2",
       "secondary_classes": [],
-      "review_notes": null
+      "review_notes": "Setup big-M uses total_demand + I0[p], blocking minimum lot L[p] when L[p] > total_demand + I0[p]. First-pass human review (2026-12-18; V6 predictions visible prior to review)."
     }
   ]
 }

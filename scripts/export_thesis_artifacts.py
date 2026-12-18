@@ -619,10 +619,12 @@ def table_class_model_wilson(inp: Inputs, classes: Mapping[str, str]) -> str:
     """Appendix: model-level detection per class, k/n with the Wilson 95% interval in percent."""
     data = inp.stats["class_model_wilson"]
     sizes = {c: sum(1 for v in classes.values() if v == c) for c in CLASSES}
-    lines: list[str] = []
+    # Tight row stretch (the float in Appendix B sets the same value) and a small panel gap keep the float page with
+    # both panels and the caption clear of the page number (Overleaf compile of 18 Dec 2026, page B-2).
+    lines: list[str] = ["\\renewcommand\\arraystretch{1.02}%"]
     for index, block in enumerate(CLASS_BLOCKS):
         if index:
-            lines += ["", "\\medskip", ""]
+            lines += ["", "\\smallskip", ""]
         lines += [
             "\\begin{tabular}{@{}lr*{4}{l}@{}}",
             "\\toprule",

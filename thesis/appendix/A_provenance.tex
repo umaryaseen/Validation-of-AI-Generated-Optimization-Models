@@ -5,6 +5,8 @@
 % experiments/benchmark/{f1,f2}/mutants.yaml; src/optval/validators/v5_audit.py; src/optval/families/{f1_cflp,f2_clsp}.py
 % (requirement groups of S); results/or10_diagnosis/{report.md,oracle_presolve_check.md}.
 % The provenance matrix was generated and checked for coverage (106 of 106 mutants placed once) by a scratch script.
+% Label rows of the chronology: results/llm_full/manual_labels.json (first pass, read 18 Dec 2026) and
+% results/llm_full/repeat_label_subset.json (four candidates, repeat labels still empty on 18 Dec 2026).
 
 \appendixchapter{Provenance and Reproducibility}\label{chap:app_provenance}
 
@@ -35,8 +37,8 @@ This appendix holds the development record behind the main text: the dates of th
     15 Dec, 16:50 & Held-out run recorded & commit \texttt{aad1e88} \\
     15 Dec, 17:56 & Critic run; statistics script with the arm, budget and pooling of contrasts 2--5; offline replay (gate G4) & commit \texttt{60d3e44} \\
     17 Dec & Specification-level sensitivity analysis added; three V4 records quarantined; presolve-off re-check of the 118 first separators & protocol erratum, \Cref{sec:app_or10} \\
-    by 1 Jan 2027 & First labels of the repeat subset (planned) & plan \\
-    by 15 Jan 2027 & Blind relabeling and experiment freeze (planned) & plan \\
+    18 Dec & First-pass manual labels of the 12 held-out faults, the critic's predictions visible beforehand: primary class D2 for all twelve, no secondary tag & manual label file \\
+    15 Jan 2027 & Blind relabeling of the four-candidate subset and experiment freeze (planned) & plan \\
     \bottomrule
   \end{tabular}
   \caption[Chronology of the protocol and the runs]{Chronology of the protocol and the runs. Run identifiers start with the UTC start time; the table gives Central European Time.}
@@ -191,4 +193,7 @@ python scripts/export_thesis_artifacts.py \
 \end{lstlisting}
   \item Compare hashes before and after steps 1--4: the regenerated files must be byte-identical to the stored ones and the run archives untouched. On 17~December~2026 this held for all 29 summaries, tables and figures and all 16 archives.
 \end{enumerate}
-The re-check of \Cref{sec:results_oracle_check} is not a replay: \texttt{python scripts/verify\_oracle\_presolve.py} re-solves the 118 separating instances with HiGHS and needs the reference caches and the held-out candidate modules.
+The re-check of \Cref{sec:results_oracle_check} is not a replay. It re-solves the 118 separating instances with HiGHS and needs the reference caches and the held-out candidate modules:
+\begin{lstlisting}[style=shell]
+python scripts/verify_oracle_presolve.py
+\end{lstlisting}
